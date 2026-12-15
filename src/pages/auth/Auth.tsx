@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,7 +8,7 @@ import { useUserContext } from "@/contexts/UserContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { toast } from "@/hooks/use-toast";
 import { apiClient } from "@/services/apiClient";
-import { ArrowLeft, Loader2 } from "lucide-react";
+import { ArrowLeft, ChevronLeft, Loader2, ShieldCheck } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
 import logoSvg from "@/assets/logo.jpeg";
@@ -16,12 +16,12 @@ import { LoginComponent } from "./LoginComponent";
 import { DEMO_ACCOUNTS } from "./demoAccounts";
 import { SignupComponent } from "./SignupComponent";
 import { ConnectAuth } from "./ConnectAuth";
+import AuthWaves from "./AuthWaves";
 
 type Mode =
   | "login"
   | "signup"
   | "blacklink"
-  | "connect"
   | "forgot"
   | "verify"
   | "reset";
@@ -29,7 +29,6 @@ const MODES: Mode[] = [
   "login",
   "signup",
   "blacklink",
-  "connect",
   "forgot",
   "verify",
   "reset",
@@ -247,8 +246,31 @@ const Auth = () => {
   return (
     <PageTransition>
       <SEO noindex />
-      <div className="min-h-screen flex items-center justify-center px-4 py-16">
+      <div className="relative isolate flex min-h-screen items-center justify-center overflow-hidden px-4 py-20">
+        {/* slow waving navy / violet / magenta background */}
+        <AuthWaves />
+
+        <button
+          type="button"
+          onClick={() => (window.history.length > 1 ? navigate(-1) : navigate(mode === "blacklink" ? "/blacklink" : "/"))}
+          className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.03] py-2 pl-3 pr-4 text-sm text-white/80 backdrop-blur-md transition-colors hover:bg-white/[0.07] hover:text-white"
+        >
+          <ChevronLeft className="h-4 w-4" />
+          Back
+        </button>
+
         <div className="w-full max-w-[440px]">
+          {(mode === "login" || mode === "blacklink") && (
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="mb-8 text-center"
+            >
+              <h1 className="text-[30px] font-medium tracking-tight text-white sm:text-[34px]">Yooo, welcome back!</h1>
+            </motion.div>
+          )}
+
           <div className="glass backdrop-blur-2xl bg-white/[0.04] border border-white/10 rounded-2xl shadow-2xl px-7 py-9 sm:px-10">
             {mode === "login" && (
               <LoginComponent
@@ -274,7 +296,6 @@ const Auth = () => {
             )}
 
             {mode === "blacklink" && <ConnectAuth />}
-            {mode === "connect" && <ConnectAuth />}
 
             {mode === "forgot" && (
               <div>
@@ -395,7 +416,18 @@ const Auth = () => {
             )}
           </div>
 
-          <p className="text-center text-[11px] text-white/80 mt-6">Protected by Anoneurx Identity</p>
+          <p className="mt-7 flex items-center justify-center gap-1.5 text-xs text-white/60">
+            <ShieldCheck className="h-3.5 w-3.5 text-white/70" />
+            Protected by <span className="font-medium text-white/85">Astra Aegis</span>
+            <span className="text-white/30">·</span>
+            Powered by <span className="font-medium text-white/85">Anoneurx Identity</span>
+          </p>
+
+          <p className="mx-auto mt-4 max-w-xs text-center text-xs leading-relaxed text-white/45">
+            You acknowledge that you read, and agree, to our{" "}
+            <Link to="/terms" className="underline underline-offset-2 transition-colors hover:text-white/80">Terms of Service</Link> and our{" "}
+            <Link to="/privacy" className="underline underline-offset-2 transition-colors hover:text-white/80">Privacy Policy</Link>.
+          </p>
         </div>
       </div>
     </PageTransition>
