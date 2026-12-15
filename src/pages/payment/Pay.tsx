@@ -85,7 +85,7 @@ const Pay = () => {
           <div className="text-center mb-10">
             <Badge className="mb-4 bg-white/[0.04] border-white/10 text-gray-300 backdrop-blur-xl px-3 py-1">
               <Sparkles className="w-3 h-3 mr-1.5 text-blue-300" />
-              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">Anoneurx Pay</span>
+              <span className="text-[10px] uppercase tracking-[0.2em] font-semibold">Secure Checkout</span>
             </Badge>
             <h1 className="text-4xl md:text-5xl font-bold text-white tracking-tight mb-3">
               Complete your <span className="bg-gradient-to-r from-blue-300 via-blue-300 to-rose-300 bg-clip-text text-transparent">purchase</span>

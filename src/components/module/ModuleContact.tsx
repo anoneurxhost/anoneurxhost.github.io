@@ -209,8 +209,6 @@ const ModuleContact = ({
                     ["University", "university@anoneurx.com"],
                     ["Open Source", "opensource@anoneurx.com"],
                     ["Black Wall OS", "blackwall@anoneurx.com"],
-                    ["Anoneurx Pay", "pay@anoneurx.com"],
-                    ["Anoneurx Cloud", "cloud@anoneurx.com"],
                   ].map(([l, e]) => (
                     <li key={e} className="flex items-center justify-between gap-3">
                       <span>{l}</span>

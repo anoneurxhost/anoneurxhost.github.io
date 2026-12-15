@@ -205,7 +205,7 @@ const map: Record<string, Entry> = {
   "/": {
     title: "Anoneurx",
     description:
-      "Anoneurx builds Black Wall OS, the Nexora browser, Anoneurx Cloud, Anoneurx Pay and the ASTRA research lab, and maintains open source developer tools and published research.",
+      "Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -220,11 +220,6 @@ const map: Record<string, Entry> = {
         "@type": "WebSite",
         name: "Anoneurx",
         url: SITE,
-        potentialAction: {
-          "@type": "SearchAction",
-          target: `${canonicalUrl("/apps/browse")}?q={search_term_string}`,
-          "query-input": "required name=search_term_string",
-        },
       },
     ],
   },
@@ -239,6 +234,12 @@ const map: Record<string, Entry> = {
   "/blacklink/changelog": { title: "Changelog — Anoneurx Black Link", description: "Release notes for Anoneurx Black Link." },
   "/blacklink/auth": { title: "Black Link Authentication — Anoneurx", description: "Sign in to Anoneurx Black Link." },
   "/about": { title: "About Anoneurx", description: "Anoneurx is a global software company shipping operating systems, AI, cloud and open source infrastructure for developers." },
+  "/aegis": { title: "Aegis — AI Security", description: "Aegis is an AI security engineer: it finds bugs and vulnerabilities before you ship, blocks attacks as they happen, hardens your servers and proposes fixes your team can merge." },
+  "/aegis/about": { title: "About Aegis", description: "Why Anoneurx is building Aegis, an AI security engineer for apps and servers, and the principles it is built on." },
+  "/aegis/how-it-works": { title: "How Aegis works", description: "How Aegis connects to your code and servers, finds vulnerabilities, blocks attacks in production and proposes fixes." },
+  "/aegis/trust": { title: "Aegis Trust & Privacy", description: "How Aegis protects your code, data and servers: least-privilege access, encryption, human approval, audit logs and responsible disclosure." },
+  "/aegis/faq": { title: "Aegis FAQ", description: "Answers to common questions about Aegis: what it does, what it can access, and how fixes and blocking work." },
+  "/aegis/early-access": { title: "Aegis Early Access", description: "Request early access to Aegis, the AI security engineer for your apps and servers." },
   "/contact": { title: "Contact Anoneurx", description: "Get in touch with Anoneurx for partnerships, support, press or general enquiries." },
   "/people": { title: "Anoneurx Team — Engineers, Researchers & Designers", description: "Meet the engineers, researchers and designers of Anoneurx across every department." },
   "/careers": { title: "Careers at Anoneurx", description: "Join Anoneurx — engineering, research, design and operations roles across our global teams." },
@@ -258,13 +259,12 @@ const map: Record<string, Entry> = {
   "/community/forums": { title: "Community Forums", description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community." },
   "/blogs": { title: "Anoneurx Blog", description: "Product updates, engineering deep-dives and community stories from Anoneurx." },
   "/blogs/all": { title: "All Articles — Anoneurx Blog", description: "The full archive of Anoneurx blog posts across engineering, research and product." },
-  "/docs": { title: "Documentation Hub — Guides, API Reference & Deployment", description: "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS, Nexora, ATLAS and Anoneurx Cloud." },
+  "/docs": { title: "Documentation Hub — Guides, API Reference & Deployment", description: "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS and ATLAS." },
   "/docs/getting-started": { title: "Getting Started — Anoneurx Documentation", description: "Install the Anoneurx toolchain, clone your first project and run it locally in under ten minutes." },
   "/docs/api-reference": { title: "API Reference — Anoneurx Documentation", description: "Endpoints, request and response shapes, authentication and rate limits for the public Anoneurx APIs." },
   "/docs/deployment": { title: "Deployment Guide — Anoneurx Documentation", description: "Build, configure and ship Anoneurx services to production, including environment and rollout guidance." },
   "/docs/contributions": { title: "Contribution Guide — Anoneurx Documentation", description: "How to report issues, propose changes and land a first contribution across Anoneurx repositories." },
   "/docs/blackwall": { title: "Black Wall OS Documentation", description: "Black Wall OS documentation — installation, syscall bindings, architecture and the enclave security model." },
-  "/docs/nexora": { title: "Nexora Documentation", description: "Nexora browser documentation — configuration, sync, extensions and network privacy controls." },
   "/docs/atlas": { title: "ATLAS Documentation", description: "ATLAS compiler and GPU renderer documentation — toolchain setup, language reference and backend notes." },
   "/benchmark": { title: "Benchmarks — Anoneurx", description: "Reproducible benchmarks for Anoneurx systems, including LYNX search quality, latency, indexing and crawler performance.", image: "/og-images/og-image.png" },
   "/benchmark/lynx": { title: "LYNX Benchmarks — Anoneurx", description: "Standardized benchmarks for LYNX search quality, API latency, index building, crawler throughput and hardware baselines.", image: "/og-images/og-image.png" },
@@ -323,26 +323,13 @@ const map: Record<string, Entry> = {
       applicationSubCategory: "ServerApplication",
     }),
   },
-  "/nexora": { title: "Nexora — AI-Augmented Private Browser", description: "Nexora is the fast, private, AI-augmented browser from Anoneurx." },
-  "/nexora/download": { title: "Download Nexora Browser", description: "Download Nexora for macOS, Windows and Linux." },
-  "/nexora/features": { title: "Nexora Features", description: "Every feature in Nexora — AI, privacy, performance and productivity." },
-  "/nexora/screenshots": { title: "Nexora Screenshots", description: "Screenshots of the Nexora browser interface." },
-  "/nexora/about": { title: "About Nexora", description: "The mission and roadmap behind Nexora." },
-  "/nexora/faq": { title: "Nexora FAQ", description: "Frequently asked questions about Nexora." },
-  "/nexora/docs": { title: "Nexora Documentation", description: "Guides, references and API docs for Nexora." },
-  "/nexora/changelog": { title: "Nexora Changelog", description: "Release notes for every Nexora version." },
-  "/nexora/community": { title: "Nexora Community", description: "Join the Nexora community — forums, chat and events." },
-  "/nexora/help": { title: "Nexora Help Center", description: "Troubleshooting, setup and support for Nexora." },
-  "/nexora/privacy": { title: "Nexora Privacy Policy", description: "How Nexora protects your data — the privacy policy in full." },
-  "/nexora/terms": { title: "Nexora Terms of Service", description: "The terms of service for using Nexora." },
-  "/nexora/security": { title: "Nexora Security", description: "The Nexora security model, disclosures and bug bounty." },
-  "/nexora/compare": { title: "Nexora vs Other Browsers", description: "How Nexora stacks up against Chrome, Firefox, Edge, Brave and Safari." },
-  "/nexora/developers": { title: "Nexora for Developers", description: "Build extensions and web experiences for Nexora." },
-  "/nexora/blog": { title: "Nexora Blog", description: "Product updates and engineering deep-dives from the Nexora team." },
-  "/nexora-ai": { title: "Nexora AI", description: "The Nexora AI assistant — private, local and lightning fast." },
-  "/switch-to-nexora": { title: "Switch to Nexora", description: "Import your bookmarks, history and passwords from any browser in one click." },
-  "/why-nexora": { title: "Why Nexora", description: "The four reasons developers switch to Nexora." },
-  "/atlas": { title: "ATLAS Language — Anoneurx", description: "ATLAS is Anoneurx's systems programming language with memory safety and zero-cost abstractions." },
+  "/blackwall/kinet": {
+    title: "Black Wall Kinet — Robotics OS",
+    description: "Black Wall Kinet is the Black Wall operating system for robotics: a real-time core with motion safety, sensor pipelines, on-device AI and secure fleet updates.",
+    jsonLd: SOFTWARE("Black Wall Kinet", "/blackwall/kinet", "Real-time robotics operating system by Anoneurx, built on the Black Wall core.", {
+      applicationSubCategory: "Robotics",
+    }),
+  },
   "/astra": {
     title: "ASTRA — Self-Learning AI Research (Anoneurx Lab)",
     description: "ASTRA is an Anoneurx Lab research project in self-learning AI — a model that records, reflects and improves from its own experience. 20B parameters today, architected for a 1T target. In development.",
@@ -369,34 +356,7 @@ const map: Record<string, Entry> = {
   "/astra/philosophy": { title: "ASTRA Principles — Honest, Consent-Based AI Development (Anoneurx Lab)", description: "Five principles ASTRA won't break: honesty, structural consent, capability before scale, transparency and safe self-improvement." },
   "/astra/lab": { title: "Anoneurx Lab — Home of ASTRA AI Research (Anoneurx Lab)", description: "ASTRA is built inside the Anoneurx Lab — the research lab behind open problems in AI, cyber-physical security, robotics and systems." },
   "/astra/contribute": { title: "Contribute to ASTRA — Open AI Research Roles (Anoneurx Lab)", description: "Contribute to ASTRA — open research problems, join the Anoneurx Lab, or review and critique the code and evaluation." },
-  "/apps": { title: "Anoneurx Apps — Discover Powerful Apps", description: "The Anoneurx apps marketplace — curated apps from global developers, malware scanned and privacy focused." },
-  "/apps/browse": { title: "Browse Apps — Anoneurx", description: "Browse every app on the Anoneurx marketplace." },
-  "/apps/categories": { title: "App Categories — Anoneurx", description: "Discover apps by category on the Anoneurx marketplace." },
-  "/apps/developers": { title: "Anoneurx Developers", description: "Ship your app on Anoneurx — publishing, revenue share and analytics." },
-  "/apps/about": { title: "About Anoneurx Apps", description: "The story behind the Anoneurx apps marketplace." },
-  "/apps/submit": { title: "Submit an App — Anoneurx", description: "Submit your app to the Anoneurx marketplace." },
-  "/pay": { title: "Anoneurx Pay — Modern Digital Banking", description: "Anoneurx Pay is a global, modern digital banking platform for individuals and businesses." },
-  "/pay/features": { title: "Anoneurx Pay Features", description: "Every feature of Anoneurx Pay — accounts, cards, transfers, savings and business tools." },
-  "/pay/security": { title: "Anoneurx Pay Security", description: "How Anoneurx Pay protects your money — encryption, fraud detection and compliance." },
-  "/pay/about": { title: "About Anoneurx Pay", description: "The mission and licences behind Anoneurx Pay." },
-  "/pay/download": { title: "Download Anoneurx Pay", description: "Download the Anoneurx Pay app for iOS and Android." },
-  "/pay/signup": { title: "Open an Anoneurx Pay Account", description: "Open a personal or business Anoneurx Pay account online in minutes." },
-  "/pay/faq": { title: "Anoneurx Pay FAQ", description: "Frequently asked questions about Anoneurx Pay." },
   "/checkout": { title: "Checkout — Anoneurx", description: "Securely complete your payment on Anoneurx." },
-  "/cloud": { title: "Anoneurx Cloud — Global Cloud Infrastructure", description: "Anoneurx Cloud — VMs, GPU servers, Kubernetes, object storage and CDN across global regions." },
-  "/cloud/products": { title: "Anoneurx Cloud Products", description: "Every Anoneurx Cloud product — compute, storage, networking, AI and databases." },
-  "/cloud/pricing": { title: "Anoneurx Cloud Pricing", description: "Transparent, predictable pricing across every Anoneurx Cloud product." },
-  "/cloud/docs": { title: "Anoneurx Cloud Docs", description: "Guides, references and API docs for Anoneurx Cloud." },
-  "/cloud/status": { title: "Anoneurx Cloud Status", description: "Live status of every Anoneurx Cloud region and service." },
-  "/cloud/security": { title: "Anoneurx Cloud Security", description: "Compliance, certifications and security posture of Anoneurx Cloud." },
-  "/cloud/compute/virtual-machines": { title: "Virtual Machines — Anoneurx Cloud", description: "High-performance VMs across global regions on Anoneurx Cloud." },
-  "/cloud/compute/gpu-servers": { title: "GPU Servers — Anoneurx Cloud", description: "NVIDIA and AMD GPU servers for AI training and inference on Anoneurx Cloud." },
-  "/cloud/compute/bare-metal": { title: "Bare Metal Servers — Anoneurx Cloud", description: "Dedicated bare metal servers with hourly billing on Anoneurx Cloud." },
-  "/cloud/compute/kubernetes": { title: "Managed Kubernetes — Anoneurx Cloud", description: "Production-ready managed Kubernetes on Anoneurx Cloud." },
-  "/cloud/storage/object": { title: "Object Storage — Anoneurx Cloud", description: "S3-compatible object storage on Anoneurx Cloud." },
-  "/cloud/storage/block": { title: "Block Storage — Anoneurx Cloud", description: "High-performance NVMe block storage on Anoneurx Cloud." },
-  "/cloud/storage/backup": { title: "Backup Vault — Anoneurx Cloud", description: "Encrypted backup vault with instant restore on Anoneurx Cloud." },
-  "/cloud/storage/archive": { title: "Archive Storage — Anoneurx Cloud", description: "Cold archive storage at the best per-TB price on Anoneurx Cloud." },
   "/artificial-intelligence": { title: "Artificial Intelligence — Anoneurx", description: "Anoneurx AI — research, applied models, edge inference and enterprise deployments." },
   "/robotics-systems": { title: "Robotics Systems — Anoneurx", description: "Robotics research and platforms from Anoneurx — perception, control and autonomy." },
   "/space-projects": { title: "Space Projects — Anoneurx", description: "Anoneurx space projects — satellite imagery, ground stations and edge compute in orbit." },
@@ -533,9 +493,6 @@ const map: Record<string, Entry> = {
   "/opensource/contribute": { title: "Contribute to Anoneurx Open Source", description: "Start contributing to Anoneurx open source — good first issues, contribution workflow, review process and rewards." },
   "/opensource/contribute/apply": { title: "Apply to Contribute — Anoneurx Open Source", description: "Apply to join the Anoneurx open source contributor program — pick a project, area of interest and get matched with a maintainer." },
   "/blackwall/contact": { title: "Contact Black Wall OS", description: "Reach the Black Wall OS team — engineering, security disclosure, OEM and press at blackwall@anoneurx.com." },
-  "/pay/contact": { title: "Contact Anoneurx Pay", description: "Reach Anoneurx Pay — accounts, disputes, business banking and compliance at pay@anoneurx.com." },
-  "/pay/support": { title: "Anoneurx Pay Support", description: "Help with Anoneurx Pay — cards, transfers, disputes, verification and business accounts." },
-  "/cloud/contact": { title: "Contact Anoneurx Cloud", description: "Reach Anoneurx Cloud — sales, architecture, billing and enterprise support at cloud@anoneurx.com." },
 
   "/ceo": {
     title: "Muhammad Qasim — Founder & CEO of Anoneurx",
@@ -550,7 +507,6 @@ const map: Record<string, Entry> = {
   "/opensource/events": { title: "Events — Anoneurx Open Source", description: "Open source events, sprints and release parties from the Anoneurx community." },
   "/opensource/search": { title: "Search Anoneurx Open Source", description: "Search projects, repositories, libraries, packages, templates and events across Anoneurx open source." },
   "/blackwall/support": { title: "Black Wall OS Support", description: "Help with Black Wall OS — installation, drivers, hardening, updates and security reports." },
-  "/pay/open-account": { title: "Anoneurx Pay Account Details", description: "Complete your Anoneurx Pay account details to finish opening your account." },
 };
 
 // Pattern-based fallbacks for dynamic routes
@@ -758,7 +714,7 @@ const patterns: { pattern: string; build: (params: Record<string, string | undef
   },
 ];
 
-const NOINDEX_PREFIXES = ["/auth", "/login", "/signup", "/dashboard", "/blacklink/auth", "/blacklink/dashboard", "/apps/login", "/cloud/login", "/share/"];
+const NOINDEX_PREFIXES = ["/auth", "/login", "/signup", "/dashboard", "/blacklink/auth", "/blacklink/dashboard", "/share/"];
 const isNoindexPath = (p: string) => NOINDEX_PREFIXES.some((x) => p === x || p.startsWith(x));
 
 const RouteSEO = () => {

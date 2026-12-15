@@ -8,7 +8,7 @@
  *   /opensource/lynx       ->  OPEN SOURCE | LYNX          (page inside a section)
  *   /blackwall/server      ->  BLACK WALL | Server
  *
- * Longer prefixes are matched first, so `/nexora-ai` wins over `/nexora`.
+ * Longer prefixes are matched first, so `/opensource/lynx` wins over `/opensource`.
  */
 export type SeoSection = {
   /** URL prefix that identifies the section. */
@@ -20,7 +20,6 @@ export type SeoSection = {
 };
 
 export const SEO_SECTIONS: SeoSection[] = [
-  { prefix: "/nexora-ai", label: "Nexora AI", words: ["Nexora AI"] },
   { prefix: "/opensource", label: "Open Source", words: ["Open Source", "Opensource"] },
   { prefix: "/blackwall", label: "Black Wall", words: ["Black Wall", "Blackwall"] },
   { prefix: "/blacklink", label: "Black Link", words: ["Black Link", "Blacklink"] },
@@ -30,9 +29,7 @@ export const SEO_SECTIONS: SeoSection[] = [
   { prefix: "/hackathon", label: "Hackathon", words: ["Anoneurx Hackathon", "Hackathon"] },
   { prefix: "/careers", label: "Careers", words: ["Careers"] },
   { prefix: "/research", label: "Research", words: ["Anoneurx Research", "Research"] },
-  { prefix: "/cloud", label: "Anoneurx Cloud", words: ["Anoneurx Cloud", "Cloud"] },
   { prefix: "/astra", label: "ASTRA", words: ["ASTRA", "Astra"] },
-  { prefix: "/nexora", label: "Nexora", words: ["Nexora"] },
   { prefix: "/courses", label: "Courses", words: ["Courses"] },
   { prefix: "/faculty", label: "Faculty", words: ["Faculty"] },
   { prefix: "/intern", label: "Interns", words: ["Anoneurx Interns", "Interns"] },
@@ -40,12 +37,9 @@ export const SEO_SECTIONS: SeoSection[] = [
   { prefix: "/arcadeum", label: "Arcadeum", words: ["Anoneurx Arcadeum", "Arcadeum"] },
   { prefix: "/connect", label: "Connect", words: ["Anoneurx Connect", "Connect"] },
   { prefix: "/docs", label: "Documentation", words: ["Documentation", "Docs"] },
-  { prefix: "/apps", label: "Apps", words: ["Anoneurx Apps", "Apps"] },
   { prefix: "/blogs", label: "Blog", words: ["Anoneurx Blog", "Blog"] },
-  { prefix: "/pay", label: "Anoneurx Pay", words: ["Anoneurx Pay", "Pay"] },
   { prefix: "/lab", label: "Lab", words: ["Anoneurx Lab", "Lab"] },
   { prefix: "/notes", label: "Notes", words: ["Notes"] },
-  { prefix: "/atlas", label: "ATLAS", words: ["ATLAS Language", "ATLAS"] },
 ];
 
 /** Finds the section a pathname belongs to, or null for top-level pages. */

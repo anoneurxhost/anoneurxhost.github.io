@@ -19,12 +19,11 @@ const PublicLayout = () => {
 
   // Background map (desktop vs mobile)
   const backgroundMap: Record<string, { desktop: string; mobile: string }> = {
-    "/": { desktop: images.universal, mobile: images.universalMobile },
-    "/contact": { desktop: images.universal, mobile: images.universalMobile },
+    "/": { desktop: images.fluidWaves, mobile: images.fluidWaves },
     "/auth": { desktop: images.universal, mobile: images.universalMobile },
     "/login": { desktop: images.universal, mobile: images.universalMobile },
     "/signup": { desktop: images.universal, mobile: images.universalMobile },
-    "/about": { desktop: images.universal, mobile: images.universalMobile },
+    "/about": { desktop: images.fluidWaves, mobile: images.fluidWaves },
     "/artificial-intelligence": { desktop: images.universal, mobile: images.universalMobile },
     "/robotics-systems": { desktop: images.universal, mobile: images.universalMobile },
     "/space-projects": { desktop: images.universal, mobile: images.universalMobile },
@@ -38,23 +37,33 @@ const PublicLayout = () => {
   // Get current background
   const isOpensource = location.pathname.startsWith('/opensource');
   const isBlackwall = location.pathname.startsWith('/blackwall');
+  const isKinet = /^\/blackwall\/kinet\/?$/.test(location.pathname);
+  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
   const isIntern = location.pathname.startsWith('/intern');
   const isLab = location.pathname.startsWith('/lab');
+  const isAbout = location.pathname.startsWith('/about/');
   const isResearch = location.pathname.startsWith('/research')
     || location.pathname.startsWith('/read')
     || location.pathname === '/view-in-journal'
     || location.pathname === '/strategic-kpis';
 
-  const currentBg = isOpensource
+  // /contact draws its own full-page background.
+  const currentBg = isOpensource || location.pathname.replace(/\/+$/, '') === '/contact'
     ? null
     : isLab
     ? null
+    : isKinet
+    ? { desktop: images.kinet, mobile: images.kinet }
+    : isAegis
+    ? { desktop: images.aegis, mobile: images.aegis }
     : isBlackwall
     ? { desktop: images.blackwall, mobile: images.blackwall }
     : isIntern
     ? { desktop: images.intern, mobile: images.intern }
     : isResearch
     ? { desktop: images.research, mobile: images.research }
+    : isAbout
+    ? { desktop: images.fluidWaves, mobile: images.fluidWaves }
     : backgroundMap[location.pathname] || { desktop: images.universal, mobile: images.universalMobile };
 
 
@@ -76,7 +85,9 @@ const PublicLayout = () => {
   // compared without the trailing slash because the site serves "/lab/".
   const labPath = location.pathname.replace(/\/+$/, '') || '/';
   const isLabSection = labPath === '/lab' || labPath.startsWith('/lab/');
-  const hideNavAndFooter = isAuthPage || isPaymentPage || isProfilePage || isVerifyPage || isProjectDetail || isLabSection;
+  // The contact page is a full-bleed experience with its own home link.
+  const isContactPage = labPath === '/contact';
+  const hideNavAndFooter = isAuthPage || isPaymentPage || isProfilePage || isVerifyPage || isProjectDetail || isLabSection || isContactPage;
 
   return (
     <div className="min-h-screen relative">
@@ -85,7 +96,7 @@ const PublicLayout = () => {
         <div 
           className="fixed inset-0 bg-cover bg-center bg-no-repeat z-0"
           style={{
-            backgroundImage: `url(${isMobile ? currentBg.mobile : currentBg.desktop})`,
+            backgroundImage: `url("${isMobile ? currentBg.mobile : currentBg.desktop}")`,
           }}
         />
       )}

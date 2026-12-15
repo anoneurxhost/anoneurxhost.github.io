@@ -66,9 +66,9 @@ const ConnectFeatures = () => (
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {featureSections.map((f) => (
-            <div key={f.title} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-blue-500/5 hover:border-blue-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none dark:hover:border-blue-500/30 dark:hover:bg-white/[0.04]">
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-100 ring-1 ring-blue-200/60 dark:border dark:border-blue-500/20 dark:bg-blue-500/10 dark:ring-0">
-                <f.icon className="h-5 w-5 text-blue-700 dark:text-blue-400" />
+            <div key={f.title} className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-violet-500/5 hover:border-violet-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none dark:hover:border-blue-500/30 dark:hover:bg-white/[0.04]">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-violet-100 ring-1 ring-violet-200/60 dark:border dark:border-blue-500/20 dark:bg-blue-500/10 dark:ring-0">
+                <f.icon className="h-5 w-5 text-violet-700 dark:text-blue-400" />
               </div>
               <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">{f.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-slate-400">{f.desc}</p>
@@ -87,22 +87,22 @@ const ConnectFeatures = () => (
         />
         <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <ShieldCheck className="h-8 w-8 text-blue-700 dark:text-blue-400" />
+            <ShieldCheck className="h-8 w-8 text-violet-700 dark:text-blue-400" />
             <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Encrypted Sessions</h3>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">All terminal and file traffic is encrypted in transit.</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <KeyRound className="h-8 w-8 text-blue-700 dark:text-blue-400" />
+            <KeyRound className="h-8 w-8 text-violet-700 dark:text-blue-400" />
             <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Server Identity</h3>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Each server has a persistent cryptographic identity.</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <Activity className="h-8 w-8 text-blue-700 dark:text-blue-400" />
+            <Activity className="h-8 w-8 text-violet-700 dark:text-blue-400" />
             <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Least Privilege</h3>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Operations are scoped to the session's capabilities.</p>
           </div>
           <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-6 dark:border-white/[0.06] dark:bg-white/[0.02]">
-            <Lock className="h-8 w-8 text-blue-700 dark:text-blue-400" />
+            <Lock className="h-8 w-8 text-violet-700 dark:text-blue-400" />
             <h3 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">Audit Logs</h3>
             <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">Administrative actions are recorded and verifiable.</p>
           </div>

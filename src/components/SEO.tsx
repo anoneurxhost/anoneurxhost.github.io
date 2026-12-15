@@ -29,14 +29,14 @@ interface SEOProps {
  * Strips brand and section noise from an authored page title so the composed
  * title does not read "OPEN SOURCE | Anoneurx Open Source Projects".
  *
- * Handles trailing brand attributions first ("(Anoneurx Lab)", "— Anoneurx Cloud",
+ * Handles trailing brand attributions first ("(Anoneurx Lab)", "— Anoneurx Research",
  * "Contact Anoneurx University"), then a leading brand, then one leading section
  * phrase. Section-phrase stripping is skipped on section landing pages, where the
  * product name is the whole point of the title.
  */
 const cleanPageLabel = (raw: string, sectionWords: string[], stripSection: boolean): string => {
   let label = raw
-    // Trailing brand attributions: "(Anoneurx Lab)", " — Anoneurx Cloud",
+    // Trailing brand attributions: "(Anoneurx Lab)", " — Anoneurx Research",
     // "Contact Anoneurx University"
     .replace(/\s*[([][^)\]]*anoneurx[^)\]]*[)\]]\s*$/i, "")
     .replace(/\s[—–·|]+\s*anoneurx\b[^—–·|]*$/i, "")
@@ -44,7 +44,7 @@ const cleanPageLabel = (raw: string, sectionWords: string[], stripSection: boole
     .replace(/\s*\|\s*anoneurx\s*$/i, "")
     .trim();
 
-  // Leading brand word: "Anoneurx Cloud Products" -> "Cloud Products"
+  // Leading brand word: "Anoneurx Research Papers" -> "Research Papers"
   label = label.replace(/^anoneurx\s+/i, "").trim();
 
   if (stripSection) {
@@ -94,7 +94,7 @@ const composeTitle = (title: string | undefined, path: string, override?: string
 const SEO = ({
   title,
   titleOverride,
-  description = "Anoneurx builds open source software, the Black Wall operating system, Nexora browser, ASTRA research, Anoneurx Cloud, Anoneurx Pay and Anoneurx University.",
+  description = "Anoneurx builds open source software, the Black Wall operating system, ASTRA research and Anoneurx University.",
   path = "/",
   image,
   type = "website",

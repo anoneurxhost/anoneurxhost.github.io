@@ -1,99 +1,89 @@
 import React from "react";
-import { motion } from "framer-motion";
+import { motion, type Variants } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import roboticsHeroImg from "@/assets/marketing/robotics-hero.jpg";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+const reveal: Variants = {
+  hidden: { opacity: 0, y: 28, filter: "blur(8px)" },
+  show: (i = 0) => ({
+    opacity: 1,
+    y: 0,
+    filter: "blur(0px)",
+    transition: { duration: 0.9, delay: i * 0.12, ease: EASE },
+  }),
+};
+const inView = { once: true, amount: 0.3 } as const;
+
 export const Research: React.FC = () => {
   return (
-    <section className="relative py-32 px-4 sm:px-6 lg:px-8 text-white border-t border-white/5 overflow-hidden">
-      {/* Glow background accent */}
-      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-blue-900/10 rounded-full blur-[180px] pointer-events-none" />
-      <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-cyan-900/10 rounded-full blur-[180px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto space-y-20">
-
-        {/* Top Header */}
-        <div className="text-center max-w-3xl mx-auto space-y-4">
-          <motion.div
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/5 border border-white/10 text-xs font-mono tracking-widest text-blue-400 uppercase"
-          >
-            FRONTIER DISCOVERY
-          </motion.div>
-
-          <motion.h2
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl sm:text-5xl font-extrabold tracking-tight bg-clip-text text-transparent bg-gradient-to-r from-white via-blue-200 to-cyan-300 font-brand"
-          >
-            Research & Innovation
-          </motion.h2>
-
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="text-base sm:text-lg text-slate-300 font-light"
-          >
-            Advancing the frontiers of computational science through fundamental research and open algorithmic breakthroughs.
+    <section className="relative overflow-hidden px-4 py-28 text-white sm:px-6 sm:py-36 lg:px-8">
+      <div className="mx-auto max-w-6xl">
+        {/* Header */}
+        <motion.div initial="hidden" whileInView="show" viewport={inView} className="mx-auto max-w-3xl text-center">
+          <motion.p variants={reveal} custom={0} className="text-[11px] font-medium uppercase tracking-[0.45em] text-white/55">
+            Frontier discovery
           </motion.p>
-        </div>
-
-        {/* Interactive Graphic & Banner */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.96 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4 }}
-          className="relative rounded-3xl p-8 sm:p-12 backdrop-blur-2xl overflow-hidden shadow-2xl"
-        >
-          {/* Ambient Glows */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
-
-          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-
-            <div className="lg:col-span-7 space-y-6">
-              <span className="text-xs font-mono text-bold tracking-wider uppercase font-brand">
-                ANONEURX RESEARCH LABS
-              </span>
-              <h3 className="text-3xl sm:text-4xl font-bold text-white tracking-tight">
-                Pioneering Intelligent Systems & Hardware Foundations
-              </h3>
-              <p className="text-slate-300 text-base leading-relaxed font-light">
-                Our interdisciplinary research teams publish peer-reviewed papers, release benchmark datasets, and contribute formal proofs directly into the open-source software ecosystem.
-              </p>
-              <div className="pt-2 flex flex-wrap gap-4">
-                <Link
-                  to="/research"
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-lg border border-white/20 text-white font-semibold text-sm hover:bg-white/20 hover:border-white/40 backdrop-blur-md transition-all"
-                >
-                  <span>Explore Research Hub</span>
-                  <ArrowRight className="w-4 h-4" />
-                </Link>
-              </div>
-            </div>
-
-            {/* Robotics Hero Image Illustration */}
-            <div className="lg:col-span-5 flex items-center justify-center">
-              <div className="relative w-full max-w-md rounded-2xl overflow-hidden border border-white/15 shadow-2xl group">
-                <img
-                  src={roboticsHeroImg}
-                  alt="Robotics Research"
-                  className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-500"
-                />
-              </div>
-            </div>
-
-          </div>
+          <motion.h2
+            variants={reveal}
+            custom={1}
+            className="mt-5 text-4xl font-semibold tracking-tight text-white sm:text-5xl"
+          >
+            Research &amp; Innovation
+          </motion.h2>
+          <motion.p variants={reveal} custom={2} className="mt-5 text-base font-light leading-relaxed text-white/65 sm:text-lg">
+            Advancing the frontiers of computational science through fundamental research and open algorithmic
+            breakthroughs.
+          </motion.p>
         </motion.div>
 
+        {/* Feature panel */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={inView}
+          className="relative mt-16 overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.04] p-8 shadow-[0_40px_120px_-50px_rgba(0,0,0,0.9)] backdrop-blur-2xl sm:p-12"
+        >
+          {/* hairline highlight along the top edge */}
+          <div aria-hidden="true" className="pointer-events-none absolute inset-x-10 top-0 h-px bg-gradient-to-r from-transparent via-white/40 to-transparent" />
+
+          <div className="relative grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+            <div className="space-y-6 lg:col-span-7">
+              <motion.p variants={reveal} custom={0} className="text-[11px] font-medium uppercase tracking-[0.35em] text-white/50">
+                Anoneurx Research Labs
+              </motion.p>
+              <motion.h3 variants={reveal} custom={1} className="text-3xl font-semibold leading-tight tracking-tight text-white sm:text-4xl">
+                Pioneering intelligent systems &amp; hardware foundations
+              </motion.h3>
+              <motion.p variants={reveal} custom={2} className="text-base font-light leading-relaxed text-white/65">
+                Our interdisciplinary research teams publish peer-reviewed papers, release benchmark datasets, and
+                contribute formal proofs directly into the open-source software ecosystem.
+              </motion.p>
+              <motion.div variants={reveal} custom={3} className="pt-2">
+                <Link
+                  to="/research"
+                  className="group inline-flex h-12 items-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-white/90 hover:shadow-[0_10px_40px_-10px_rgba(255,255,255,0.45)]"
+                >
+                  Explore Research Hub
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                </Link>
+              </motion.div>
+            </div>
+
+            <motion.div variants={reveal} custom={2} className="flex items-center justify-center lg:col-span-5">
+              <div className="group relative w-full max-w-md overflow-hidden rounded-2xl border border-white/10 shadow-2xl">
+                <img
+                  src={roboticsHeroImg}
+                  alt="Robotics research"
+                  className="h-full w-full object-cover transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]"
+                />
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
+            </motion.div>
+          </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -8,8 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-
-const RELEASE_DATE = new Date("2026-12-01T00:00:00Z").getTime();
+import serverImg from "@/assets/blackwall/server.svg";
 
 const features = [
   { icon: Shield, title: "Hardened Kernel", desc: "Rust core with mandatory access control, capability isolation and memory-safe drivers." },
@@ -24,25 +23,10 @@ const faq = [
   { q: "When does Black Wall Server launch?", a: "December 2026. Preview builds ship to notify-list subscribers throughout Q4 2026." },
   { q: "Is Black Wall Server open source?", a: "The core runtime is open source. Enterprise features ship under a commercial licence." },
   { q: "Which architectures are supported?", a: "ARM64 and x86_64 at launch, RISC-V within the first year." },
-  { q: "Will it run on my provider?", a: "Officially supported on Anoneurx Cloud, AWS, GCP, Azure, Hetzner and Equinix Metal at launch." },
+  { q: "Will it run on my provider?", a: "Officially supported on AWS, GCP, Azure, Hetzner and Equinix Metal at launch." },
 ];
 
-const useCountdown = () => {
-  const [now, setNow] = useState(Date.now());
-  useEffect(() => {
-    const t = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(t);
-  }, []);
-  const diff = Math.max(0, RELEASE_DATE - now);
-  const days = Math.floor(diff / 86_400_000);
-  const hours = Math.floor((diff % 86_400_000) / 3_600_000);
-  const minutes = Math.floor((diff % 3_600_000) / 60_000);
-  const seconds = Math.floor((diff % 60_000) / 1000);
-  return { days, hours, minutes, seconds };
-};
-
 const BlackwallServer = () => {
-  const { days, hours, minutes, seconds } = useCountdown();
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
 
@@ -81,7 +65,8 @@ const BlackwallServer = () => {
 
       {/* HERO */}
       <section className="relative pt-32 pb-16 px-4 overflow-hidden">
-        <div className="container-responsive relative z-10 text-center max-w-4xl mx-auto">
+        <div className="absolute left-1/2 top-40 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-blue-500/10 blur-[120px] pointer-events-none" />
+        <div className="container-responsive relative z-10 max-w-6xl mx-auto grid lg:grid-cols-2 gap-12 items-center">
           <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
             <Badge className="bg-blue-500/10 text-blue-300 border-blue-500/20 text-[10px] font-bold uppercase tracking-widest mb-6">
               <Server className="h-3 w-3 mr-1.5" /> Coming December 2026
@@ -92,27 +77,12 @@ const BlackwallServer = () => {
                 Server OS
               </span>
             </h1>
-            <p className="text-gray-400 text-base md:text-lg max-w-2xl mx-auto mb-10 leading-relaxed">
+            <p className="text-gray-400 text-base md:text-lg max-w-xl mb-8 leading-relaxed">
               The Black Wall operating system, rebuilt for servers. Zero-trust by default, container-native, air-gap capable. Purpose-built for critical workloads.
             </p>
 
-            {/* Countdown */}
-            <div className="grid grid-cols-4 gap-3 max-w-2xl mx-auto mb-10">
-              {[
-                { label: "Days", value: days },
-                { label: "Hours", value: hours },
-                { label: "Minutes", value: minutes },
-                { label: "Seconds", value: seconds },
-              ].map((c) => (
-                <div key={c.label} className="rounded-xl border border-white/10 bg-white/[0.03] backdrop-blur-xl p-4">
-                  <div className="text-3xl md:text-4xl font-bold text-white tabular-nums">{String(c.value).padStart(2, "0")}</div>
-                  <div className="text-[10px] uppercase tracking-widest text-gray-500 mt-1">{c.label}</div>
-                </div>
-              ))}
-            </div>
-
             {/* Notify form */}
-            <form onSubmit={notify} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <form onSubmit={notify} className="flex flex-col sm:flex-row gap-3 max-w-md">
               <Input
                 type="email"
                 placeholder="you@example.com"
@@ -133,6 +103,20 @@ const BlackwallServer = () => {
                 )}
               </Button>
             </form>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, scale: 0.96 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.7, delay: 0.15 }}
+            className="relative"
+          >
+            <div className="absolute -inset-6 bg-blue-500/10 blur-[80px] rounded-full" />
+            <img
+              src={serverImg}
+              alt="Black Wall Server: the Black Wall logo between two server racks"
+              className="relative w-full rounded-2xl border border-white/10 shadow-2xl"
+            />
           </motion.div>
         </div>
       </section>
@@ -182,9 +166,12 @@ const BlackwallServer = () => {
               </Card>
             ))}
           </div>
-          <div className="text-center mt-10">
+          <div className="flex flex-wrap justify-center gap-3 mt-10">
             <Button asChild variant="outline" className="border-white/10 hover:bg-white/5 text-white">
               <Link to="/blackwall">Back to Black Wall OS <ArrowRight className="ml-2 h-4 w-4" /></Link>
+            </Button>
+            <Button asChild variant="outline" className="border-white/10 hover:bg-white/5 text-white">
+              <Link to="/blackwall/kinet">Black Wall Kinet <ArrowRight className="ml-2 h-4 w-4" /></Link>
             </Button>
           </div>
         </div>

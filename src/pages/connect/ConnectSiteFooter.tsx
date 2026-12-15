@@ -34,7 +34,6 @@ const ConnectSiteFooter = ({ dark }: ConnectSiteFooterProps) => {
       links: [
         { name: "Anoneurx", path: "/" },
         { name: "Black Wall", path: "/blackwall" },
-        { name: "Cloud", path: "/cloud" },
         { name: "Open Source", path: "/opensource" },
         { name: "Research", path: "/research" },
       ],
@@ -52,21 +51,21 @@ const ConnectSiteFooter = ({ dark }: ConnectSiteFooterProps) => {
   ];
 
   const activeLink = dark
-    ? "text-blue-300 hover:text-blue-200"
-    : "text-blue-700 hover:text-blue-600";
+    ? "text-violet-300 hover:text-violet-200"
+    : "text-violet-700 hover:text-violet-600";
   const defaultLink = dark
     ? "text-slate-400 hover:text-white"
     : "text-slate-500 hover:text-slate-900";
 
   return (
-    <footer className="relative mt-20 border-t border-slate-200 bg-slate-50 py-16 dark:border-white/[0.06] dark:bg-[#040405]">
+    <footer className="relative mt-20 border-t border-violet-100 bg-white/60 backdrop-blur py-16 dark:border-white/[0.06] dark:bg-[#040405]">
       <div className="container-responsive">
         <div className="flex flex-col gap-12 lg:flex-row lg:gap-16 xl:gap-24">
           {/* Brand */}
           <div className="flex flex-col gap-4 lg:w-72">
             <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/30 bg-gradient-to-br from-blue-500/20 to-violet-500/20">
-                <span className="font-brand text-[11px] text-blue-600 dark:text-blue-300">A</span>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-violet-500/30 bg-gradient-to-br from-violet-500/20 to-violet-500/20">
+                <span className="font-brand text-[11px] text-violet-600 dark:text-blue-300">A</span>
               </span>
               <span className="font-brand text-sm tracking-[0.2em] text-slate-900 dark:text-white">
                 ANONEURX BLACK LINK
@@ -106,7 +105,7 @@ const ConnectSiteFooter = ({ dark }: ConnectSiteFooterProps) => {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center gap-4 border-t border-slate-200 pt-8 text-center sm:flex-row sm:justify-between dark:border-white/[0.06]">
+        <div className="mt-12 flex flex-col items-center gap-4 border-t border-violet-100 pt-8 text-center sm:flex-row sm:justify-between dark:border-white/[0.06]">
           <p className="text-xs text-slate-500">
             <span className="font-brand text-slate-600 dark:text-slate-400">ANONEURX BLACK LINK</span>.{" "}
             © 2026 Anoneurx. All rights reserved.

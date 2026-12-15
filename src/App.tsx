@@ -3,7 +3,8 @@ import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-
 import PageLoader from './components/PageLoader';
 import { UserProvider } from './contexts/UserContext';
 import { NotificationProvider } from './contexts/NotificationContext';
-import { ConnectSessionProvider } from './pages/cloud/connect/ConnectSession';
+import ExternalRedirect from './components/ExternalRedirect';
+import { DASHBOARD_URL } from './pages/auth/blacklink/handoff';
 import { NavigationProvider } from './contexts/NavigationContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { PortalProvider } from './pages/portal/PortalContext';
@@ -45,6 +46,7 @@ import Index from './pages/marketing/Index';
 const About = React.lazy(() => import('./pages/marketing/About'));
 const Sponsors = React.lazy(() => import('./pages/marketing/Sponsors'));
 const BlackwallServer = React.lazy(() => import('./pages/blackwall/BlackwallServer'));
+const BlackwallKinet = React.lazy(() => import('./pages/blackwall/BlackwallKinet'));
 
 const Collaboration = React.lazy(() => import('./pages/collaboration/Collaboration'));
 const CollaborationForm = React.lazy(() => import('./pages/collaboration/CollaborationForm'));
@@ -95,6 +97,12 @@ const InternProfile = React.lazy(() => import('./pages/intern/InternProfile'));
 const CEOProfile = React.lazy(() => import('./pages/marketing/CEO'));
 
 // ASTRA — Anoneurx Lab self-learning AI research project
+const AegisHome = React.lazy(() => import('./pages/aegis/AegisHome'));
+const AegisAboutPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisAboutPage })));
+const AegisHowItWorksPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisHowItWorksPage })));
+const AegisTrustPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisTrustPage })));
+const AegisFaqPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisFaqPage })));
+const AegisEarlyAccessPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisEarlyAccessPage })));
 const AstraLayout = React.lazy(() => import('./pages/astra/AstraLayout'));
 const AstraHome = React.lazy(() => import('./pages/astra/AstraHome'));
 const AstraWhatIsPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.WhatIsPage })));
@@ -136,30 +144,8 @@ const MentorshipApply = React.lazy(() => import('./pages/community/MentorshipApp
 // Docs subpages
 const ProjectDocs = React.lazy(() => import('./pages/docs/ProjectDocs'));
 
-// Anoneurx Apps Marketplace
-const AppsHome = React.lazy(() => import('./pages/apps/AppsHome'));
-const AppsBrowse = React.lazy(() => import('./pages/apps/AppsBrowse'));
-const AppsCategories = React.lazy(() => import('./pages/apps/AppsCategories'));
-const AppsDevelopers = React.lazy(() => import('./pages/apps/AppsDevelopers'));
-const AppsAbout = React.lazy(() => import('./pages/apps/AppsAbout'));
-const AppsDashboard = React.lazy(() => import('./pages/apps/AppsDashboard'));
-const AppsSubmit = React.lazy(() => import('./pages/apps/AppsSubmit'));
-
-// Anoneurx Banking
-const BankingLayout = React.lazy(() => import('./pages/banking/BankingLayout'));
-const BankingHome = React.lazy(() => import('./pages/banking/BankingHome'));
-const BankingFeatures = React.lazy(() => import('./pages/banking/BankingFeatures'));
-const BankingSecurity = React.lazy(() => import('./pages/banking/BankingSecurity'));
-const BankingDownload = React.lazy(() => import('./pages/banking/BankingDownload'));
-const BankingDashboard = React.lazy(() => import('./pages/banking/BankingDashboard'));
-const BankingBusinessDashboard = React.lazy(() => import('./pages/banking/BankingBusinessDashboard'));
-const BankingSignup = React.lazy(() => import('./pages/banking/BankingSignup'));
-const AppsPublisherDashboard = React.lazy(() => import('./pages/apps/AppsPublisherDashboard'));
-const BankingFAQ = React.lazy(() => import('./pages/banking/BankingFAQ'));
-const BankingAbout = React.lazy(() => import('./pages/banking/BankingAbout'));
 const Notes = React.lazy(() => import('./pages/notes/Notes'));
 const Pay = React.lazy(() => import('./pages/payment/Pay'));
-const PayDashboard = React.lazy(() => import('./pages/payment/PayDashboard'));
 
 // Black Wall OS pages
 const Blackwall = React.lazy(() => import('./pages/blackwall/Blackwall'));
@@ -175,31 +161,9 @@ const BlackwallSecurity = React.lazy(() => import('./pages/blackwall/BlackwallSe
 const BlackwallPerformance = React.lazy(() => import('./pages/blackwall/BlackwallPerformance'));
 const BlackwallSupport = React.lazy(() => import('./pages/blackwall/BlackwallSupport'));
 const BlackwallInstall = React.lazy(() => import('./pages/blackwall/BlackwallInstall'));
-const Atlas = React.lazy(() => import('./pages/atlas/Atlas'));
 const AtlasDocs = React.lazy(() => import('./pages/docs/AtlasDocs'));
 
-// Nexora pages
-const Nexora = React.lazy(() => import('./pages/nexora/Nexora'));
-const NexoraHome = React.lazy(() => import('./pages/nexora/Nexora'));
-const NexoraDownload = React.lazy(() => import('./pages/nexora/NexoraDownload'));
-const NexoraFeatures = React.lazy(() => import('./pages/nexora/NexoraFeatures'));
-const NexoraScreenshots = React.lazy(() => import('./pages/nexora/NexoraScreenshots'));
-const NexoraAbout = React.lazy(() => import('./pages/nexora/NexoraAbout'));
-const NexoraFAQ = React.lazy(() => import('./pages/nexora/NexoraFAQ'));
-const NexoraDocs = React.lazy(() => import('./pages/nexora/NexoraDocs'));
-const NexoraChangelog = React.lazy(() => import('./pages/nexora/NexoraChangelog'));
-const NexoraCommunity = React.lazy(() => import('./pages/nexora/NexoraCommunity'));
-const NexoraHelp = React.lazy(() => import('./pages/nexora/NexoraHelp'));
 const ReportBug = React.lazy(() => import('./pages/bugs/ReportBug'));
-const NexoraPrivacy = React.lazy(() => import('./pages/nexora/NexoraPrivacy'));
-const NexoraTerms = React.lazy(() => import('./pages/nexora/NexoraTerms'));
-const NexoraSecurity = React.lazy(() => import('./pages/nexora/NexoraSecurity'));
-const NexoraCompare = React.lazy(() => import('./pages/nexora/NexoraCompare'));
-const NexoraDevelopers = React.lazy(() => import('./pages/nexora/NexoraDevelopers'));
-const NexoraBlog = React.lazy(() => import('./pages/nexora/NexoraBlog'));
-const NexoraAI = React.lazy(() => import('./pages/nexora/NexoraAI'));
-const NexoraSwitch = React.lazy(() => import('./pages/nexora/NexoraSwitch'));
-const NexoraWhy = React.lazy(() => import('./pages/nexora/NexoraWhy'));
 
 // Open Source module
 const OpenSourceLayout = React.lazy(() => import('./pages/opensource/OpenSourceLayout'));
@@ -249,26 +213,6 @@ const Hackathon = React.lazy(() => import('./pages/hackathon/Hackathon'));
 const HackathonEnroll = React.lazy(() => import('./pages/hackathon/HackathonEnroll'));
 const OtherOpportunitiesApply = React.lazy(() => import('./pages/opportunities/OtherOpportunitiesApply'));
 
-// Cloud Pages
-const CloudHome = React.lazy(() => import('./pages/cloud/CloudHome'));
-const CloudProducts = React.lazy(() => import('./pages/cloud/CloudProducts'));
-const CloudPricing = React.lazy(() => import('./pages/cloud/CloudPricing'));
-const CloudDocs = React.lazy(() => import('./pages/cloud/CloudDocs'));
-const CloudStatus = React.lazy(() => import('./pages/cloud/CloudStatus'));
-const CloudSecurity = React.lazy(() => import('./pages/cloud/CloudSecurity'));
-
-// Cloud Compute Pages
-const VirtualMachines = React.lazy(() => import('./pages/cloud/compute/VirtualMachines'));
-const GPUServers = React.lazy(() => import('./pages/cloud/compute/GPUServers'));
-const BareMetal = React.lazy(() => import('./pages/cloud/compute/BareMetal'));
-const Kubernetes = React.lazy(() => import('./pages/cloud/compute/Kubernetes'));
-
-// Cloud Storage Pages
-const ObjectStorage = React.lazy(() => import('./pages/cloud/storage/ObjectStorage'));
-const BlockStorage = React.lazy(() => import('./pages/cloud/storage/BlockStorage'));
-const BackupVault = React.lazy(() => import('./pages/cloud/storage/BackupVault'));
-const ArchiveStorage = React.lazy(() => import('./pages/cloud/storage/ArchiveStorage'));
-
 // Anoneurx Connect — public site
 const ConnectSiteLayout = React.lazy(() => import('./pages/connect/ConnectSiteLayout'));
 const ConnectLanding = React.lazy(() => import('./pages/connect/ConnectLanding'));
@@ -281,36 +225,7 @@ const ConnectPricing = React.lazy(() => import('./pages/connect/ConnectPricing')
 const ConnectStatus = React.lazy(() => import('./pages/connect/ConnectStatus'));
 const ConnectChangelog = React.lazy(() => import('./pages/connect/ConnectChangelog'));
 
-// Cloud Connect (Black Wall console)
-const ConnectLayout = React.lazy(() => import('./pages/cloud/connect/ConnectLayout'));
 const ConnectAuth = React.lazy(() => import('./pages/auth/ConnectAuth'));
-const ConnectDashboard = React.lazy(() => import('./pages/cloud/connect/ConnectDashboard'));
-const ConnectNetwork = React.lazy(() => import('./pages/cloud/connect/ConnectNetwork'));
-const ConnectStorage = React.lazy(() => import('./pages/cloud/connect/ConnectStorage'));
-const ConnectUsers = React.lazy(() => import('./pages/cloud/connect/ConnectUsers'));
-const ConnectFirewall = React.lazy(() => import('./pages/cloud/connect/ConnectFirewall'));
-const ConnectTerminal = React.lazy(() => import('./pages/cloud/connect/ConnectTerminal'));
-const ConnectSettings = React.lazy(() => import('./pages/cloud/connect/ConnectSettings'));
-const ConnectDiscover = React.lazy(() => import('./pages/cloud/connect/ConnectDiscover'));
-const ConnectSSHKeys = React.lazy(() => import('./pages/cloud/connect/ConnectSSHKeys'));
-const ConnectWebhooks = React.lazy(() => import('./pages/cloud/connect/ConnectWebhooks'));
-const RequireConnectAuth = React.lazy(() => import('./pages/cloud/connect/RequireConnectAuth'));
-
-// Cloud Connect — Security Center (live data only)
-const SecurityOverview = React.lazy(() => import('./pages/cloud/connect/security/SecurityOverview'));
-const SecuritySsh = React.lazy(() => import('./pages/cloud/connect/security/SecuritySsh'));
-const SecurityBruteforce = React.lazy(() => import('./pages/cloud/connect/security/SecurityBruteforce'));
-const SecurityIpControl = React.lazy(() => import('./pages/cloud/connect/security/SecurityIpControl'));
-const SecurityPorts = React.lazy(() => import('./pages/cloud/connect/security/SecurityPorts'));
-const SecurityScan = React.lazy(() => import('./pages/cloud/connect/security/SecurityScan'));
-const SecurityIntegrity = React.lazy(() => import('./pages/cloud/connect/security/SecurityIntegrity'));
-const SecurityEvents = React.lazy(() => import('./pages/cloud/connect/security/SecurityEvents'));
-const SecuritySecrets = React.lazy(() => import('./pages/cloud/connect/security/SecuritySecrets'));
-const SecurityTls = React.lazy(() => import('./pages/cloud/connect/security/SecurityTls'));
-const SecurityBackups = React.lazy(() => import('./pages/cloud/connect/security/SecurityBackups'));
-const SecurityUpdates = React.lazy(() => import('./pages/cloud/connect/security/SecurityUpdates'));
-const SecurityRecovery = React.lazy(() => import('./pages/cloud/connect/security/SecurityRecovery'));
-const SecurityTotp = React.lazy(() => import('./pages/cloud/connect/security/SecurityTotp'));
 
 // Career Pages
 const CareersHackathon = React.lazy(() => import('./pages/careers/Hackathon'));
@@ -339,7 +254,6 @@ const LabCareers = React.lazy(() => import('./pages/lab/LabCareers'));
 const LabPrograms = React.lazy(() => import('./pages/lab/LabPrograms'));
 const LabResources = React.lazy(() => import('./pages/lab/LabResources'));
 const LabTeams = React.lazy(() => import('./pages/lab/LabTeams'));
-
 
 const CourseDetail = React.lazy(() => import('./pages/courses/CourseDetail'));
 const EnrollForm = React.lazy(() => import('./pages/courses/EnrollForm'));
@@ -452,7 +366,6 @@ function App() {
         <NavigationProvider>
           <UserProvider>
             <NotificationProvider>
-            <ConnectSessionProvider>
             <Suspense fallback={<PageLoader />}>
             <Routes>
               {/* Public Routes */}
@@ -554,6 +467,12 @@ function App() {
                 <Route path="share/:id" element={<ReadPaper />} />
                 <Route path="view-in-journal" element={<ViewInJournal />} />
                 <Route path="contact" element={<Contact />} />
+                <Route path="aegis" element={<AegisHome />} />
+                <Route path="aegis/about" element={<AegisAboutPage />} />
+                <Route path="aegis/how-it-works" element={<AegisHowItWorksPage />} />
+                <Route path="aegis/trust" element={<AegisTrustPage />} />
+                <Route path="aegis/faq" element={<AegisFaqPage />} />
+                <Route path="aegis/early-access" element={<AegisEarlyAccessPage />} />
                 {/* Team → People rename (keep team routes as backwards-compatible aliases) */}
                 <Route path="people" element={<Team />} />
                 <Route path="people/muhammadqasim" element={<Navigate to="/ceo" replace />} />
@@ -589,56 +508,17 @@ function App() {
                 <Route path="login" element={<Auth />} />
                 <Route path="signup" element={<Auth />} />
 
-                {/* Anoneurx Pay (formerly /banking) — uses its own layout wrapper */}
-                <Route path="banking" element={<Navigate to="/pay" replace />} />
-                <Route path="banking/*" element={<Navigate to="/pay" replace />} />
-                <Route path="pay" element={<BankingLayout />}>
-                  <Route index element={<BankingHome />} />
-                  <Route path="features" element={<BankingFeatures />} />
-                  <Route path="security" element={<BankingSecurity />} />
-                  <Route path="about" element={<BankingAbout />} />
-                  <Route path="download" element={<BankingDownload />} />
-                  <Route path="dashboard" element={<RequireAuth><PayDashboard /></RequireAuth>} />
-                  <Route path="business" element={<RequireAuth><PayDashboard /></RequireAuth>} />
-                  <Route path="account/:type" element={<RequireAuth><PayDashboard /></RequireAuth>} />
-                  <Route path="signup" element={<Navigate to="/auth?mode=signup&redirect=%2Fpay%2Fopen-account" replace />} />
-                  <Route path="open-account" element={<RequireAuth><BankingSignup /></RequireAuth>} />
-                  <Route path="faq" element={<BankingFAQ />} />
-                </Route>
-
                 {/* Checkout (formerly /pay) */}
                 <Route path="payment" element={<Navigate to="/checkout" replace />} />
                 <Route path="checkout" element={<Pay />} />
                 <Route path="notes" element={<Notes />} />
-                <Route path="nexora" element={<Nexora />} />
-                <Route path="nexora/download" element={<NexoraDownload />} />
-                <Route path="nexora/features" element={<NexoraFeatures />} />
-                <Route path="nexora/screenshots" element={<NexoraScreenshots />} />
-                <Route path="nexora/about" element={<NexoraAbout />} />
-                <Route path="nexora/faq" element={<NexoraFAQ />} />
-                <Route path="docs/nexora" element={<NexoraDocs />} />
-                <Route path="nexora/docs" element={<NexoraDocs />} />
                 <Route path="docs" element={<DocsHub />} />
                 <Route path="docs/getting-started" element={<DocsGettingStarted />} />
                 <Route path="docs/api-reference" element={<DocsApiReference />} />
                 <Route path="docs/deployment" element={<DocsDeployment />} />
                 <Route path="docs/contributions" element={<DocsContributions />} />
-                <Route path="nexora/changelog" element={<NexoraChangelog />} />
-                <Route path="nexora/community" element={<NexoraCommunity />} />
-                <Route path="nexora/help" element={<NexoraHelp />} />
                 <Route path="reportbug/:product" element={<ReportBug />} />
                 <Route path="reportbug" element={<ReportBug />} />
-                <Route path="nexora/report-bug" element={<ReportBug />} />
-                <Route path="nexora/privacy" element={<NexoraPrivacy />} />
-                <Route path="nexora/terms" element={<NexoraTerms />} />
-                <Route path="nexora/security" element={<NexoraSecurity />} />
-                <Route path="nexora/compare" element={<NexoraCompare />} />
-                <Route path="nexora/developers" element={<NexoraDevelopers />} />
-                <Route path="nexora/blog" element={<NexoraBlog />} />
-                <Route path="nexora-ai" element={<NexoraAI />} />
-                <Route path="switch-to-nexora" element={<NexoraSwitch />} />
-                <Route path="why-nexora" element={<NexoraWhy />} />
-                <Route path="nexora/login" element={<Auth />} />
                 <Route path="blackwall" element={<Blackwall />} />
                 <Route path="blackwall/download" element={<BlackwallDownload />} />
                 <Route path="blackwall/features" element={<BlackwallFeatures />} />
@@ -650,6 +530,7 @@ function App() {
                 <Route path="blackwall/security" element={<BlackwallSecurity />} />
                 <Route path="blackwall/performance" element={<BlackwallPerformance />} />
                 <Route path="blackwall/server" element={<BlackwallServer />} />
+                <Route path="blackwall/kinet" element={<BlackwallKinet />} />
                 <Route path="blackwall/support" element={<BlackwallSupport />} />
                 <Route path="blackwall/install" element={<BlackwallInstall />} />
                 <Route path="blackwall/login" element={<Auth />} />
@@ -657,40 +538,8 @@ function App() {
                 
 
                 {/* ATLAS language */}
-                <Route path="atlas" element={<Atlas />} />
                 <Route path="docs/atlas" element={<AtlasDocs />} />
 
-                {/* Anoneurx Apps Marketplace */}
-                <Route path="apps" element={<AppsHome />} />
-                <Route path="apps/browse" element={<AppsBrowse />} />
-                <Route path="apps/categories" element={<AppsCategories />} />
-                <Route path="apps/developers" element={<AppsDevelopers />} />
-                <Route path="apps/about" element={<AppsAbout />} />
-                <Route path="apps/dashboard" element={<RequireAuth><AppsDashboard /></RequireAuth>} />
-                <Route path="apps/publisher" element={<RequireAuth><AppsPublisherDashboard /></RequireAuth>} />
-                <Route path="apps/submit" element={<RequireAuth><AppsSubmit /></RequireAuth>} />
-                <Route path="apps/login" element={<Auth />} />
-
-                {/* Cloud Routes */}
-                <Route path="cloud" element={<CloudHome />} />
-                <Route path="cloud/products" element={<CloudProducts />} />
-                <Route path="cloud/pricing" element={<CloudPricing />} />
-                <Route path="cloud/docs" element={<CloudDocs />} />
-                <Route path="cloud/status" element={<CloudStatus />} />
-                <Route path="cloud/security" element={<CloudSecurity />} />
-                <Route path="cloud/login" element={<Auth />} />
-
-                {/* Cloud Compute Routes */}
-                <Route path="cloud/compute/virtual-machines" element={<VirtualMachines />} />
-                <Route path="cloud/compute/gpu-servers" element={<GPUServers />} />
-                <Route path="cloud/compute/bare-metal" element={<BareMetal />} />
-                <Route path="cloud/compute/kubernetes" element={<Kubernetes />} />
-
-                {/* Cloud Storage Routes */}
-                <Route path="cloud/storage/object" element={<ObjectStorage />} />
-                <Route path="cloud/storage/block" element={<BlockStorage />} />
-                <Route path="cloud/storage/backup" element={<BackupVault />} />
-                <Route path="cloud/storage/archive" element={<ArchiveStorage />} />
                 <Route path="partnership-inquiry" element={<PartnershipInquiry />} />
                 <Route path="investment-opportunities" element={<InvestmentOpportunities />} />
                 <Route path="arcadeum" element={<Arcadeum />} />
@@ -718,9 +567,6 @@ function App() {
                 <Route path="university/contact" element={<ModuleSupportPage configKey="university-contact" />} />
                 <Route path="university/support" element={<ModuleSupportPage configKey="university-support" />} />
                 <Route path="blackwall/contact" element={<ModuleSupportPage configKey="blackwall-contact" />} />
-                <Route path="pay/contact" element={<ModuleSupportPage configKey="pay-contact" />} />
-                <Route path="pay/support" element={<ModuleSupportPage configKey="pay-support" />} />
-                <Route path="cloud/contact" element={<ModuleSupportPage configKey="cloud-contact" />} />
                 <Route path="professors" element={<Navigate to="/faculty" replace />} />
                 <Route path="blockchain-systems" element={<BlockchainSystems />} />
                 <Route path="operating-systems" element={<OperatingSystems />} />
@@ -921,8 +767,6 @@ function App() {
               <Route path="/dashboard/team-portfolios" element={<StaffHomeRedirect to="team-portfolios" />} />
               <Route path="/dashboard/strategic-kpis" element={<StaffHomeRedirect to="strategic-kpis" />} />
 
-
-
               {/* Unified Participant Portal — one account, one profile, every program */}
               <Route
                 path="/portal"
@@ -979,38 +823,13 @@ function App() {
                 <Route path="pricing" element={<ConnectPricing />} />
                 <Route path="status" element={<ConnectStatus />} />
                 <Route path="changelog" element={<ConnectChangelog />} />
-                <Route path="dashboard" element={<RequireConnectAuth><ConnectLayout /></RequireConnectAuth>}>
-                  <Route index element={<ConnectDashboard />} />
-                  <Route path="discover" element={<ConnectDiscover />} />
-                  <Route path="network" element={<ConnectNetwork />} />
-                  <Route path="storage" element={<ConnectStorage />} />
-                  <Route path="users" element={<ConnectUsers />} />
-                  <Route path="firewall" element={<ConnectFirewall />} />
-                  <Route path="terminal" element={<ConnectTerminal />} />
-                  <Route path="ssh-keys" element={<ConnectSSHKeys />} />
-                  <Route path="webhooks" element={<ConnectWebhooks />} />
-                  <Route path="settings" element={<ConnectSettings />} />
-                  <Route path="security" element={<SecurityOverview />} />
-                  <Route path="ssh" element={<SecuritySsh />} />
-                  <Route path="bruteforce" element={<SecurityBruteforce />} />
-                  <Route path="ip-control" element={<SecurityIpControl />} />
-                  <Route path="ports" element={<SecurityPorts />} />
-                  <Route path="scan" element={<SecurityScan />} />
-                  <Route path="integrity" element={<SecurityIntegrity />} />
-                  <Route path="events" element={<SecurityEvents />} />
-                  <Route path="secrets" element={<SecuritySecrets />} />
-                  <Route path="tls" element={<SecurityTls />} />
-                  <Route path="backups" element={<SecurityBackups />} />
-                  <Route path="updates" element={<SecurityUpdates />} />
-                  <Route path="recovery" element={<SecurityRecovery />} />
-                  <Route path="totp" element={<SecurityTotp />} />
-                </Route>
+                {/* The dashboard now lives at blacklink.anoneurx.com (repo: blacklinksetups.github.io). */}
+                <Route path="dashboard/*" element={<ExternalRedirect to={DASHBOARD_URL} />} />
               </Route>
 
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
-            </ConnectSessionProvider>
             </NotificationProvider>
           </UserProvider>
         </NavigationProvider>

@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { Loader2, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -7,9 +6,9 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
-import { useConnectSession } from "../cloud/connect/ConnectSession";
-import { createSessionStrict, isLiveBackend } from "../cloud/connect/api";
-import type { SessionInfo } from "../cloud/connect/api";
+import { createSessionStrict, isLiveBackend } from "./blacklink/api";
+import type { SessionInfo } from "./blacklink/api";
+import { handOffToDashboard } from "./blacklink/handoff";
 import logoJpeg from "@/assets/blacklink/logo.svg";
 
 const connectSchema = z.object({
@@ -22,8 +21,8 @@ const inputClass =
   "bg-white/[0.06] border-white/15 text-white placeholder:text-gray-500 h-11 focus-visible:ring-offset-0";
 
 export const ConnectAuth = () => {
-  const { signIn, connect } = useConnectSession();
-  const navigate = useNavigate();
+  // Page to reopen on the dashboard after sign-in (sent by blacklink.anoneurx.com).
+  const returnPath = new URLSearchParams(window.location.search).get("return");
 
   const [ip, setIp] = useState("");
   const [username, setUsername] = useState("");
@@ -53,33 +52,26 @@ export const ConnectAuth = () => {
       if (!isLiveBackend()) {
         // No console backend configured — local demo session only.
         await new Promise((r) => setTimeout(r, 600));
-        signIn(`${username}@${ip}`);
-        connect({
-          name: `Node (${ip})`,
-          host,
-          username,
-          port,
-        });
         toast.success("Demo mode — connect a Blacklink console backend for live data.");
-        navigate("/blacklink/dashboard");
+        handOffToDashboard(
+          { user: `${username}@${ip}`, server: { name: `Node (${ip})`, host, username, port }, token: null },
+          returnPath
+        );
         return;
       }
 
       const result = await createSessionStrict({ host, port, username, password });
       if (result.ok && result.body && "token" in result.body && result.body.token) {
         const session = result.body as SessionInfo;
-        signIn(`${session.username}@${session.host}`);
-        connect(
-          {
-            name: `Node (${session.host})`,
-            host: session.host,
-            username: session.username,
-            port: session.port,
-          },
-          session.token
-        );
         toast.success(`Connected to node ${session.host} (${session.hostname})`);
-        navigate("/blacklink/dashboard");
+        handOffToDashboard(
+          {
+            user: `${session.username}@${session.host}`,
+            server: { name: `Node (${session.host})`, host: session.host, username: session.username, port: session.port },
+            token: session.token,
+          },
+          returnPath
+        );
         return;
       }
 

@@ -29,7 +29,6 @@ const PREVIEW_URL = `http://localhost:${PREVIEW_PORT}`;
 //   /opensource      -> "ANONEURX | Open Source"
 //   /opensource/lynx -> "OPEN SOURCE | LYNX"
 const SEO_SECTIONS = [
-  ["/nexora-ai", "Nexora AI", ["Nexora AI"]],
   ["/opensource", "Open Source", ["Open Source", "Opensource"]],
   ["/blackwall", "Black Wall", ["Black Wall", "Blackwall"]],
   ["/blacklink", "Black Link", ["Black Link", "Blacklink"]],
@@ -39,9 +38,7 @@ const SEO_SECTIONS = [
   ["/hackathon", "Hackathon", ["Anoneurx Hackathon", "Hackathon"]],
   ["/careers", "Careers", ["Careers"]],
   ["/research", "Research", ["Anoneurx Research", "Research"]],
-  ["/cloud", "Anoneurx Cloud", ["Anoneurx Cloud", "Cloud"]],
   ["/astra", "ASTRA", ["ASTRA", "Astra"]],
-  ["/nexora", "Nexora", ["Nexora"]],
   ["/courses", "Courses", ["Courses"]],
   ["/faculty", "Faculty", ["Faculty"]],
   ["/intern", "Interns", ["Anoneurx Interns", "Interns"]],
@@ -50,12 +47,9 @@ const SEO_SECTIONS = [
   ["/connect", "Connect", ["Anoneurx Connect", "Connect"]],
   ["/docs", "Documentation", ["Documentation", "Docs"]],
   ["/benchmark", "Benchmarks", ["Benchmarks", "Benchmark"]],
-  ["/apps", "Apps", ["Anoneurx Apps", "Apps"]],
   ["/blogs", "Blog", ["Anoneurx Blog", "Blog"]],
-  ["/pay", "Anoneurx Pay", ["Pay"]],
   ["/lab", "Lab", ["Anoneurx Lab", "Lab"]],
   ["/notes", "Notes", ["Notes"]],
-  ["/atlas", "ATLAS", ["ATLAS Language", "ATLAS"]],
 ];
 
 const findSection = (pathname) =>
@@ -150,7 +144,7 @@ const routes = [
   {
     path: "/",
     title: "Anoneurx",
-    description: "Anoneurx builds Black Wall OS, the Nexora browser, Anoneurx Cloud, Anoneurx Pay and the ASTRA research lab, and maintains open source developer tools and published research.",
+    description: "Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research.",
     ogImage: "/og-images/og-home.png",
     jsonLd: [
       {
@@ -177,6 +171,36 @@ const routes = [
     path: "/about",
     title: "About Anoneurx",
     description: "Anoneurx is a global software company shipping operating systems, AI, cloud and open source infrastructure for developers.",
+  },
+  {
+    path: "/aegis",
+    title: "Aegis — AI Security",
+    description: "Aegis is an AI security engineer: it finds bugs and vulnerabilities before you ship, blocks attacks as they happen, hardens your servers and proposes fixes your team can merge.",
+  },
+  {
+    path: "/aegis/about",
+    title: "About Aegis",
+    description: "Why Anoneurx is building Aegis, an AI security engineer for apps and servers, and the principles it is built on.",
+  },
+  {
+    path: "/aegis/how-it-works",
+    title: "How Aegis works",
+    description: "How Aegis connects to your code and servers, finds vulnerabilities, blocks attacks in production and proposes fixes.",
+  },
+  {
+    path: "/aegis/trust",
+    title: "Aegis Trust & Privacy",
+    description: "How Aegis protects your code, data and servers: least-privilege access, encryption, human approval, audit logs and responsible disclosure.",
+  },
+  {
+    path: "/aegis/faq",
+    title: "Aegis FAQ",
+    description: "Answers to common questions about Aegis: what it does, what it can access, and how fixes and blocking work.",
+  },
+  {
+    path: "/aegis/early-access",
+    title: "Aegis Early Access",
+    description: "Request early access to Aegis, the AI security engineer for your apps and servers.",
   },
   {
     path: "/contact",
@@ -336,7 +360,7 @@ const routes = [
     path: "/docs",
     title: "Documentation Hub — Guides, API Reference & Deployment",
     description:
-      "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS, Nexora, ATLAS and Anoneurx Cloud.",
+      "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS and ATLAS.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -382,12 +406,6 @@ const routes = [
     title: "Black Wall OS Documentation",
     description:
       "Black Wall OS documentation — installation, syscall bindings, architecture and the enclave security model.",
-  },
-  {
-    path: "/docs/nexora",
-    title: "Nexora Documentation",
-    description:
-      "Nexora browser documentation — configuration, sync, extensions and network privacy controls.",
   },
   {
     path: "/docs/atlas",
@@ -468,6 +486,11 @@ const routes = [
     description: "Black Wall Server OS — a hardened Anoneurx operating system for servers. Zero-trust, container-native, air-gap capable.",
   },
   {
+    path: "/blackwall/kinet",
+    title: "Black Wall Kinet — Robotics OS",
+    description: "Black Wall Kinet is the Black Wall operating system for robotics: a real-time core with motion safety, sensor pipelines, on-device AI and secure fleet updates.",
+  },
+  {
     path: "/blackwall/install",
     title: "Install Black Wall OS",
     description: "Step-by-step installation instructions for Black Wall OS.",
@@ -486,106 +509,6 @@ const routes = [
     path: "/docs/blackwall",
     title: "Black Wall OS Documentation",
     description: "Guides, kernel specs, shell manual and developer docs for Black Wall OS.",
-  },
-  {
-    path: "/nexora",
-    title: "Nexora — AI-Augmented Private Browser",
-    description: "Nexora is the fast, private, AI-augmented browser from Anoneurx.",
-  },
-  {
-    path: "/nexora/download",
-    title: "Download Nexora Browser",
-    description: "Download Nexora for macOS, Windows and Linux.",
-  },
-  {
-    path: "/nexora/features",
-    title: "Nexora Features",
-    description: "Every feature in Nexora — AI, privacy, performance and productivity.",
-  },
-  {
-    path: "/nexora/screenshots",
-    title: "Nexora Screenshots",
-    description: "Screenshots of the Nexora browser interface.",
-  },
-  {
-    path: "/nexora/about",
-    title: "About Nexora",
-    description: "The mission and roadmap behind Nexora.",
-  },
-  {
-    path: "/nexora/faq",
-    title: "Nexora FAQ",
-    description: "Frequently asked questions about Nexora.",
-  },
-  {
-    path: "/docs/nexora",
-    title: "Nexora Documentation",
-    description: "Guides, references and API docs for Nexora.",
-  },
-  {
-    path: "/nexora/changelog",
-    title: "Nexora Changelog",
-    description: "Release notes for every Nexora version.",
-  },
-  {
-    path: "/nexora/community",
-    title: "Nexora Community",
-    description: "Join the Nexora community — forums, chat and events.",
-  },
-  {
-    path: "/nexora/help",
-    title: "Nexora Help Center",
-    description: "Troubleshooting, setup and support for Nexora.",
-  },
-  {
-    path: "/nexora/privacy",
-    title: "Nexora Privacy Policy",
-    description: "How Nexora protects your data — the privacy policy in full.",
-  },
-  {
-    path: "/nexora/terms",
-    title: "Nexora Terms of Service",
-    description: "The terms of service for using Nexora.",
-  },
-  {
-    path: "/nexora/security",
-    title: "Nexora Security",
-    description: "The Nexora security model, disclosures and bug bounty.",
-  },
-  {
-    path: "/nexora/compare",
-    title: "Nexora vs Other Browsers",
-    description: "How Nexora stacks up against Chrome, Firefox, Edge, Brave and Safari.",
-  },
-  {
-    path: "/nexora/developers",
-    title: "Nexora for Developers",
-    description: "Build extensions and web experiences for Nexora.",
-  },
-  {
-    path: "/nexora/blog",
-    title: "Nexora Blog",
-    description: "Product updates and engineering deep-dives from the Nexora team.",
-  },
-  {
-    path: "/nexora-ai",
-    title: "Nexora AI",
-    description: "The Nexora AI assistant — private, local and lightning fast.",
-  },
-  {
-    path: "/switch-to-nexora",
-    title: "Switch to Nexora",
-    description: "Import your bookmarks, history and passwords from any browser in one click.",
-  },
-  {
-    path: "/why-nexora",
-    title: "Why Nexora",
-    description: "The four reasons developers switch to Nexora.",
-  },
-  {
-    path: "/atlas",
-    title: "ATLAS Language — Anoneurx",
-    description: "ATLAS is Anoneurx's systems programming language with memory safety and zero-cost abstractions.",
   },
   {
     path: "/astra",
@@ -620,121 +543,6 @@ const routes = [
     path: "/docs/atlas",
     title: "ATLAS Documentation — Anoneurx",
     description: "Language specification, tutorials and compiler documentation for ATLAS.",
-  },
-  {
-    path: "/cloud",
-    title: "Anoneurx Cloud — Global Cloud Infrastructure",
-    description: "Anoneurx Cloud — VMs, GPU servers, Kubernetes, object storage and CDN across global regions.",
-  },
-  {
-    path: "/cloud/products",
-    title: "Anoneurx Cloud Products",
-    description: "Every Anoneurx Cloud product — compute, storage, networking, AI and databases.",
-  },
-  {
-    path: "/cloud/pricing",
-    title: "Anoneurx Cloud Pricing",
-    description: "Transparent, predictable pricing across every Anoneurx Cloud product.",
-  },
-  {
-    path: "/cloud/docs",
-    title: "Anoneurx Cloud Docs",
-    description: "Guides, references and API docs for Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/status",
-    title: "Anoneurx Cloud Status",
-    description: "Live status of every Anoneurx Cloud region and service.",
-  },
-  {
-    path: "/cloud/security",
-    title: "Anoneurx Cloud Security",
-    description: "Compliance, certifications and security posture of Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/contact",
-    title: "Contact Anoneurx Cloud",
-    description: "Reach Anoneurx Cloud — sales, architecture, billing and enterprise support.",
-  },
-  {
-    path: "/cloud/compute/virtual-machines",
-    title: "Virtual Machines — Anoneurx Cloud",
-    description: "High-performance VMs across global regions on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/compute/gpu-servers",
-    title: "GPU Servers — Anoneurx Cloud",
-    description: "NVIDIA and AMD GPU servers for AI training and inference on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/compute/bare-metal",
-    title: "Bare Metal Servers — Anoneurx Cloud",
-    description: "Dedicated bare metal servers with hourly billing on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/compute/kubernetes",
-    title: "Managed Kubernetes — Anoneurx Cloud",
-    description: "Production-ready managed Kubernetes on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/storage/object",
-    title: "Object Storage — Anoneurx Cloud",
-    description: "S3-compatible object storage on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/storage/block",
-    title: "Block Storage — Anoneurx Cloud",
-    description: "High-performance NVMe block storage on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/storage/backup",
-    title: "Backup Vault — Anoneurx Cloud",
-    description: "Encrypted backup vault with instant restore on Anoneurx Cloud.",
-  },
-  {
-    path: "/cloud/storage/archive",
-    title: "Archive Storage — Anoneurx Cloud",
-    description: "Cold archive storage at the best per-TB price on Anoneurx Cloud.",
-  },
-  {
-    path: "/pay",
-    title: "Anoneurx Pay — Modern Digital Banking",
-    description: "Anoneurx Pay is a global, modern digital banking platform for individuals and businesses.",
-  },
-  {
-    path: "/pay/features",
-    title: "Anoneurx Pay Features",
-    description: "Every feature of Anoneurx Pay — accounts, cards, transfers, savings and business tools.",
-  },
-  {
-    path: "/pay/security",
-    title: "Anoneurx Pay Security",
-    description: "How Anoneurx Pay protects your money — encryption, fraud detection and compliance.",
-  },
-  {
-    path: "/pay/about",
-    title: "About Anoneurx Pay",
-    description: "The mission and licences behind Anoneurx Pay.",
-  },
-  {
-    path: "/pay/download",
-    title: "Download Anoneurx Pay",
-    description: "Download the Anoneurx Pay app for iOS and Android.",
-  },
-  {
-    path: "/pay/faq",
-    title: "Anoneurx Pay FAQ",
-    description: "Frequently asked questions about Anoneurx Pay.",
-  },
-  {
-    path: "/pay/contact",
-    title: "Contact Anoneurx Pay",
-    description: "Reach Anoneurx Pay — accounts, disputes, business banking and compliance.",
-  },
-  {
-    path: "/pay/support",
-    title: "Anoneurx Pay Support",
-    description: "Help with Anoneurx Pay — cards, transfers, disputes, verification and business accounts.",
   },
   {
     path: "/checkout",
@@ -954,31 +762,6 @@ const routes = [
     path: "/contributions/rewards",
     title: "Contributor Rewards — Anoneurx",
     description: "Grants, bounties and swag for top Anoneurx contributors.",
-  },
-  {
-    path: "/apps",
-    title: "Anoneurx Apps — Discover Powerful Apps",
-    description: "The Anoneurx apps marketplace — curated apps from global developers, privacy focused.",
-  },
-  {
-    path: "/apps/browse",
-    title: "Browse Apps — Anoneurx",
-    description: "Browse every app on the Anoneurx marketplace.",
-  },
-  {
-    path: "/apps/categories",
-    title: "App Categories — Anoneurx",
-    description: "Discover apps by category on the Anoneurx marketplace.",
-  },
-  {
-    path: "/apps/developers",
-    title: "Anoneurx Developers",
-    description: "Ship your app on Anoneurx — publishing, revenue share and analytics.",
-  },
-  {
-    path: "/apps/about",
-    title: "About Anoneurx Apps",
-    description: "The story behind the Anoneurx apps marketplace.",
   },
   {
     path: "/artificial-intelligence",

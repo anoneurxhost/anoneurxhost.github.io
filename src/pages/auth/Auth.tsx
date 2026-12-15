@@ -15,15 +15,11 @@ import logoSvg from "@/assets/logo.jpeg";
 import { LoginComponent } from "./LoginComponent";
 import { DEMO_ACCOUNTS } from "./demoAccounts";
 import { SignupComponent } from "./SignupComponent";
-import { PayComponent } from "./PayComponent";
-import { PaySignupComponent } from "./PaySignupComponent";
 import { ConnectAuth } from "./ConnectAuth";
 
 type Mode =
   | "login"
   | "signup"
-  | "pay"
-  | "pay-signup"
   | "blacklink"
   | "connect"
   | "forgot"
@@ -32,8 +28,6 @@ type Mode =
 const MODES: Mode[] = [
   "login",
   "signup",
-  "pay",
-  "pay-signup",
   "blacklink",
   "connect",
   "forgot",
@@ -76,10 +70,7 @@ const Auth = () => {
 
   const brandName = useMemo(() => {
     const path = window.location.pathname.toLowerCase();
-    if (path.includes("cloud")) return "Anoneurx Cloud";
-    if (path.includes("apps") || path.includes("store")) return "Anoneurx Store";
     if (path.includes("blackwall")) return "Black Wall";
-    if (path.includes("nexora")) return "Nexora";
     return "Anoneurx";
   }, []);
 
@@ -123,24 +114,6 @@ const Auth = () => {
         (account) => account.email.toLowerCase() === email.toLowerCase() && account.password === password
       );
       if (demoAccount) {
-        if (demoAccount.payType) {
-          localStorage.setItem("pay_account_type", demoAccount.payType);
-          finishLogin(
-            {
-              _id: `demo-${demoAccount.label.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`,
-              anxId: demoAccount.anxId,
-              programIds: demoAccount.programIds,
-              email: demoAccount.email,
-              name: demoAccount.name,
-              token: "demo-token",
-              roles: demoAccount.roles,
-              memberships: demoAccount.memberships,
-            },
-            email
-          );
-          navigate(`/pay/account/${demoAccount.payType}`);
-          return;
-        }
         finishLogin(
           {
             _id: `demo-${demoAccount.label.replace(/[^a-z0-9]+/gi, "-").toLowerCase()}`,
@@ -271,58 +244,6 @@ const Auth = () => {
     }
   };
 
-  const handlePaySignupSubmit = async ({ firstName, lastName, email, phone, country, currency, accountType }: {
-    firstName: string;
-    lastName: string;
-    email: string;
-    phone: string;
-    country: string;
-    currency: string;
-    accountType: string;
-  }) => {
-    setError(null);
-    setLoading(true);
-    try {
-      await apiClient.post("/auth/pay-signup", {
-        name: `${firstName} ${lastName}`,
-        email,
-        phone,
-        country,
-        currency,
-        accountType,
-      });
-      localStorage.setItem("pay_account_type", accountType);
-      trackAuth("pay_signup_success", { mode: "pay-signup", accountType });
-      toast({ title: "Account created", description: `Your ${accountType} Anoneurx Pay account has been created successfully.` });
-      navigate(`/pay/account/${accountType}`);
-    } catch (err: any) {
-      const msg = err?.message || "Failed to create your Anoneurx Pay account.";
-      trackAuth("failure", { mode: "pay-signup" });
-      setError(msg);
-      throw new Error(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const handlePaySubmit = async ({ email, plan, paymentMethod }: { email: string; plan: string; paymentMethod: string }) => {
-    setError(null);
-    setLoading(true);
-    try {
-      await apiClient.post("/auth/pay", { email, plan, paymentMethod });
-      trackAuth("pay_success", { mode: "pay" });
-      toast({ title: "Payment successful", description: `You've subscribed to ${plan} plan!` });
-      setMode("login");
-    } catch (err: any) {
-      const msg = err?.message || "Payment failed. Please try again.";
-      trackAuth("failure", { mode: "pay" });
-      setError(msg);
-      throw new Error(msg);
-    } finally {
-      setLoading(false);
-    }
-  };
-
   return (
     <PageTransition>
       <SEO noindex />
@@ -347,31 +268,8 @@ const Auth = () => {
                 loading={loading}
                 error={error}
                 onNavigateToLogin={() => setMode("login")}
-                onNavigateToPay={() => setMode("pay")}
                 onSubmitSignup={handleSignupSubmit}
                 onVerifyCode={handleVerifySubmit}
-              />
-            )}
-
-            {mode === "pay" && (
-              <PayComponent
-                brandName={brandName}
-                loading={loading}
-                error={error}
-                onNavigateToLogin={() => setMode("login")}
-                onNavigateToSignup={() => setMode("signup")}
-                onSubmitPay={handlePaySubmit}
-              />
-            )}
-
-            {mode === "pay-signup" && (
-              <PaySignupComponent
-                brandName={brandName}
-                loading={loading}
-                error={error}
-                onNavigateToLogin={() => setMode("login")}
-                onNavigateToPay={() => setMode("pay")}
-                onSubmitSignup={handlePaySignupSubmit}
               />
             )}
 

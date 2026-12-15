@@ -1,7 +1,7 @@
 import { Button } from "@/components/ui/button";
 import { Link, useLocation } from "react-router-dom";
 import { useState } from "react";
-import { Menu, X, LogOut, User, Bell, Search } from "lucide-react";
+import { Menu, X, LogOut, User, Bell } from "lucide-react";
 import { useNavigation } from "@/contexts/NavigationContext";
 import { useAuth } from "@/contexts/AuthContext";
 import { useNotifications } from "@/contexts/NotificationContext";
@@ -29,11 +29,8 @@ const Navigation = () => {
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
   // Updated nav items - removed Our Blogs and Our Dev Team, added Portfolio
-  const isNexora = location.pathname.startsWith('/nexora');
   const isBlackwall = location.pathname.startsWith('/blackwall');
-  const isCloud = location.pathname.startsWith('/cloud');
-  const isApps = location.pathname.startsWith('/apps');
-  const isBanking = location.pathname.startsWith('/pay');
+  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
   const isResearch = /^\/(research|view-in-journal|strategic-kpis|read|collaboration)(\/|$)/.test(location.pathname);
   const isOpensource = location.pathname.startsWith('/opensource');
   const isLab = location.pathname.startsWith('/lab');
@@ -41,28 +38,18 @@ const Navigation = () => {
   const isUniversity = /^\/(university|professors|courses|intern|faculty)/.test(location.pathname);
   const isConnect = location.pathname.startsWith("/blacklink");
 
-  const navItems = isNexora ? [
-    { name: "Home", path: "/nexora" },
-    { name: "About", path: "/nexora/about" },
-    { name: "Contact", path: "/contact" },
+  const navItems = isAegis ? [
+    { name: "Overview", path: "/aegis" },
+    { name: "How it works", path: "/aegis/how-it-works" },
+    { name: "Trust", path: "/aegis/trust" },
+    { name: "About", path: "/aegis/about" },
+    { name: "FAQ", path: "/aegis/faq" },
   ] : isBlackwall ? [
     { name: "Home", path: "/blackwall" },
     { name: "About", path: "/blackwall/about" },
-    { name: "Black Wall Server", path: "/blackwall/server" },
+    { name: "Server", path: "/blackwall/server" },
+    { name: "Kinet", path: "/blackwall/kinet" },
     { name: "Support", path: "/blackwall/support" },
-  ] : isCloud ? [
-    { name: "Home", path: "/cloud" },
-    { name: "About", path: "/about" },
-    { name: "Contact", path: "/contact" },
-    { name: "Connect To Servers", path: "/auth?mode=blacklink" },
-  ] : isApps ? [
-    { name: "Home", path: "/apps" },
-    { name: "Apps", path: "/apps/browse" },
-    { name: "About", path: "/apps/about" },
-  ] : isBanking ? [
-    { name: "Home", path: "/pay" },
-    { name: "About", path: "/pay/about" },
-    { name: "Contact", path: "/contact" },
   ] : isOpensource ? [
     { name: "Home", path: "/opensource" },
     { name: "About", path: "/opensource/about" },
@@ -86,8 +73,6 @@ const Navigation = () => {
     { name: "Collaboration", path: "/collaboration" },
   ] : [
     { name: "Black Wall", path: "/blackwall" },
-    { name: "Anoneurx Pay", path: "/pay" },
-    { name: "Cloud", path: "/cloud" },
     { name: "University", path: "/university" },
     { name: "Black Link", path: "/blacklink" },
   ];
@@ -164,26 +149,6 @@ const Navigation = () => {
           ))}
         </div>
 
-        {/* Search Bar (Store only) */}
-        {isApps && (
-          <div className="hidden lg:flex flex-1 max-w-xs mx-4">
-            <div className="relative w-full group">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
-              <input
-                type="text"
-                placeholder="Search apps..."
-                className="w-full h-9 pl-9 pr-4 rounded-lg bg-white/5 border border-white/10 text-[11px] text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500/40 focus:bg-white/10 transition-all shadow-inner"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    const val = (e.target as HTMLInputElement).value;
-                    window.location.href = `/en-us/apps/browse?q=${encodeURIComponent(val)}`;
-                  }
-                }}
-              />
-            </div>
-          </div>
-        )}
-
         {/* Auth Buttons & Notifications */}
         <div className="hidden lg:flex items-center space-x-4">
           {user ? (
@@ -214,9 +179,16 @@ const Navigation = () => {
             </div>
           ) : (
             <>
-              {(isNexora || isBlackwall) ? (
+              {isAegis ? (
                 <Link
-                  to={isNexora ? "/nexora/download" : "/blackwall/download"}
+                  to="/aegis/early-access"
+                  className="inline-flex h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-white/90"
+                >
+                  Early access
+                </Link>
+              ) : isBlackwall ? (
+                <Link
+                  to="/blackwall/download"
                   className="relative group text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300"
                 >
                   Download
@@ -225,7 +197,7 @@ const Navigation = () => {
                 </Link>
               ) : (
                 <Link
-                  to={isApps ? "/apps/login" : isCloud ? "/cloud/login" : "/auth?mode=login"}
+                  to="/auth?mode=login"
                   className="relative group text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300"
                 >
                   Login
@@ -233,19 +205,6 @@ const Navigation = () => {
                 </Link>
               )}
             </>
-          )}
-
-          {/* Banking Login Button (overwrites generic auth for banking routes) */}
-          {isBanking && (
-            <div className="hidden lg:flex items-center space-x-4">
-              <Link
-                to="/auth?mode=pay-signup"
-                className="relative group text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300"
-              >
-                Sign Up
-                <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-fuchsia-600 to-blue-700 transition-all duration-300 group-hover:w-full"></span>
-              </Link>
-            </div>
           )}
         </div>
 
@@ -267,21 +226,6 @@ const Navigation = () => {
       {isMobileMenuOpen && (
         <div className="lg:hidden fixed inset-x-0 top-[72px] bg-black/60 backdrop-blur-3xl border-t border-white/10 z-50">
           <nav className="flex flex-col p-4 space-y-3">
-            {isApps && (
-              <div className="relative mb-2 group">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-slate-400 group-focus-within:text-blue-400" />
-                <input
-                  type="text"
-                  placeholder="Search store..."
-                  className="w-full h-10 pl-10 pr-4 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-blue-500/40"
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      window.location.href = `/en-us/apps/browse?q=${encodeURIComponent((e.target as HTMLInputElement).value)}`;
-                    }
-                  }}
-                />
-              </div>
-            )}
 
             <div className="space-y-1">
               {navItems.map((item) => (
@@ -325,14 +269,18 @@ const Navigation = () => {
               </div>
             ) : (
               <div className="pt-4 border-t border-white/10 space-y-3">
-                {(isNexora || isBlackwall) ? (
-                  <Link to={isNexora ? "/nexora/download" : "/blackwall/download"} className="block" onClick={() => setIsMobileMenuOpen(false)}>
+                {isAegis ? (
+                  <Link to="/aegis/early-access" className="block" onClick={() => setIsMobileMenuOpen(false)}>
+                    <Button className="h-12 w-full rounded-xl bg-white font-bold text-slate-950 hover:bg-white/90">Early access</Button>
+                  </Link>
+                ) : isBlackwall ? (
+                  <Link to="/blackwall/download" className="block" onClick={() => setIsMobileMenuOpen(false)}>
                     <Button className="w-full h-12 rounded-xl bg-gradient-to-r from-fuchsia-600 to-blue-600 text-white font-bold shadow-lg shadow-fuchsia-600/20 active:scale-[0.98] transition-all">
                       Download Now
                     </Button>
                   </Link>
                 ) : (
-                  <Link to={isApps ? "/apps/login" : isCloud ? "/cloud/login" : isBanking ? "/auth?mode=pay-signup" : "/auth"} className="block" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Link to="/auth" className="block" onClick={() => setIsMobileMenuOpen(false)}>
                     <Button className="w-full h-12 rounded-xl bg-white/10 text-white font-bold border border-white/10 active:scale-[0.98] transition-all relative group overflow-hidden">
                       <span className="relative z-10 text-white">Login</span>
                       <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-fuchsia-600/20 opacity-0 group-hover:opacity-100 transition-opacity" />

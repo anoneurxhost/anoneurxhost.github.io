@@ -8,10 +8,6 @@
 
   <!-- MODULE LOGINS -->
   <url><loc>https://anoneurx.com/en-us/blackwall/login</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/cloud/login</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/cloud/connect/auth</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/login</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/apps/login</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- VERIFICATION FLOWS -->
   <url><loc>https://anoneurx.com/en-us/hackathon/verify</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>

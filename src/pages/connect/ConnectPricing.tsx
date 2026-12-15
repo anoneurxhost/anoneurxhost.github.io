@@ -16,7 +16,7 @@ const ConnectPricing = () => (
           </p>
           <div className="mt-6 flex flex-wrap justify-center gap-3">
             {["Free", "Personal", "Business", "Enterprise"].map((p) => (
-              <span key={p} className="rounded-full border border-blue-200 bg-blue-50 px-4 py-1.5 text-sm font-medium text-blue-700 ring-1 ring-blue-100 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400 dark:ring-0">
+              <span key={p} className="rounded-full border border-violet-200 bg-violet-50 px-4 py-1.5 text-sm font-medium text-violet-700 ring-1 ring-violet-100 dark:border-white/10 dark:bg-white/[0.03] dark:text-slate-400 dark:ring-0">
                 {p}
               </span>
             ))}

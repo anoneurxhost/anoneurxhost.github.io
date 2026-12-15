@@ -43,8 +43,8 @@ const ReportBug = () => {
     ],
     accent: "text-blue-400"
   } : {
-    title: "Nexora Engine Insights",
-    description: "Help us refine the nexus between speed and privacy.",
+    title: "Product Insights",
+    description: "Help us track down what went wrong and where.",
     tips: [
       { icon: Laptop, text: "Export console logs (F12) for rendering or JS errors." },
       { icon: Compass, text: "Specify the URL where the misbehavior occurred." },
@@ -73,7 +73,7 @@ const ReportBug = () => {
                   <CardDescription className="text-gray-400 mb-10 leading-relaxed text-sm">
                     The engineering teams for <span className="text-white font-bold capitalize">{product}</span> have been notified. Your contribution accelerates our stability roadmap.
                   </CardDescription>
-                  <Link to={isBlackwall ? '/blackwall' : '/nexora'}>
+                  <Link to={isBlackwall ? '/blackwall' : '/'}>
                     <Button variant="glass" className="w-full h-14 rounded-[5px] text-sm font-bold uppercase tracking-[0.2em] transition-all">
                       Return to Workspace
                     </Button>

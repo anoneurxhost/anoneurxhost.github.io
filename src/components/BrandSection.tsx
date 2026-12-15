@@ -64,35 +64,20 @@ export const SocialRow = () => {
 
 export const BrandSection = () => {
   const location = useLocation();
-  const isNexora = location.pathname.startsWith('/nexora');
   const isBlackwall = location.pathname.startsWith('/blackwall');
-  const isCloud = location.pathname.startsWith('/cloud');
+  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
 
-  const isApps = location.pathname.startsWith('/apps');
-  const isBanking = location.pathname.startsWith('/pay');
 
-  if (isNexora) {
+
+
+  if (isAegis) {
     return (
       <div className="lg:w-1/3">
-        <Link to="/nexora" className="flex items-center gap-3 mb-6">
-          <span className="text-xl font-bold tracking-tighter text-white font-brand">NEXORA</span>
+        <Link to="/aegis" className="flex items-center gap-3 mb-6">
+          <span className="text-xl font-bold tracking-tighter text-white font-brand">AEGIS</span>
         </Link>
         <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-4">
-          The next frontier of browsing. A system designed for privacy, speed, and deep integration with the Anoneurx ecosystem.
-        </p>
-        <SocialRow />
-      </div>
-    );
-  }
-
-  if (isCloud) {
-    return (
-      <div className="lg:w-1/3">
-        <Link to="/cloud" className="flex items-center gap-3 mb-6">
-          <span className="text-xl font-bold tracking-tighter text-white font-brand">CLOUD</span>
-        </Link>
-        <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-4">
-          High-performance infrastructure for world-scale applications. Scalable, secure, and developer-first.
+          An AI security engineer that finds the flaw before attackers do, and helps your team fix it.
         </p>
         <SocialRow />
       </div>
@@ -113,32 +98,6 @@ export const BrandSection = () => {
     );
   }
 
-  if (isApps) {
-    return (
-      <div className="lg:w-1/3">
-        <Link to="/apps" className="flex items-center gap-3 mb-6">
-          <span className="text-xl font-bold tracking-tighter text-white font-brand">ANONEURX STORE</span>
-        </Link>
-        <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-4">
-          Discover a premium marketplace for apps, themes, and extensions built for the Anoneurx ecosystem.
-        </p>
-        <SocialRow />
-      </div>
-    );
-  }
-  if (isBanking) {
-    return (
-      <div className="lg:w-1/3">
-        <Link to="/pay" className="flex items-center gap-3 mb-6">
-          <span className="text-xl font-bold tracking-tighter text-white font-brand">ANONEURX  PAY</span>
-        </Link>
-        <p className="text-gray-400 text-sm leading-relaxed max-w-xs mb-4">
-          A new era of digital banking. Secure, fast, and built for the next generation of builders and creators.
-        </p>
-        <SocialRow />
-      </div>
-    );
-  }
 
   return (
     <div className="flex-1 max-w-sm">

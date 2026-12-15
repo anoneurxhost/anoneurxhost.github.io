@@ -13,7 +13,7 @@ export const Home: React.FC = () => {
     url: "https://anoneurx.com",
     logo: "https://anoneurx.com/assets/logo.jpeg",
     description:
-      "Anoneurx builds Black Wall OS, the Nexora browser, Anoneurx Cloud, Anoneurx Pay and the ASTRA research lab, and maintains open source developer tools and published research.",
+      "Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research.",
     sameAs: [
       "https://github.com/anoneurx",
       "https://twitter.com/anoneurx",
@@ -32,16 +32,16 @@ export const Home: React.FC = () => {
     <PageTransition>
       <SEO
         title="Anoneurx"
-        description="Anoneurx builds Black Wall OS, the Nexora browser, Anoneurx Cloud, Anoneurx Pay and the ASTRA research lab, and maintains open source developer tools and published research."
+        description="Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research."
         path="/"
         jsonLd={jsonLdOrganization}
       />
 
-      <main className="w-full bg-transparent text-white selection:bg-cyan-500 selection:text-black overflow-x-hidden">
+      <main className="w-full bg-transparent text-white selection:bg-white/25 selection:text-white overflow-x-hidden">
         {/* Section 1: Hero Section */}
         <Hero />
 
-        {/* Section 2: Product Showcase Slider (Cloud, Pay, Opensource, Black Wall, Black Wall Server, APP) */}
+        {/* Section 2: Product showcase */}
         <ProductSlider />
 
         <Research />

@@ -11,16 +11,16 @@ const ConnectAgent = () => (
           title="Install the Anoneurx Connect Agent."
           description="Connect your Linux server to Anoneurx Connect with a lightweight server-side Agent."
         />
-        <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50 p-6 ring-1 ring-blue-100 dark:border-blue-400/20 dark:bg-blue-500/10 dark:ring-0">
+        <div className="mt-8 rounded-2xl border border-violet-200 bg-violet-50 p-6 ring-1 ring-violet-100 dark:border-blue-400/20 dark:bg-blue-500/10 dark:ring-0">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-sm font-semibold text-blue-900 dark:text-white">Anoneurx Black Link Agent</p>
-              <p className="mt-1 text-sm text-blue-700/80 dark:text-slate-400">
+              <p className="text-sm font-semibold text-violet-900 dark:text-white">Anoneurx Black Link Agent</p>
+              <p className="mt-1 text-sm text-violet-700/80 dark:text-slate-400">
                 The Agent will be released soon. Installation will be a single verified command once available.
               </p>
             </div>
-            <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-blue-300 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-700 dark:border-blue-400/30 dark:bg-blue-400/10 dark:text-blue-300">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-500 dark:bg-blue-400" />
+            <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-violet-300 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-700 dark:border-blue-400/30 dark:bg-blue-400/10 dark:text-blue-300">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-500 dark:bg-blue-400" />
               Soon
             </span>
           </div>
@@ -51,13 +51,13 @@ const ConnectAgent = () => (
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link
             to="/blacklink"
-            className="inline-flex items-center gap-2 font-semibold text-blue-600 transition-colors hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+            className="inline-flex items-center gap-2 font-semibold text-violet-600 transition-colors hover:text-violet-500 dark:text-blue-400 dark:hover:text-blue-300"
           >
             Back to overview <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/blacklink/dashboard"
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-6 font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-indigo-500"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-slate-950 px-6 font-semibold text-white shadow-lg shadow-violet-500/20 transition-all hover:bg-violet-700"
           >
             Open Dashboard <ArrowUpRight className="h-4 w-4" />
           </Link>

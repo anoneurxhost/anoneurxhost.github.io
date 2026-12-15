@@ -1,5 +1,4 @@
 import type { ProgramId } from "../portal/types";
-import type { PayAccountType } from "../payment/payAccounts";
 
 export interface DemoAccount {
   email: string;
@@ -14,8 +13,6 @@ export interface DemoAccount {
   programIds: Partial<Record<ProgramId, string>>;
   /** Participants land in the portal; staff accounts land in role dashboards. */
   group: "participant" | "staff";
-  /** Pay accounts land in the permission-gated Anoneurx Pay dashboard. */
-  payType?: PayAccountType;
 }
 
 /**
@@ -176,67 +173,10 @@ export const DEMO_ACCOUNTS: DemoAccount[] = [
     programIds: {},
     group: "staff",
   },
-  {
-    email: "pay-individual@anoneurx.com",
-    password: "pay@123",
-    label: "Pay · Individual",
-    description: "Anoneurx Pay personal account",
-    name: "Sara Ahmed",
-    initials: "SA",
-    roles: ["pay", "individual"],
-    memberships: [],
-    anxId: "ANX26PYI00001",
-    programIds: {},
-    group: "staff",
-    payType: "individual",
-  },
-  {
-    email: "pay-student@anoneurx.com",
-    password: "pay@123",
-    label: "Pay · Student",
-    description: "Anoneurx Pay student account",
-    name: "Bilal Hussain",
-    initials: "BH",
-    roles: ["pay", "student"],
-    memberships: [],
-    anxId: "ANX26PYS00001",
-    programIds: {},
-    group: "staff",
-    payType: "student",
-  },
-  {
-    email: "pay-business@anoneurx.com",
-    password: "pay@123",
-    label: "Pay · Business",
-    description: "Anoneurx Pay business account",
-    name: "Nadia Iqbal",
-    initials: "NI",
-    roles: ["pay", "business"],
-    memberships: [],
-    anxId: "ANX26PYB00001",
-    programIds: {},
-    group: "staff",
-    payType: "business",
-  },
-  {
-    email: "pay-corporate@anoneurx.com",
-    password: "pay@123",
-    label: "Pay · Corporate",
-    description: "Anoneurx Pay corporate account",
-    name: "Fahad Qureshi",
-    initials: "FQ",
-    roles: ["pay", "corporate"],
-    memberships: [],
-    anxId: "ANX26PYC00001",
-    programIds: {},
-    group: "staff",
-    payType: "corporate",
-  },
 ];
 
 export const PARTICIPANT_DEMO_ACCOUNTS = DEMO_ACCOUNTS.filter((a) => a.group === "participant");
 export const STAFF_DEMO_ACCOUNTS = DEMO_ACCOUNTS.filter((a) => a.group === "staff");
-export const PAY_DEMO_ACCOUNTS = DEMO_ACCOUNTS.filter((a) => a.payType);
 
 export const DEMO_EMAIL = DEMO_ACCOUNTS[0].email;
 export const DEMO_PASSWORD = DEMO_ACCOUNTS[0].password;

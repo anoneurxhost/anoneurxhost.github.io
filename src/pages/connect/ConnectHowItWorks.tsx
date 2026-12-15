@@ -1,13 +1,13 @@
 import SectionHeading from "./components/SectionHeading";
 import StackDiagram, { StackStep } from "./components/StackDiagram";
-import { ArrowRight } from "lucide-react";
+import { Activity, ArrowLeftRight, ArrowRight, Cpu, Server } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const archSteps: StackStep[] = [
-  { id: "dashboard", title: "Connect Dashboard", description: "Browser-based control plane.", icon: <span className="text-blue-500 dark:text-blue-400">⌜</span> },
-  { id: "layer", title: "Connection Layer", description: "Secure session transport with retries and backpressure.", icon: <span className="text-indigo-500 dark:text-indigo-400">⇄</span> },
-  { id: "agent", title: "Anoneurx Connect Agent", description: "Persistent, identity-bound runtime on the server.", icon: <span className="text-emerald-500 dark:text-emerald-400">⚙</span> },
-  { id: "linux", title: "Linux System", description: "Terminal, files, processes, services, logs and network.", icon: <span className="text-amber-500 dark:text-amber-400">⊞</span> },
+  { id: "dashboard", title: "Connect Dashboard", description: "Browser-based control plane.", icon: Activity },
+  { id: "layer", title: "Connection Layer", description: "Secure session transport with retries and backpressure.", icon: ArrowLeftRight },
+  { id: "agent", title: "Anoneurx Connect Agent", description: "Persistent, identity-bound runtime on the server.", icon: Server },
+  { id: "linux", title: "Linux System", description: "Terminal, files, processes, services, logs and network.", icon: Cpu },
 ];
 
 const ConnectHowItWorks = () => (
@@ -86,7 +86,7 @@ const ConnectHowItWorks = () => (
         <div className="text-center">
           <Link
             to="/blacklink"
-            className="inline-flex items-center gap-2 font-semibold text-blue-600 transition-colors hover:text-blue-500 dark:text-blue-400 dark:hover:text-blue-300"
+            className="inline-flex items-center gap-2 font-semibold text-violet-600 transition-colors hover:text-violet-500 dark:text-blue-400 dark:hover:text-blue-300"
           >
             Back to overview <ArrowRight className="h-4 w-4" />
           </Link>

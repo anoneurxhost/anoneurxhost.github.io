@@ -3,100 +3,26 @@ import { BrandSection } from "@/components/BrandSection";
 
 const Footer = () => {
   const location = useLocation();
-  const isNexora = location.pathname.startsWith('/nexora');
   const isBlackwall = location.pathname.startsWith('/blackwall');
-  const isCloud = location.pathname.startsWith('/cloud');
-  const isApps = location.pathname.startsWith('/apps');
-  const isBanking = location.pathname.startsWith('/pay');
+  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
   const isOpensource = location.pathname.startsWith('/opensource');
   const isLab = location.pathname.startsWith('/lab');
 
-  const cloudLinks = [
-    {
-      title: "Compute",
-      links: [
-        { name: "Virtual Machines", path: "/cloud/compute/virtual-machines" },
-        { name: "GPU Servers", path: "/cloud/compute/gpu-servers" },
-        { name: "Bare Metal", path: "/cloud/compute/bare-metal" },
-        { name: "Kubernetes", path: "/cloud/compute/kubernetes" },
-      ]
-    },
-    {
-      title: "Storage",
-      links: [
-        { name: "Object Storage", path: "/cloud/storage/object" },
-        { name: "Block Storage", path: "/cloud/storage/block" },
-        { name: "Backup Vault", path: "/cloud/storage/backup" },
-      ]
-    },
-    {
-      title: "Network",
-      links: [
-        { name: "Global CDN", path: "/cloud/products" },
-        { name: "Anycast DNS", path: "/cloud/products" },
-        { name: "Cloud Firewall", path: "/cloud/products" },
-        { name: "VPC / Private", path: "/cloud/products" },
-      ]
-    },
-    {
-      title: "Resources",
-      links: [
-        { name: "Collaboration", path: "/collaboration" },
-        { name: "Pricing", path: "/cloud/pricing" },
-        { name: "Status Page", path: "/cloud/status" },
-        { name: "Security", path: "/cloud/security" },
-      ]
-    }
-  ];
 
-  const nexoraLinks = [
-    {
-      title: "Browser",
-      links: [
-        { name: "Download", path: "/nexora/download" },
-        { name: "Features", path: "/nexora/features" },
-        { name: "Screenshots", path: "/nexora/screenshots" },
-      ]
-    },
-    {
-      title: "System",
-      links: [
-        { name: "Security", path: "/nexora/features" },
-        { name: "Speed", path: "/nexora/features" },
-        { name: "Privacy", path: "/nexora/features" },
-      ]
-    },
-    {
-      title: "Support",
-      links: [
-        { name: "Documentation", path: "/nexora/docs" },
-        { name: "FAQ", path: "/nexora/faq" },
-        { name: "Bug Report", path: "/reportbug/nexora" },
-      ]
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", path: "/privacy" },
-        { name: "Terms", path: "/terms" },
-        { name: "Cookies", path: "/cookies" },
-        { name: "Support", path: "/support" },
-      ]
-    }
-  ];
 
   const blackwallLinks = [
     {
-      title: "Quick Links",
+      title: "Editions",
       links: [
-        { name: "Download", path: "/blackwall/download" },
-        { name: "Features", path: "/blackwall/features" },
-        { name: "Screenshots", path: "/blackwall/screenshots" },
+        { name: "Black Wall OS", path: "/blackwall/download" },
+        { name: "Black Wall Server", path: "/blackwall/server" },
+        { name: "Black Wall Kinet", path: "/blackwall/kinet" },
       ]
     },
     {
       title: "System",
       links: [
+        { name: "Features", path: "/blackwall/features" },
         { name: "Architecture", path: "/blackwall/architecture" },
         { name: "Security", path: "/blackwall/security" },
         { name: "Performance", path: "/blackwall/performance" },
@@ -108,6 +34,7 @@ const Footer = () => {
         { name: "Documentation", path: "/docs/blackwall" },
         { name: "FAQ", path: "/blackwall/faq" },
         { name: "Bug Report", path: "/reportbug/blackwall" },
+        { name: "Screenshots", path: "/blackwall/screenshots" },
       ]
     },
     {
@@ -120,74 +47,7 @@ const Footer = () => {
     }
   ];
 
-  const appsLinks = [
-    {
-      title: "Marketplace",
-      links: [
-        { name: "Home", path: "/apps" },
-        { name: "Browse", path: "/apps/browse" },
-        { name: "Categories", path: "/apps/categories" },
-        { name: "Top Charts", path: "/apps/browse" },
-      ]
-    },
-    {
-      title: "Developers",
-      links: [
-        { name: "Become a Developer", path: "/apps/developers" },
-        { name: "Submit App", path: "/apps/submit" },
-        { name: "Dashboard", path: "/apps/dashboard" },
-        { name: "Docs", path: "/docs" },
-      ]
-    },
-    {
-      title: "Support",
-      links: [
-        { name: "Contact", path: "/contact" },
-        { name: "Help Center", path: "/apps" },
-        { name: "Report Bug", path: "/reportbug" },
-        { name: "Status Page", path: "/cloud/status" },
-      ]
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", path: "/privacy" },
-        { name: "Terms", path: "/terms" },
-        { name: "Cookies", path: "/cookies" },
-        { name: "Support", path: "/support" },
-      ]
-    }
-  ];
   
-  const bankingLinks = [
-    {
-      title: "Services",
-      links: [
-        { name: "Personal Account", path: "/pay" },
-        { name: "Features", path: "/pay/features" },
-        { name: "Security", path: "/pay/security" },
-        { name: "Virtual Cards", path: "/pay/features" },
-      ]
-    },
-    {
-      title: "Support",
-      links: [
-        { name: "Help Center", path: "/pay/faq" },
-        { name: "Documentation", path: "/pay/faq" },
-        { name: "FAQ", path: "/pay/faq" },
-        { name: "Contact Support", path: "/contact" },
-      ]
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", path: "/privacy" },
-        { name: "Terms of Service", path: "/terms" },
-        { name: "Card Terms", path: "/terms" },
-        { name: "Fee Schedule", path: "/pay/faq" },
-      ]
-    }
-  ];
 
   const opensourceLinks = [
     {
@@ -245,8 +105,6 @@ const Footer = () => {
         { name: "About Anoneurx", path: "/about" },
         { name: "Open Source", path: "/opensource" },
         { name: "Black Wall", path: "/blackwall" },
-        { name: "Anoneurx Pay", path: "/pay" },
-        { name: "Cloud", path: "/cloud" },
       ]
     },
     {
@@ -300,16 +158,45 @@ const Footer = () => {
   ];
 
 
-  const activeLinks = isNexora
-    ? nexoraLinks
+  const aegisLinks = [
+    {
+      title: "Aegis",
+      links: [
+        { name: "Overview", path: "/aegis" },
+        { name: "How it works", path: "/aegis/how-it-works" },
+        { name: "Early access", path: "/aegis/early-access" },
+      ]
+    },
+    {
+      title: "Trust",
+      links: [
+        { name: "Trust & privacy", path: "/aegis/trust" },
+        { name: "Report a vulnerability", path: "/aegis/trust" },
+        { name: "FAQ", path: "/aegis/faq" },
+      ]
+    },
+    {
+      title: "Company",
+      links: [
+        { name: "About Aegis", path: "/aegis/about" },
+        { name: "Anoneurx", path: "/" },
+        { name: "Contact", path: "/contact" },
+      ]
+    },
+    {
+      title: "Legal",
+      links: [
+        { name: "Privacy Policy", path: "/privacy" },
+        { name: "Terms", path: "/terms" },
+        { name: "Cookies", path: "/cookies" },
+      ]
+    }
+  ];
+
+  const activeLinks = isAegis
+    ? aegisLinks
     : isBlackwall
     ? blackwallLinks
-    : isCloud
-    ? cloudLinks
-    : isApps
-    ? appsLinks
-    : isBanking
-    ? bankingLinks
     : isOpensource
     ? opensourceLinks
     : isLab

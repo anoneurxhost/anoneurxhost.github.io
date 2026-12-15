@@ -17,13 +17,20 @@ import {
 import SectionHeading from "./components/SectionHeading";
 import StackDiagram, { StackStep } from "./components/StackDiagram";
 import CapabilityCard from "./components/CapabilityCard";
-import backgroundVideo from "@/assets/blacklink/background.mp4";
+import ConnectionFlow, { type FlowStep } from "./components/ConnectionFlow";
+import heroImage from "@/assets/blacklink/Dreamy Lavender Cloud Portal.png";
 
-const heroSteps: StackStep[] = [
-  { id: "dashboard", title: "Connect Dashboard", description: "Your control center in the browser.", icon: Activity },
-  { id: "connection", title: "Encrypted Connection", description: "TLS-secured tunnel between you and your server.", icon: Lock },
-  { id: "agent", title: "Connect Agent", description: "Lightweight server-side runtime. Self-hosted.", icon: Server },
-  { id: "linux", title: "Linux Server", description: "The infrastructure you manage.", icon: Cpu },
+const flowSteps: FlowStep[] = [
+  { title: "Connect Dashboard", description: "Your control center in the browser.", icon: Activity },
+  { title: "Encrypted Connection", description: "TLS-secured tunnel between you and your server.", icon: Lock, tag: "TLS" },
+  { title: "Connect Agent", description: "Lightweight server-side runtime. Self-hosted.", icon: Server },
+  { title: "Linux Server", description: "The infrastructure you manage.", icon: Cpu },
+];
+
+const flowZones = [
+  { label: "In your browser", span: 1 },
+  { label: "In transit", span: 1 },
+  { label: "On your server", span: 2 },
 ];
 
 const capabilities = [
@@ -57,75 +64,91 @@ const howItSteps: StackStep[] = [
 
 const ConnectLanding = () => (
   <div className="relative flex flex-col">
-    {/* Full-viewport background video (home page only) */}
-    <div className="fixed inset-0 -z-10" aria-hidden="true">
-      <video
-        autoPlay
-        loop
-        muted
-        playsInline
-        className="h-full w-full object-cover"
-        src={backgroundVideo}
-      />
-      {/* Subtle readability overlay so text stays legible without blacking out the video */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/35 to-black/70" />
-    </div>
-      {/* ===================== HERO ===================== */}
-      <section className="relative z-10 pt-20 pb-16 overflow-hidden px-4 sm:pt-28 sm:pb-24 lg:pt-36 lg:pb-32">
-      <div className="container-responsive relative z-10">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left copy */}
-          <MotionFadeUp>
-            <div className="text-center lg:text-left">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-blue-400">
-                Secure Infrastructure Management
-              </p>
-              <h1 className="mt-4 text-4xl font-bold tracking-tight leading-tight sm:text-5xl lg:text-6xl">
-                Your servers. One secure connection.
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-slate-400 sm:text-xl">
-                Manage Linux infrastructure from anywhere with Anoneurx Connect — the secure control layer between you and your servers.
-              </p>
-              <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center lg:justify-start">
-                <Link
-                  to="/blacklink/dashboard"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-6 font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-indigo-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
-                >
-                  Open Dashboard <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  to="/blacklink/agent"
-                  className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-6 font-semibold text-white transition-colors hover:bg-white/[0.08] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-400/70"
-                >
-                  Install Agent <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
-          </MotionFadeUp>
+    {/* ===================== HERO ===================== */}
+    <section
+      className="relative -mt-16 flex min-h-[100svh] items-center overflow-hidden bg-[#ece8fb] bg-cover bg-[position:30%_center] px-4 pb-20 pt-36 lg:bg-center"
+      style={{ backgroundImage: `url("${heroImage}")` }}
+    >
+      {/* On small screens the cloud sits behind the copy, so soften it for legibility. */}
+      <div className="pointer-events-none absolute inset-0 bg-white/60 lg:hidden" aria-hidden="true" />
 
-          {/* Right visualization */}
-          <MotionFadeUp delay={0.15}>
-            <div className="relative mx-auto max-w-md lg:max-w-lg">
-              <StackDiagram steps={heroSteps} />
-              {/* Ambient glow behind */}
-              <div className="pointer-events-none absolute -inset-4 -z-10 rounded-3xl bg-gradient-to-r from-blue-600/[0.08] to-violet-600/[0.06] blur-2xl" />
+      <div className="container-responsive relative z-10 w-full">
+        <div className="lg:ml-auto lg:w-[46%]">
+          <MotionFadeUp>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.3em] text-violet-700">
+              Secure Infrastructure Management
+            </p>
+            <h1 className="mt-5 text-5xl font-extrabold leading-[0.95] tracking-tight text-slate-950 sm:text-6xl lg:text-7xl xl:text-[5.5rem]">
+              Access
+              <br />
+              without
+              <br />
+              <span className="inline-flex items-baseline gap-4 text-slate-950">
+                risk.
+                <span className="inline-flex items-center gap-1.5 self-center" aria-hidden="true">
+                  <span className="h-2 w-5 rounded-sm bg-slate-950" />
+                  <span className="h-2 w-5 rounded-sm bg-pink-400" />
+                </span>
+              </span>
+            </h1>
+            <p className="mt-8 max-w-sm text-sm leading-relaxed text-slate-700 sm:text-base">
+              Manage Linux infrastructure from anywhere with Anoneurx Connect — the secure control layer between you
+              and your servers.
+            </p>
+            <div className="mt-8 flex items-center gap-3">
+              <Link
+                to="/blacklink/dashboard"
+                className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-900 px-8 text-sm font-semibold text-slate-950 transition-colors hover:bg-slate-950 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60 sm:min-w-[13rem]"
+              >
+                Open Dashboard
+              </Link>
+              <Link
+                to="/blacklink/agent"
+                aria-label="Install the agent"
+                title="Install Agent"
+                className="inline-flex h-12 w-12 items-center justify-center rounded-lg border border-slate-900 text-slate-950 transition-colors hover:bg-slate-950 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60"
+              >
+                <ArrowUpRight className="h-5 w-5" />
+              </Link>
             </div>
           </MotionFadeUp>
+        </div>
+      </div>
+
+      <a
+        href="#capabilities"
+        aria-label="Scroll to capabilities"
+        className="absolute bottom-8 right-8 hidden h-10 w-6 items-start justify-center rounded-full border border-slate-900/60 pt-2 lg:flex"
+      >
+        <span className="h-2 w-0.5 animate-bounce rounded-full bg-slate-900" />
+      </a>
+    </section>
+
+    {/* ===================== HOW IT CONNECTS ===================== */}
+    <section className="px-4 pt-20 sm:pt-24">
+      <div className="container-responsive">
+        <SectionHeading
+          tone="violet"
+          eyebrow="How it connects"
+          title="From your browser to your server, sealed end to end."
+        />
+        <div className="mx-auto mt-12 max-w-5xl">
+          <ConnectionFlow steps={flowSteps} zones={flowZones} />
         </div>
       </div>
     </section>
 
     {/* ===================== CAPABILITIES ===================== */}
-    <section className="py-16 px-4 sm:py-20 lg:py-24">
+    <section id="capabilities" className="scroll-mt-16 py-16 px-4 sm:py-20 lg:py-24">
       <div className="container-responsive">
-        <SectionHeading
+        <SectionHeading tone="violet"
           eyebrow="Capabilities"
           title="Everything you need to manage infrastructure."
           description="Full-featured server control through a single secure connection — terminal, files, processes, services, logs, network and security."
         />
         <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {capabilities.map((c) => (
-            <CapabilityCard key={c.title} {...c} />
+            <CapabilityCard tone="violet" key={c.title} {...c} />
           ))}
         </div>
       </div>
@@ -134,44 +157,44 @@ const ConnectLanding = () => (
     {/* ===================== AGENT ===================== */}
     <section className="py-16 px-4 sm:py-20 lg:py-24">
       <div className="container-responsive">
-        <SectionHeading
+        <SectionHeading tone="violet"
           eyebrow="Agent"
           title="One lightweight agent. Your server becomes connected."
           description="Install the Anoneurx Connect Agent on your Linux server. It establishes identity, authenticates, and exposes your infrastructure to the dashboard."
         />
-        <div className="mt-12 rounded-xl border border-white/[0.08] bg-[#060708] p-6 sm:p-8">
+        <div className="mt-12 rounded-2xl border border-violet-200/70 bg-white/80 p-6 shadow-sm backdrop-blur sm:p-8">
           <div className="flex flex-col gap-8 lg:flex-row lg:gap-12">
             <div className="flex-1 space-y-4">
               <div className="flex items-start gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">1</span>
-                <p className="text-sm text-slate-300">Install the Anoneurx Connect Agent on your server.</p>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700">1</span>
+                <p className="text-sm text-slate-600">Install the Anoneurx Connect Agent on your server.</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">2</span>
-                <p className="text-sm text-slate-300">The Agent establishes its cryptographic server identity.</p>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700">2</span>
+                <p className="text-sm text-slate-600">The Agent establishes its cryptographic server identity.</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">3</span>
-                <p className="text-sm text-slate-300">Authenticate the server through the dashboard.</p>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700">3</span>
+                <p className="text-sm text-slate-600">Authenticate the server through the dashboard.</p>
               </div>
               <div className="flex items-start gap-3">
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-blue-500/10 text-blue-400">4</span>
-                <p className="text-sm text-slate-300">Manage the server from Connect — terminal, files, processes and more.</p>
+                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-violet-100 text-violet-700">4</span>
+                <p className="text-sm text-slate-600">Manage the server from Connect — terminal, files, processes and more.</p>
               </div>
             </div>
             <div className="shrink-0 lg:w-80">
-              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-slate-500">
+              <p className="mb-3 text-xs font-semibold uppercase tracking-wider text-violet-700">
                 Will be released soon
               </p>
-              <div className="flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.04] p-5">
+              <div className="flex items-center gap-4 rounded-xl border border-violet-200 bg-violet-50/70 p-5">
                 <div className="flex-1">
-                  <p className="text-sm font-semibold text-white">Anoneurx Black Link Agent</p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-400">
+                  <p className="text-sm font-semibold text-slate-900">Anoneurx Black Link Agent</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600">
                     The agent is in final development. Installation will be a single verified command once released.
                   </p>
                 </div>
-                <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-blue-400/20 bg-blue-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-300">
-                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-blue-400" />
+                <span className="inline-flex shrink-0 items-center gap-2 rounded-full border border-violet-300 bg-white px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-violet-700">
+                  <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-violet-500" />
                   Soon
                 </span>
               </div>
@@ -184,30 +207,30 @@ const ConnectLanding = () => (
     {/* ===================== SECURITY ===================== */}
     <section id="security" className="py-16 px-4 sm:py-20 lg:py-24">
       <div className="container-responsive">
-        <SectionHeading
+        <SectionHeading tone="violet"
           eyebrow="Security"
           title="Security isn't an add-on. It's the architecture."
           description="Every layer of the stack is designed around trust: identity, authentication, authorization, encrypted sessions and auditability."
         />
         <div className="mt-12">
-          <StackDiagram steps={securitySteps} />
+          <StackDiagram tone="violet" steps={securitySteps} />
         </div>
         <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <p className="text-sm font-semibold text-white">Encrypted Sessions</p>
-            <p className="mt-1 text-xs text-slate-400">Management traffic is protected in transit with TLS.</p>
+          <div className="rounded-xl border border-violet-100 bg-white/80 p-4 shadow-sm">
+            <p className="text-sm font-semibold text-slate-900">Encrypted Sessions</p>
+            <p className="mt-1 text-xs text-slate-600">Management traffic is protected in transit with TLS.</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <p className="text-sm font-semibold text-white">Capability-Based Access</p>
-            <p className="mt-1 text-xs text-slate-400">Operations are explicitly authorized per session.</p>
+          <div className="rounded-xl border border-violet-100 bg-white/80 p-4 shadow-sm">
+            <p className="text-sm font-semibold text-slate-900">Capability-Based Access</p>
+            <p className="mt-1 text-xs text-slate-600">Operations are explicitly authorized per session.</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <p className="text-sm font-semibold text-white">Credential Protection</p>
-            <p className="mt-1 text-xs text-slate-400">No plaintext password storage or transmission.</p>
+          <div className="rounded-xl border border-violet-100 bg-white/80 p-4 shadow-sm">
+            <p className="text-sm font-semibold text-slate-900">Credential Protection</p>
+            <p className="mt-1 text-xs text-slate-600">No plaintext password storage or transmission.</p>
           </div>
-          <div className="rounded-xl border border-white/[0.06] bg-white/[0.02] p-4">
-            <p className="text-sm font-semibold text-white">Auditability</p>
-            <p className="mt-1 text-xs text-slate-400">Administrative actions are recorded for accountability.</p>
+          <div className="rounded-xl border border-violet-100 bg-white/80 p-4 shadow-sm">
+            <p className="text-sm font-semibold text-slate-900">Auditability</p>
+            <p className="mt-1 text-xs text-slate-600">Administrative actions are recorded for accountability.</p>
           </div>
         </div>
       </div>
@@ -216,18 +239,18 @@ const ConnectLanding = () => (
     {/* ===================== HOW IT WORKS ===================== */}
     <section id="how-it-works" className="py-16 px-4 sm:py-20 lg:py-24">
       <div className="container-responsive">
-        <SectionHeading
+        <SectionHeading tone="violet"
           eyebrow="How It Works"
           title="From install to management in six steps."
           description="The complete flow from bootstrapping a server to managing it through the dashboard."
         />
         <div className="mt-12 max-w-2xl mx-auto">
-          <StackDiagram steps={howItSteps} />
+          <StackDiagram tone="violet" steps={howItSteps} />
         </div>
         <div className="mt-10 text-center">
           <Link
             to="/blacklink/how-it-works"
-            className="inline-flex items-center gap-2 font-semibold text-blue-400 transition-colors hover:text-blue-300"
+            className="inline-flex items-center gap-2 font-semibold text-violet-700 transition-colors hover:text-violet-900"
           >
             See how Connect works <ArrowRight className="h-4 w-4" />
           </Link>
@@ -239,14 +262,14 @@ const ConnectLanding = () => (
     <section className="py-16 px-4 sm:py-20 lg:py-24">
       <div className="container-responsive space-y-16 lg:space-y-24">
         <div>
-          <SectionHeading
+          <SectionHeading tone="violet"
             eyebrow="Infrastructure"
             title="Built for real servers."
             description="Anoneurx Connect is designed for virtual machines, cloud servers, dedicated hardware, and development machines running Linux."
           />
           <div className="mt-8 flex flex-wrap gap-2">
             {["VPS", "Cloud Servers", "Dedicated Servers", "Private Infrastructure", "Development Machines", "Black Wall"].map((t) => (
-              <span key={t} className="rounded-full border border-white/10 bg-white/[0.03] px-3 py-1 text-xs text-slate-400">
+              <span key={t} className="rounded-full border border-violet-200 bg-white px-3 py-1 text-xs font-medium text-slate-700">
                 {t}
               </span>
             ))}
@@ -254,31 +277,28 @@ const ConnectLanding = () => (
         </div>
 
         <div>
-          <SectionHeading
+          <SectionHeading tone="violet"
             eyebrow="Ecosystem"
             title="Built for the infrastructure you are building next."
             description="Anoneurx Connect is designed to eventually work closely with the rest of the Anoneurx platform and Black Wall."
           />
           <div className="mt-6 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Link to="/blackwall" className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.08]">
+            <Link to="/blackwall" className="inline-flex items-center gap-2 rounded-lg border border-slate-900 px-5 py-2.5 text-sm font-medium text-slate-950 transition-colors hover:bg-slate-950 hover:text-white">
               Explore Black Wall <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link to="/cloud" className="inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-white/[0.08]">
-              Anoneurx Cloud <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
         </div>
 
         <div>
-          <SectionHeading
+          <SectionHeading tone="violet"
             eyebrow="Developer Experience"
             title="Built for people who actually manage servers."
             description="Terminal access, server metrics, logs, services, processes, files and network information — all in one secure connection."
           />
           <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {["Terminal", "Server Metrics", "Logs", "Services", "Processes", "Files", "Network Info", "Automation-Ready"].map((f) => (
-              <div key={f} className="flex items-center gap-2 rounded-lg bg-white/[0.02] px-3 py-2.5 text-sm text-slate-300">
-                <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+              <div key={f} className="flex items-center gap-2 rounded-lg border border-violet-100 bg-white/80 px-3 py-2.5 text-sm text-slate-700">
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-500" />
                 {f}
               </div>
             ))}
@@ -289,22 +309,22 @@ const ConnectLanding = () => (
 
     {/* ===================== FINAL CTA ===================== */}
     <section className="relative py-16 px-4 sm:py-20 lg:py-24">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-blue-950/30 to-transparent" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-b from-transparent via-violet-200/50 to-transparent" />
       <div className="container-responsive relative z-10 text-center">
-        <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Connect to your infrastructure.</h2>
-        <p className="mt-4 text-lg text-slate-400">
+        <h2 className="text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Connect to your infrastructure.</h2>
+        <p className="mt-4 text-lg text-slate-700">
           Your server is already powerful. Anoneurx Connect gives you a secure interface to manage it.
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link
             to="/blacklink/dashboard"
-            className="inline-flex h-11 items-center gap-2 rounded-lg bg-gradient-to-r from-blue-600 to-indigo-600 px-6 font-semibold text-white shadow-lg shadow-blue-600/25 transition-all hover:from-blue-500 hover:to-indigo-500"
+            className="inline-flex h-11 items-center gap-2 rounded-lg bg-slate-950 px-6 font-semibold text-white shadow-lg shadow-violet-500/20 transition-colors hover:bg-violet-700"
           >
             Open Dashboard <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
             to="/blacklink/agent"
-            className="inline-flex h-11 items-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-6 font-semibold text-white transition-colors hover:bg-white/[0.08]"
+            className="inline-flex h-11 items-center gap-2 rounded-lg border border-slate-900 px-6 font-semibold text-slate-950 transition-colors hover:bg-slate-950 hover:text-white"
           >
             Install Agent <ArrowUpRight className="h-4 w-4" />
           </Link>

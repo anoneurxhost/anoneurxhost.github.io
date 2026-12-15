@@ -3,6 +3,12 @@
   <!-- HOME & MARKETING -->
   <url><loc>https://anoneurx.com/en-us/</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>1.0</priority></url>
   <url><loc>https://anoneurx.com/en-us/about</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anoneurx.com/en-us/aegis</loc><changefreq>monthly</changefreq><lastmod>2026-12-16</lastmod><priority>0.8</priority></url>
+  <url><loc>https://anoneurx.com/en-us/aegis/about</loc><changefreq>monthly</changefreq><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/aegis/how-it-works</loc><changefreq>monthly</changefreq><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/aegis/trust</loc><changefreq>monthly</changefreq><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/aegis/faq</loc><changefreq>monthly</changefreq><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/aegis/early-access</loc><changefreq>monthly</changefreq><lastmod>2026-12-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/contact</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/artificial-intelligence</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/robotics-systems</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
@@ -21,7 +27,6 @@
   <url><loc>https://anoneurx.com/en-us/blackwall</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.9</priority></url>
 
   <!-- CLOUD -->
-  <url><loc>https://anoneurx.com/en-us/cloud</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.9</priority></url>
 
   <!-- ANONEURX BLACK LINK -->
   <url><loc>https://anoneurx.com/en-us/blacklink</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.9</priority></url>
@@ -35,14 +40,6 @@
   <url><loc>https://anoneurx.com/en-us/blacklink/changelog</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- PAY & CHECKOUT -->
-  <url><loc>https://anoneurx.com/en-us/pay</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/features</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/security</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/about</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/download</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/faq</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/contact</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/pay/support</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
   <url><loc>https://anoneurx.com/en-us/checkout</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
 
   <!-- EDUCATION -->
@@ -85,7 +82,6 @@
   <url><loc>https://anoneurx.com/en-us/careers/join</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/hackathon</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/careers/join-dev-team</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/careers/other-opportunities</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/other-opportunities</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/opportunities/fellowships</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/opportunities/research-grants</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
@@ -110,20 +106,8 @@
   <url><loc>https://anoneurx.com/en-us/contributions/rewards</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- APPS MARKETPLACE -->
-  <url><loc>https://anoneurx.com/en-us/apps</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anoneurx.com/en-us/apps/browse</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://anoneurx.com/en-us/apps/categories</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/apps/developers</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/apps/about</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
 
   <!-- NEXORA OS -->
-  <url><loc>https://anoneurx.com/en-us/nexora</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.9</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/download</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/features</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/screenshots</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/about</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/faq</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/docs/nexora</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/docs</loc><changefreq>weekly</changefreq><lastmod>2026-10-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://anoneurx.com/en-us/docs/getting-started</loc><changefreq>monthly</changefreq><lastmod>2026-10-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/docs/api-reference</loc><changefreq>monthly</changefreq><lastmod>2026-10-03</lastmod><priority>0.7</priority></url>
@@ -131,21 +115,8 @@
   <url><loc>https://anoneurx.com/en-us/docs/contributions</loc><changefreq>monthly</changefreq><lastmod>2026-10-03</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/docs/blackwall</loc><changefreq>monthly</changefreq><lastmod>2026-10-03</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/docs/atlas</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/changelog</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/community</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/help</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/privacy</loc><changefreq>yearly</changefreq><lastmod>2026-09-16</lastmod><priority>0.3</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/terms</loc><changefreq>yearly</changefreq><lastmod>2026-09-16</lastmod><priority>0.3</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/security</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/compare</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/developers</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora/blog</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/nexora-ai</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/switch-to-nexora</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/why-nexora</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- ATLAS -->
-  <url><loc>https://anoneurx.com/en-us/atlas</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/docs/atlas</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- LEGAL & POLICIES -->
@@ -168,11 +139,6 @@
   <url><loc>https://anoneurx.com/en-us/lab/accessibility</loc><changefreq>yearly</changefreq><lastmod>2026-10-23</lastmod><priority>0.5</priority></url>
   <url><loc>https://anoneurx.com/en-us/lab/ethics</loc><changefreq>yearly</changefreq><lastmod>2026-10-23</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/lab/security</loc><changefreq>yearly</changefreq><lastmod>2026-10-23</lastmod><priority>0.5</priority></url>
-  <url><loc>https://anoneurx.com/en-us/lab/research/lightweight-anomaly-detection-av</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/lab/research/federated-learning-medical-imaging</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/lab/research/quantization-edge-bert</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/lab/research/zkp-iot-auth</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/lab/research/adversarial-code-generation</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/lab/projects/anx-sentinel</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/lab/projects/dp-flmed</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/lab/projects/edgelang</loc><changefreq>monthly</changefreq><lastmod>2026-10-22</lastmod><priority>0.6</priority></url>

@@ -5,12 +5,10 @@ import {
   BookOpen,
   Cloud,
   Code,
-  Compass,
   Cpu,
   GitBranch,
   LifeBuoy,
   Rocket,
-  Server,
   Terminal,
 } from "lucide-react";
 import PageTransition from "@/components/PageTransition";
@@ -59,25 +57,11 @@ const products = [
     status: "Stable",
   },
   {
-    name: "Nexora",
-    description: "Privacy-first browser — configuration, sync, extensions and network controls.",
-    to: "/docs/nexora",
-    icon: Compass,
-    status: "Stable",
-  },
-  {
     name: "ATLAS",
     description: "Compiler and GPU renderer — toolchain setup, language reference and backend notes.",
     to: "/docs/atlas",
     icon: Cpu,
     status: "Beta",
-  },
-  {
-    name: "Anoneurx Cloud",
-    description: "Virtual machines, object storage and managed runtimes — provisioning and networking.",
-    to: "/cloud",
-    icon: Server,
-    status: "Stable",
   },
 ];
 
@@ -86,7 +70,7 @@ const DocsHub = () => (
     <SEO
       title="Documentation"
       path="/docs"
-      description="Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS, Nexora, ATLAS and Anoneurx Cloud."
+      description="Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS and ATLAS."
     />
 
     <div className="min-h-screen bg-black text-white">

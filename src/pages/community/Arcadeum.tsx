@@ -12,10 +12,7 @@ import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
 
 const companies = [
-  { id: 1, name: "Anoneurx Cloud", description: "Decentralized cloud infrastructure for the modern web.", industry: "Cloud", founded: "2026", website: "/cloud", status: "Active", services: ["Storage", "VPS", "Edge", "Security"], icon: "cloud" },
   { id: 2, name: "Black Wall", description: "Privacy-first OS engineered for hostile environments.", industry: "Operating Systems", founded: "2026", website: "/blackwall", status: "Expanding", services: ["Kernel", "Encrypted Comms", "Forensics"], icon: "shield" },
-  { id: 3, name: "Nexora", description: "AI-native browser with built-in privacy and identity.", industry: "Browsers & AI", founded: "2026", website: "/nexora", status: "Growing", services: ["AI Search", "Sync", "Privacy"], icon: "globe" },
-  { id: 4, name: "Anoneurx Apps", description: "The marketplace for Anoneurx-native software.", industry: "Marketplace", founded: "2024", website: "/apps", status: "Active", services: ["Distribution", "SDK", "Payments"], icon: "shopping-bag" },
   { id: 5, name: "NextGen AI Labs", description: "Ethical AI research focused on high-performance models.", industry: "Artificial Intelligence", founded: "2023", website: "/artificial-intelligence", status: "Active", services: ["NLP", "Vision", "Research"], icon: "brain" },
   { id: 6, name: "RoboTech", description: "Autonomous industrial systems and IoT robotics.", industry: "Robotics", founded: "2022", website: "/robotics-systems", status: "Active", services: ["Automation", "Rovers", "Smart Factories"], icon: "building" },
 ];

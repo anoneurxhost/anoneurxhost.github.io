@@ -8,7 +8,6 @@ import logoSvg from "@/assets/logo.jpeg";
 
 export interface SignupComponentProps {
   onNavigateToLogin: () => void;
-  onNavigateToPay?: () => void;
   onSubmitSignup: (data: { email: string; password: string; name: string }) => Promise<void>;
   onVerifyCode?: (data: { email: string; code: string }) => Promise<void>;
   loading?: boolean;
