@@ -13,7 +13,6 @@ import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
 import logoSvg from "@/assets/logo.jpeg";
 import { LoginComponent } from "./LoginComponent";
-import { DEMO_ACCOUNTS } from "./demoAccounts";
 import { SignupComponent } from "./SignupComponent";
 import { ConnectAuth } from "./ConnectAuth";
 import AuthWaves from "./AuthWaves";
@@ -109,7 +108,10 @@ const Auth = () => {
     setError(null);
     setLoading(true);
     try {
-      const demoAccount = DEMO_ACCOUNTS.find(
+      // Demo accounts exist only under `npm run dev`. Builds drop this import, so neither
+      // the accounts nor their passwords are published.
+      const demoAccounts = import.meta.env.DEV ? (await import("./demoAccounts")).DEMO_ACCOUNTS : [];
+      const demoAccount = demoAccounts.find(
         (account) => account.email.toLowerCase() === email.toLowerCase() && account.password === password
       );
       if (demoAccount) {
