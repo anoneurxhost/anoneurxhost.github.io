@@ -123,6 +123,9 @@
   <url><loc>https://anoneurx.com/en-us/privacy</loc><changefreq>yearly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
   <url><loc>https://anoneurx.com/en-us/terms</loc><changefreq>yearly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>
   <url><loc>https://anoneurx.com/en-us/cookies</loc><changefreq>yearly</changefreq><lastmod>2026-09-16</lastmod><priority>0.3</priority></url>
+  <url><loc>https://anoneurx.com/en-us/privacy/aegis</loc><changefreq>yearly</changefreq><lastmod>2026-12-20</lastmod><priority>0.4</priority></url>
+  <url><loc>https://anoneurx.com/en-us/terms/aegis</loc><changefreq>yearly</changefreq><lastmod>2026-12-20</lastmod><priority>0.4</priority></url>
+  <url><loc>https://anoneurx.com/en-us/cookies/aegis</loc><changefreq>yearly</changefreq><lastmod>2026-12-20</lastmod><priority>0.4</priority></url>
   <url><loc>https://anoneurx.com/en-us/support</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- NOTES & UTILITIES -->

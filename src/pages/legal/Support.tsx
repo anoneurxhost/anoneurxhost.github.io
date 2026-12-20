@@ -24,7 +24,7 @@ const sections = [
       <>
         <p>You can reach the Anoneurx Support Team through the following official channels:</p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 my-4">
-          <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-3">
+          <div className="p-4 rounded-[5px] bg-white/[0.06] flex items-start gap-3">
             <Mail className="w-5 h-5 text-cyan-400 mt-0.5 shrink-0" />
             <div>
               <h4 className="font-semibold text-white text-sm">General Support</h4>
@@ -34,7 +34,7 @@ const sections = [
               </a>
             </div>
           </div>
-          <div className="p-4 rounded-xl bg-white/[0.04] border border-white/10 flex items-start gap-3">
+          <div className="p-4 rounded-[5px] bg-white/[0.06] flex items-start gap-3">
             <Shield className="w-5 h-5 text-emerald-400 mt-0.5 shrink-0" />
             <div>
               <h4 className="font-semibold text-white text-sm">Security & Vulnerabilities</h4>
@@ -78,7 +78,7 @@ const sections = [
       <>
         <p>Response times and support availability depend on your account plan tier:</p>
         <div className="overflow-x-auto my-4">
-          <table className="w-full text-left text-xs border border-white/10 rounded-lg overflow-hidden">
+          <table className="w-full text-left text-xs rounded-[5px] overflow-hidden bg-white/[0.03]">
             <thead className="bg-white/10 text-white font-semibold">
               <tr>
                 <th className="p-3">Plan Tier</th>

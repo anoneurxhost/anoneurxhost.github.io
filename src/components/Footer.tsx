@@ -1,5 +1,6 @@
 import { Link, useLocation } from "react-router-dom";
 import { BrandSection } from "@/components/BrandSection";
+import { openCookieSettings } from "@/lib/cookieConsent";
 
 const Footer = () => {
   const location = useLocation();
@@ -186,12 +187,15 @@ const Footer = () => {
     {
       title: "Legal",
       links: [
-        { name: "Privacy Policy", path: "/privacy" },
-        { name: "Terms", path: "/terms" },
-        { name: "Cookies", path: "/cookies" },
+        { name: "Privacy Policy", path: "/privacy/aegis" },
+        { name: "Terms", path: "/terms/aegis" },
+        { name: "Cookies", path: "/cookies/aegis" },
       ]
     }
   ];
+
+  // Aegis has its own policies at /privacy/aegis, /terms/aegis and /cookies/aegis.
+  const policySuffix = isAegis ? "/aegis" : "";
 
   const activeLinks = isAegis
     ? aegisLinks
@@ -239,10 +243,11 @@ const Footer = () => {
           <p className="text-gray-500 text-xs tracking-wide">
             <span className="font-brand">A N O N E U R X</span>. All rights reserved.
           </p>
-          <div className="flex items-center gap-6">
-            <Link to="/privacy" className="text-gray-500 text-xs hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="text-gray-500 text-xs hover:text-white transition-colors">Terms of Service</Link>
-            <Link to="/cookies" className="text-gray-500 text-xs hover:text-white transition-colors">Cookies</Link>
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+            <Link to={`/privacy${policySuffix}`} className="text-gray-500 text-xs hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to={`/terms${policySuffix}`} className="text-gray-500 text-xs hover:text-white transition-colors">Terms of Service</Link>
+            <Link to={`/cookies${policySuffix}`} className="text-gray-500 text-xs hover:text-white transition-colors">Cookies</Link>
+            <button type="button" onClick={openCookieSettings} className="text-gray-500 text-xs hover:text-white transition-colors">Cookie settings</button>
             <Link to="/support" className="text-gray-500 text-xs hover:text-white transition-colors">Support</Link>
           </div>
         </div>

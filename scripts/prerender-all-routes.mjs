@@ -828,6 +828,22 @@ const routes = [
     title: "Cookie Policy — Anoneurx",
     description: "How Anoneurx uses cookies on its websites and apps.",
   },
+  // Per-product policies: keep in sync with src/pages/legal/products/meta.ts
+  {
+    path: "/privacy/aegis",
+    title: "Aegis Privacy Policy",
+    description: "What personal data Aegis handles today, how source code and server data are treated in early access, and your rights.",
+  },
+  {
+    path: "/terms/aegis",
+    title: "Aegis Terms of Service",
+    description: "The terms for using Aegis, including authorised security testing, early access and AI-assisted output.",
+  },
+  {
+    path: "/cookies/aegis",
+    title: "Aegis Cookie Policy",
+    description: "The cookies and browser storage used on the Aegis pages of anoneurx.com, and how to control them.",
+  },
   {
     path: "/support",
     title: "Support — Anoneurx",
@@ -1452,6 +1468,8 @@ let count = 0;
     // The SPA mounts under the /en-us basename, so the rendered URL is prefixed.
     let bodyHtml = '<div id="root"></div>';
     const page = await browser.newPage();
+    // Keeps the cookie pop-up out of the static HTML (see CookieConsent.tsx).
+    await page.addInitScript(() => { window.__PRERENDER__ = true; });
     try {
       const renderPath = route.path === "/" ? LOCALE : `${LOCALE}${route.path}`;
       await page.goto(`${PREVIEW_URL}${renderPath}`, { waitUntil: "networkidle", timeout: 30000 });

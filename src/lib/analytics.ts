@@ -5,6 +5,8 @@
  * analytics — these events keep firing on every auth flow.
  */
 
+import { hasConsent } from "@/lib/cookieConsent";
+
 type Props = Record<string, string | number | boolean | null | undefined>;
 
 declare global {
@@ -18,9 +20,12 @@ declare global {
 export const trackEvent = (event: string, props: Props = {}) => {
   if (typeof window === "undefined") return;
   try {
-    window.gtag?.("event", event, props);
-    window.plausible?.(event, { props });
-    window.dataLayer?.push({ event, ...props });
+    // Only reach analytics providers if the visitor allowed analytics cookies.
+    if (hasConsent("analytics")) {
+      window.gtag?.("event", event, props);
+      window.plausible?.(event, { props });
+      window.dataLayer?.push({ event, ...props });
+    }
     // Always emit a DOM event so app-level listeners / tests can observe it.
     window.dispatchEvent(new CustomEvent("anx:analytics", { detail: { event, props } }));
     if (import.meta.env.DEV) {

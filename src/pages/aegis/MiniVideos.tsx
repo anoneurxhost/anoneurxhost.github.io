@@ -8,25 +8,41 @@
  * points at a real host.
  */
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useInView, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Ban, Check, GitPullRequest, Pause, Play, ShieldCheck, TriangleAlert } from "lucide-react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 /* ------------------------------------------------------------------ frame */
 
-/** Wide rounded panel with a soft gradient, like a muted product clip. */
+/**
+ * A framed picture with a live preview floating in front of it. On scroll the
+ * frame wipes open, the preview rises into place and the picture drifts.
+ */
 export const VideoFrame = ({
   label,
+  caption,
+  image,
+  tint,
+  wide = false,
   children,
 }: {
   label: string;
+  caption: string;
+  image: string;
+  /** CSS background laid over the picture to give each scene its own mood. */
+  tint: string;
+  /** Wider, shorter shape for full-width sections. */
+  wide?: boolean;
   children: (playing: boolean) => ReactNode;
 }) => {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const [visible, setVisible] = useState(false);
   const [paused, setPaused] = useState(false);
+  const opened = useInView(ref, { once: true, amount: 0.2 });
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
+  const drift = useTransform(scrollYProgress, [0, 1], ["-7%", "7%"]);
 
   useEffect(() => {
     const el = ref.current;
@@ -37,26 +53,47 @@ export const VideoFrame = ({
   }, []);
 
   const playing = visible && !paused && !reduce;
+  const show = opened || !!reduce;
 
   return (
-    <figure
-      ref={ref}
-      className="relative overflow-hidden rounded-3xl border border-white/10 bg-[radial-gradient(120%_90%_at_15%_10%,rgba(99,102,241,0.22),transparent_55%),radial-gradient(90%_80%_at_90%_100%,rgba(148,163,184,0.16),transparent_60%),linear-gradient(160deg,#0d1224,#070a14)] shadow-[0_40px_120px_-50px_rgba(0,0,0,0.9)]"
-    >
-      <div className="relative aspect-[16/10] w-full p-5 sm:aspect-[16/9] sm:p-8" role="img" aria-label={label}>
-        {children(playing)}
-      </div>
-      {!reduce && (
-        <button
-          type="button"
-          onClick={() => setPaused((p) => !p)}
-          aria-label={paused ? `Play: ${label}` : `Pause: ${label}`}
-          className="absolute bottom-4 left-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-black/40 px-3 py-1.5 text-[11px] font-medium text-white/80 backdrop-blur-md transition-colors hover:bg-black/60 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+    <figure ref={ref}>
+      <motion.div
+        initial={false}
+        animate={{ clipPath: show ? "inset(0% 0% 0% 0% round 5px)" : "inset(12% 8% 12% 8% round 5px)", opacity: show ? 1 : 0 }}
+        transition={{ duration: reduce ? 0 : 1.1, ease: EASE }}
+        className="rounded-[5px] bg-white/[0.09] p-1.5 sm:p-2.5"
+      >
+        <div
+          className={`relative h-[23rem] overflow-hidden rounded-[3px] sm:h-auto ${wide ? "sm:aspect-[16/10] lg:aspect-[2.2/1]" : "sm:aspect-[16/11]"}`}
+          role="img"
+          aria-label={label}
         >
-          {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
-          {paused ? "Play" : "Pause"}
-        </button>
-      )}
+          <motion.img src={image} alt="" loading="lazy" decoding="async" style={{ y: reduce ? 0 : drift }} className="absolute inset-x-0 -top-[10%] h-[120%] w-full max-w-none object-cover" />
+          <div className="absolute inset-0" style={{ background: tint }} />
+          <motion.div
+            initial={false}
+            animate={show ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 70, scale: 0.94 }}
+            transition={{ duration: reduce ? 0 : 1, delay: reduce ? 0 : 0.35, ease: EASE }}
+            className={`absolute inset-0 grid grid-cols-1 items-center p-4 ${wide ? "sm:px-16 lg:px-[16%]" : "sm:px-10 lg:px-14"}`}
+          >
+            {children(playing)}
+          </motion.div>
+        </div>
+      </motion.div>
+      <figcaption className="mt-3 flex items-start justify-between gap-6 text-[13px] leading-5 text-white/60">
+        <span>{caption}</span>
+        {!reduce && (
+          <button
+            type="button"
+            onClick={() => setPaused((p) => !p)}
+            aria-label={paused ? `Play: ${label}` : `Pause: ${label}`}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-[5px] px-2 py-0.5 text-white/75 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60"
+          >
+            {paused ? <Play className="h-3 w-3" /> : <Pause className="h-3 w-3" />}
+            {paused ? "Play" : "Pause"}
+          </button>
+        )}
+      </figcaption>
     </figure>
   );
 };
@@ -74,7 +111,7 @@ const useLoop = (playing: boolean, durations: number[], stillStep: number) => {
 };
 
 const Window = ({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) => (
-  <div className={`flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#0a0e1a]/90 shadow-2xl backdrop-blur ${className}`}>
+  <div className={`flex flex-col overflow-hidden rounded-[5px] bg-[#08080d]/80 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 backdrop-blur-xl ${className}`}>
     <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-2.5">
       <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
       <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
@@ -108,7 +145,7 @@ export const CodeScanVideo = ({ playing }: { playing: boolean }) => {
   const fixed = step >= 2;
   return (
     <Window title="auth/login.ts — Aegis scan">
-      <div className="relative h-full overflow-hidden px-4 py-3 font-mono text-[10px] leading-[1.75] sm:text-[12px]">
+      <div className="relative overflow-hidden px-4 py-4 font-mono text-[10px] leading-[1.9] sm:text-[12.5px] sm:leading-[2.1]">
         {CODE.map((line, i) => {
           const isVuln = i === VULN;
           return (
@@ -130,7 +167,7 @@ export const CodeScanVideo = ({ playing }: { playing: boolean }) => {
         {step === 0 && (
           <motion.div
             key="scan"
-            className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-indigo-300/15 to-transparent"
+            className="pointer-events-none absolute inset-x-0 h-8 bg-gradient-to-b from-transparent via-violet-300/20 to-transparent"
             initial={{ top: "-10%" }}
             animate={{ top: "100%" }}
             transition={{ duration: 2.4, ease: "easeInOut" }}
@@ -190,10 +227,10 @@ export const TrafficShieldVideo = ({ playing }: { playing: boolean }) => {
   const blocked = 1280 + Array.from({ length: tick + 1 }, (_, n) => TRAFFIC[n % TRAFFIC.length].bad).filter(Boolean).length;
 
   return (
-    <div className="grid h-full gap-4 sm:grid-cols-[1fr_200px]">
+    <div className="grid gap-4 sm:grid-cols-[1fr_200px]">
       <Window title="Live traffic — api.example.com">
-        <ul className="space-y-1.5 p-3 font-mono text-[10px] sm:text-[12px]">
-          <AnimatePresence initial={false}>
+        <ul className="relative h-[222px] space-y-1.5 overflow-hidden p-3 font-mono text-[10px] sm:h-[238px] sm:text-[12px]">
+          <AnimatePresence initial={false} mode="popLayout">
             {rows.map((r) => (
               <motion.li
                 key={r.id}
@@ -223,7 +260,7 @@ export const TrafficShieldVideo = ({ playing }: { playing: boolean }) => {
           </AnimatePresence>
         </ul>
       </Window>
-      <div className="hidden flex-col items-center justify-center rounded-2xl border border-white/10 bg-[#0a0e1a]/80 p-5 text-center sm:flex">
+      <div className="hidden flex-col items-center justify-center rounded-[5px] bg-[#08080d]/80 p-5 ring-1 ring-white/10 backdrop-blur-xl text-center sm:flex">
         <ShieldCheck className="h-8 w-8 text-white/80" />
         <p className="mt-4 text-[10px] uppercase tracking-[0.25em] text-white/45">Blocked today</p>
         <motion.p key={blocked} initial={{ opacity: 0.4, y: 6 }} animate={{ opacity: 1, y: 0 }} className="mt-2 font-mono text-3xl font-semibold text-white">
@@ -246,9 +283,9 @@ export const ServerHardenVideo = ({ playing }: { playing: boolean }) => {
   const banned = step >= 5;
   const checksDone = Math.min(Math.max(step - 1, 0), CHECKS.length);
   return (
-    <div className="grid h-full gap-4 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       <Window title="sshd — srv-01">
-        <div className="flex h-full flex-col justify-center gap-4 p-5">
+        <div className="flex h-[190px] flex-col justify-center gap-4 p-5">
           <p className="text-[10px] uppercase tracking-[0.25em] text-white/45">Failed logins · 203.0.113.24</p>
           <div className="flex items-end gap-3">
             <motion.span key={attempts} initial={{ opacity: 0.4, y: 6 }} animate={{ opacity: 1, y: 0 }} className="font-mono text-4xl font-semibold text-white">
@@ -315,26 +352,26 @@ export const AutoFixVideo = ({ playing }: { playing: boolean }) => {
   const ready = step >= 5;
   return (
     <Window title="Pull request — aegis/fix-sql-injection">
-      <div className="flex h-full flex-col gap-4 p-4 sm:p-5">
+      <div className="flex flex-col gap-4 p-4 sm:gap-5 sm:p-6">
         <div className="flex items-center gap-2 text-sm text-white/85">
           <GitPullRequest className="h-4 w-4 text-white/60" />
           Use a parameterised query in <span className="font-mono text-white/60">auth/login.ts</span>
         </div>
-        <div className="overflow-hidden rounded-xl border border-white/[0.07] font-mono text-[10px] sm:text-[12px]">
+        <div className="h-[96px] overflow-hidden rounded-[5px] border border-white/[0.07] font-mono sm:h-[144px] text-[10px] sm:text-[13px]">
           {DIFF.slice(0, shownDiff).map((d, i) => (
             <motion.div
               key={i}
               initial={{ opacity: 0, x: -8 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.35, ease: EASE }}
-              className={`flex gap-3 px-3 py-1 ${d.t === "-" ? "bg-rose-400/10 text-rose-200/90" : d.t === "+" ? "bg-emerald-400/10 text-emerald-200/90" : "text-white/55"}`}
+              className={`flex gap-3 px-3 py-1 sm:py-2 ${d.t === "-" ? "bg-rose-400/10 text-rose-200/90" : d.t === "+" ? "bg-emerald-400/10 text-emerald-200/90" : "text-white/55"}`}
             >
               <span className="w-3 shrink-0 select-none text-white/30">{d.t}</span>
               <span className="truncate whitespace-pre">{d.s}</span>
             </motion.div>
           ))}
         </div>
-        <div className="mt-auto flex flex-wrap items-center gap-2">
+        <div className="flex min-h-7 flex-wrap items-center gap-2">
           {PR_CHECKS.map((c, i) => {
             const done = i < checks;
             return (

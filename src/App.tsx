@@ -9,6 +9,7 @@ import { NavigationProvider } from './contexts/NavigationContext';
 import { AuthProvider } from './contexts/AuthContext';
 import { PortalProvider } from './pages/portal/PortalContext';
 import RequireAuth from './components/RequireAuth';
+import CookieConsent from './components/cookies/CookieConsent';
 import { legacyProblemIds } from './pages/lab/data';
 
 /** Legacy paper URLs (/read-paper/:id, /research/read/:id) → canonical /read/:id */
@@ -86,6 +87,7 @@ const OperatingSystems = React.lazy(() => import('./pages/marketing/OperatingSys
 const PrivacyPolicy = React.lazy(() => import('./pages/legal/PrivacyPolicy'));
 const TermsOfService = React.lazy(() => import('./pages/legal/TermsOfService'));
 const Cookies = React.lazy(() => import('./pages/legal/Cookies'));
+const ProductPolicy = React.lazy(() => import('./pages/legal/ProductPolicy'));
 const Support = React.lazy(() => import('./pages/legal/Support'));
 const SubmitProject = React.lazy(() => import('./pages/projects/SubmitProject'));
 const SubmittedProjects = React.lazy(() => import('./pages/projects/SubmittedProjects'));
@@ -574,6 +576,10 @@ function App() {
                 <Route path="terms" element={<TermsOfService />} />
                 <Route path="support" element={<Support />} />
                 <Route path="cookies" element={<Cookies />} />
+                {/* Per-product policies, e.g. /privacy/aegis (see pages/legal/products) */}
+                <Route path="privacy/:product" element={<ProductPolicy kind="privacy" />} />
+                <Route path="terms/:product" element={<ProductPolicy kind="terms" />} />
+                <Route path="cookies/:product" element={<ProductPolicy kind="cookies" />} />
                 <Route path="challenge/:challengeId" element={<ChallengeDetail />} />
 
                 {/* Anoneurx Research Lab */}
@@ -830,6 +836,7 @@ function App() {
               <Route path="*" element={<NotFound />} />
             </Routes>
             </Suspense>
+            <CookieConsent />
             </NotificationProvider>
           </UserProvider>
         </NavigationProvider>

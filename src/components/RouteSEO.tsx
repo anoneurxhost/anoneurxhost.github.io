@@ -1,4 +1,5 @@
 import { useLocation, useParams, matchPath } from "react-router-dom";
+import { POLICY_TITLES, PRODUCT_POLICY_META, isPolicyProduct } from "@/pages/legal/products/meta";
 import SEO from "./SEO";
 import detailedResearchData from "@/data/detailedResearchData.json";
 import jsonResearchPapers from "@/data/researchPapers.json";
@@ -686,6 +687,15 @@ const patterns: { pattern: string; build: (params: Record<string, string | undef
   { pattern: "/community/forums/:categoryId", build: (p) => ({ title: `Forum — ${p.categoryId}`, description: `Discussions in the ${p.categoryId} forum category.` }) },
   { pattern: "/docs/project/:projectId", build: (p) => ({ title: `Docs — ${p.projectId}`, description: `Documentation for the ${p.projectId} project.` }) },
   { pattern: "/challenge/:challengeId", build: (p) => ({ title: `Challenge — ${p.challengeId}`, description: `Details for the ${p.challengeId} community challenge.` }) },
+  ...(["privacy", "terms", "cookies"] as const).map((kind) => ({
+    pattern: `/${kind}/:product`,
+    build: (p: Record<string, string | undefined>) => {
+      const meta = isPolicyProduct(p.product) ? PRODUCT_POLICY_META[p.product] : undefined;
+      return meta
+        ? { title: `${meta.name} ${POLICY_TITLES[kind]}`, description: meta.descriptions[kind] }
+        : { title: POLICY_TITLES[kind], description: "", canonicalPath: `/${kind}` };
+    },
+  })),
   { pattern: "/reportbug/:product", build: (p) => ({ title: `Report a Bug — ${p.product}`, description: `Report a bug in ${p.product}.` }) },
   {
     pattern: "/blacklink",

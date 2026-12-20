@@ -1,10 +1,15 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
-import { motion, type Variants } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform, type MotionValue, type Variants } from "framer-motion";
 import { ArrowDown, ArrowRight, Check } from "lucide-react";
 import SEO from "@/components/SEO";
 import PageTransition from "@/components/PageTransition";
 import HeroCards from "./HeroCards";
+import clouds from "@/assets/aegis/scene-clouds.webp";
+import coast from "@/assets/aegis/scene-coast.webp";
+import globe from "@/assets/aegis/scene-globe.webp";
+import lights from "@/assets/aegis/scene-lights.webp";
+import rim from "@/assets/aegis/scene-rim.webp";
 import { AutoFixVideo, CodeScanVideo, ServerHardenVideo, TrafficShieldVideo, VideoFrame } from "./MiniVideos";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -15,74 +20,140 @@ const rise: Variants = {
 };
 const inView = { once: true, amount: 0.3 } as const;
 
-/* --------------------------------------------------------------- hero art */
+/* --------------------------------------------------------------- sections */
 
-/* ----------------------------------------------------------- article parts */
-
-const SECTIONS = [
-  { id: "how-it-works", label: "How Aegis works" },
-  { id: "find", label: "Finds bugs before you ship" },
-  { id: "stop", label: "Stops attacks as they happen" },
-  { id: "harden", label: "Hardens your servers" },
-  { id: "fix", label: "Fixes, not just alerts" },
-  { id: "control", label: "You stay in control" },
-  { id: "access", label: "Early access" },
-];
-
-const useActiveSection = () => {
-  const [active, setActive] = useState(SECTIONS[0].id);
-  useEffect(() => {
-    const io = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
-        if (visible[0]) setActive(visible[0].target.id);
-      },
-      { rootMargin: "-30% 0px -60% 0px" }
-    );
-    SECTIONS.forEach((s) => {
-      const el = document.getElementById(s.id);
-      if (el) io.observe(el);
-    });
-    return () => io.disconnect();
-  }, []);
-  return active;
+/** A statement whose words light up one by one as it scrolls through the screen. */
+const LitWord = ({ children, progress, range }: { children: string; progress: MotionValue<number>; range: [number, number] }) => {
+  const opacity = useTransform(progress, range, [0.25, 1]);
+  return <motion.span style={{ opacity }} className="text-white">{children} </motion.span>;
 };
 
-const Section = ({ id, title, children }: { id: string; title?: string; children: ReactNode }) => (
-  <motion.section
-    id={id}
-    initial="hidden"
-    whileInView="show"
-    viewport={inView}
-    className="scroll-mt-28 space-y-6"
-  >
-    {title && (
-      <motion.h2 variants={rise} className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
-        {title}
-      </motion.h2>
-    )}
-    {children}
-  </motion.section>
-);
+const Statement = ({ text }: { text: string }) => {
+  const ref = useRef<HTMLParagraphElement>(null);
+  const reduce = useReducedMotion();
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start 0.85", "end 0.5"] });
+  const words = text.split(" ");
+  return (
+    <p ref={ref} className="max-w-5xl text-balance text-3xl font-semibold leading-[1.25] tracking-tight text-white sm:text-5xl sm:leading-[1.18]">
+      {reduce
+        ? text
+        : words.map((w, i) => (
+            <LitWord key={i} progress={scrollYProgress} range={[i / words.length, Math.min((i + 2) / words.length, 1)]}>
+              {w}
+            </LitWord>
+          ))}
+    </p>
+  );
+};
 
-const P = ({ children, i = 1 }: { children: ReactNode; i?: number }) => (
-  <motion.p variants={rise} custom={i} className="text-base leading-[1.8] text-white/70 sm:text-[17px]">
-    {children}
-  </motion.p>
-);
-
-const Clip = ({ children, caption }: { children: ReactNode; caption: string }) => (
-  <motion.div variants={rise} custom={2} className="!mt-10 lg:-mx-16">
-    {children}
-    <p className="mt-3 text-center text-xs text-white/40">{caption}</p>
+const Copy = ({ title, children, className = "" }: { title: string; children: ReactNode; className?: string }) => (
+  <motion.div initial="hidden" whileInView="show" viewport={inView} className={className}>
+    <motion.h2 variants={rise} className="text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+      {title}
+    </motion.h2>
+    <motion.p variants={rise} custom={1} className="mt-5 max-w-xl text-base leading-[1.75] text-white/75 sm:text-lg sm:leading-[1.75]">
+      {children}
+    </motion.p>
   </motion.div>
 );
+
+/** Text beside a framed preview; `flip` puts the preview first on large screens. */
+const Split = ({ id, title, text, flip = false, children }: { id: string; title: string; text: ReactNode; flip?: boolean; children: ReactNode }) => (
+  <section id={id} className="grid scroll-mt-28 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+    <Copy title={title} className={`lg:col-span-4 ${flip ? "lg:order-2" : ""}`}>{text}</Copy>
+    <div className="min-w-0 lg:col-span-8">{children}</div>
+  </section>
+);
+
+/** Heading and text side by side above a full-width framed preview. */
+const Wide = ({ id, title, text, children }: { id: string; title: string; text: ReactNode; children: ReactNode }) => (
+  <section id={id} className="scroll-mt-28">
+    <motion.div initial="hidden" whileInView="show" viewport={inView} className="grid gap-5 lg:grid-cols-2 lg:items-end lg:gap-14">
+      <motion.h2 variants={rise} className="text-balance text-3xl font-semibold leading-tight tracking-tight text-white sm:text-5xl">
+        {title}
+      </motion.h2>
+      <motion.p variants={rise} custom={1} className="max-w-xl text-base leading-[1.75] text-white/75 sm:text-lg sm:leading-[1.75]">
+        {text}
+      </motion.p>
+    </motion.div>
+    <div className="mt-10 sm:mt-14">{children}</div>
+  </section>
+);
+
+/* ---------------------------------------------------------- you in control */
+
+const glass = "rounded-[5px] bg-black/55 ring-1 ring-white/10 backdrop-blur-xl";
+const focus = "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70";
+
+const Approve = () => {
+  const [approved, setApproved] = useState(false);
+  return (
+    <div className={`w-full p-4 ${glass}`}>
+      <p className="text-sm font-medium text-white">Use a parameterised query</p>
+      <p className="mt-1 font-mono text-xs text-white/60">auth/login.ts</p>
+      <button
+        type="button"
+        onClick={() => setApproved((a) => !a)}
+        aria-pressed={approved}
+        className={`mt-4 flex h-10 w-full items-center justify-center gap-2 rounded-[5px] text-sm font-semibold transition-colors duration-300 ${focus} ${approved ? "bg-emerald-300 text-emerald-950" : "bg-white text-slate-950 hover:bg-white/90"}`}
+      >
+        {approved && <Check className="h-4 w-4" />}
+        {approved ? "Approved by you" : "Approve fix"}
+      </button>
+    </div>
+  );
+};
+
+const Rules = () => {
+  const [on, setOn] = useState({ "Path traversal": true, "SQL injection": true, "Rate limits": false });
+  return (
+    <ul className={`w-full p-2 ${glass}`}>
+      {(Object.keys(on) as (keyof typeof on)[]).map((r) => (
+        <li key={r}>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={on[r]}
+            onClick={() => setOn((o) => ({ ...o, [r]: !o[r] }))}
+            className={`flex w-full items-center justify-between rounded-[5px] px-3 py-2.5 text-left text-sm text-white transition-colors hover:bg-white/5 ${focus}`}
+          >
+            {r}
+            <span className={`flex h-5 w-9 items-center rounded-full p-0.5 transition-colors duration-300 ${on[r] ? "bg-violet-500" : "bg-white/25"}`}>
+              <span className={`h-4 w-4 rounded-full bg-white transition-transform duration-300 ${on[r] ? "translate-x-4" : ""}`} />
+            </span>
+          </button>
+        </li>
+      ))}
+    </ul>
+  );
+};
+
+const LOG = [
+  ["10:42", "Flagged SQL injection"],
+  ["10:43", "Proposed a fix"],
+  ["10:51", "Fix approved by Sam"],
+  ["10:52", "Re-scan passed"],
+];
+const AuditLog = () => (
+  <motion.ul initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.6 }} className={`w-full space-y-2.5 p-4 ${glass}`}>
+    {LOG.map(([t, e], i) => (
+      <motion.li key={t} variants={rise} custom={i * 3} className="flex gap-3 text-sm text-white">
+        <span className="font-mono text-xs leading-5 text-white/55">{t}</span>
+        {e}
+      </motion.li>
+    ))}
+  </motion.ul>
+);
+
+const CONTROLS = [
+  { title: "Human review", text: "Every patch waits for your approval.", image: lights, position: "20% 60%", tint: "linear-gradient(to top, rgba(6,20,16,0.75), rgba(16,60,48,0.25))", Demo: Approve },
+  { title: "Tunable rules", text: "Adjust or switch off any protection.", image: rim, position: "70% 20%", tint: "linear-gradient(to top, rgba(14,8,30,0.75), rgba(76,29,149,0.3))", Demo: Rules },
+  { title: "Full audit log", text: "Every action is recorded with its reason.", image: coast, position: "60% 50%", tint: "linear-gradient(to top, rgba(24,10,6,0.7), rgba(120,40,20,0.15))", Demo: AuditLog },
+];
 
 /* --------------------------------------------------------------------- page */
 
 const AegisHome = () => {
-  const active = useActiveSection();
-
   return (
     <PageTransition>
       <SEO
@@ -126,128 +197,133 @@ const AegisHome = () => {
         <HeroCards />
       </section>
 
-      {/* ===================== ARTICLE ===================== */}
-      {/* Scrim: the globe dims behind the reading column, fading in below the hero. */}
-      <div className="relative bg-[linear-gradient(to_bottom,transparent,rgba(0,0,0,0.86)_14rem)] px-4 pb-32 pt-16 sm:px-6">
-        <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[200px_minmax(0,1fr)]">
-          {/* sticky contents */}
-          <nav aria-label="On this page" className="hidden lg:block">
-            <ul className="sticky top-28 space-y-1 border-l border-white/10">
-              {SECTIONS.map((s) => (
-                <li key={s.id}>
-                  <a
-                    href={`#${s.id}`}
-                    className={`-ml-px block border-l py-1.5 pl-4 text-[13px] transition-colors duration-300 ${
-                      active === s.id ? "border-white text-white" : "border-transparent text-white/45 hover:text-white/80"
-                    }`}
-                  >
-                    {s.label}
-                  </a>
-                </li>
+      {/* ===================== SECTIONS ===================== */}
+      {/* Scrim: the page background dims behind the content, fading in below the hero. */}
+      <div className="relative overflow-x-clip bg-[linear-gradient(to_bottom,transparent,rgba(5,4,9,0.97)_22rem)] px-4 pb-28 pt-28 sm:px-6 sm:pt-40">
+        <div className="mx-auto max-w-7xl space-y-32 sm:space-y-48">
+          <section id="how-it-works" className="scroll-mt-28">
+            <Statement text="An AI security engineer that works alongside your team. It reads your code, watches live traffic, hardens your servers, and hands you the fix." />
+            <motion.p variants={rise} initial="hidden" whileInView="show" viewport={inView} className="mt-8 max-w-xl text-base leading-[1.75] text-white/75 sm:text-lg">
+              Aegis is in development. The previews below use sample data to show how it is designed to work.
+            </motion.p>
+          </section>
+
+          <Split
+            id="find"
+            title="Finds bugs before you ship"
+            text="Aegis scans every change for the mistakes attackers look for: injection flaws, broken authentication, unsafe dependencies and leaked secrets. Each finding comes with a severity and the exact line."
+          >
+            <VideoFrame
+              label="Aegis scanning a login handler, flagging an SQL injection and fixing it"
+              caption="An SQL injection in a login handler, flagged and rewritten as a safe query."
+              image={lights}
+              tint="linear-gradient(135deg, rgba(76,29,149,0.6), rgba(10,6,24,0.25) 60%, rgba(109,40,217,0.35))"
+            >
+              {(playing) => <CodeScanVideo playing={playing} />}
+            </VideoFrame>
+          </Split>
+
+          <Wide
+            id="stop"
+            title="Stops attacks as they happen"
+            text="In production, Aegis sits in front of your app and inspects each request. Path traversal, injection and cross-site scripting are blocked before they reach your code. Real users pass straight through."
+          >
+            <VideoFrame
+              wide
+              label="Live request stream with malicious requests blocked"
+              caption="Malicious requests are blocked. Ordinary traffic is untouched."
+              image={rim}
+              tint="linear-gradient(120deg, rgba(20,4,10,0.35), rgba(159,18,57,0.38) 70%, rgba(60,6,20,0.55))"
+            >
+              {(playing) => <TrafficShieldVideo playing={playing} />}
+            </VideoFrame>
+          </Wide>
+
+          <Split
+            id="harden"
+            flip
+            title="Hardens your servers"
+            text="Aegis watches for brute-force logins and suspicious access, bans offending addresses, and checks every host against a baseline: firewall rules, key-only SSH, modern TLS and security updates."
+          >
+            <VideoFrame
+              label="Failed SSH logins rising until the IP is banned, beside a hardening checklist"
+              caption="Repeated failed logins trigger a ban while the checklist completes."
+              image={clouds}
+              tint="linear-gradient(160deg, rgba(8,30,56,0.35), rgba(12,74,110,0.35) 60%, rgba(4,10,22,0.5))"
+            >
+              {(playing) => <ServerHardenVideo playing={playing} />}
+            </VideoFrame>
+          </Split>
+
+          <Wide
+            id="fix"
+            title="Fixes, not just alerts"
+            text="Every finding can become a pull request. Aegis writes the patch, scans it again and runs your tests, so your team reviews a ready change instead of a ticket."
+          >
+            <VideoFrame
+              wide
+              label="A pull request with the security fix, checks passing"
+              caption="A pull request with the fix. Tests and a second scan pass before merge."
+              image={coast}
+              tint="linear-gradient(140deg, rgba(10,6,20,0.45), rgba(40,14,50,0.2) 55%, rgba(6,40,32,0.45))"
+            >
+              {(playing) => <AutoFixVideo playing={playing} />}
+            </VideoFrame>
+          </Wide>
+
+          <section id="control" className="scroll-mt-28">
+            <Copy title="You stay in control">Aegis proposes, your team decides. Try the controls below.</Copy>
+            <div className="mt-10 grid gap-6 sm:mt-14 md:grid-cols-3">
+              {CONTROLS.map(({ title, text, image, position, tint, Demo }, i) => (
+                <motion.div key={title} variants={rise} custom={i * 1.5} initial="hidden" whileInView="show" viewport={inView} className="group">
+                  <div className="rounded-[5px] bg-white/[0.09] p-1.5 sm:p-2">
+                    <div className="relative flex h-72 items-center overflow-hidden rounded-[3px] p-5 lg:h-80 lg:p-7">
+                      <img
+                        src={image}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        style={{ objectPosition: position }}
+                        className="absolute inset-0 h-full w-full scale-125 object-cover transition-transform duration-1000 ease-out group-hover:scale-[1.35]"
+                      />
+                      <div className="absolute inset-0" style={{ background: tint }} />
+                      <div className="relative w-full"><Demo /></div>
+                    </div>
+                  </div>
+                  <h3 className="mt-5 text-lg font-semibold text-white">{title}</h3>
+                  <p className="mt-1 text-base text-white/70">{text}</p>
+                </motion.div>
               ))}
-            </ul>
-          </nav>
+            </div>
+          </section>
 
-          <article className="mx-auto w-full max-w-2xl space-y-24">
-            <Section id="how-it-works">
-              <P i={0}>
-                Aegis is an AI security engineer that works alongside your team. It reads your code to find bugs and
-                vulnerabilities before they ship, watches live traffic to stop attacks as they happen, and keeps the
-                servers your apps run on hardened.
-              </P>
-              <P>
-                When it finds a problem, it doesn't just raise an alert. It explains what's wrong, shows the exact line,
-                and proposes a fix your team can review and merge.
-              </P>
-            </Section>
-
-            <Section id="find" title="Finds bugs before you ship">
-              <P>
-                Aegis scans every change for the mistakes attackers look for: injection flaws, broken authentication,
-                unsafe dependencies and leaked secrets. Findings come with a severity and the exact location, so nothing
-                gets lost in a report.
-              </P>
-              <Clip caption="Aegis flags an SQL injection in a login handler and rewrites it as a parameterised query.">
-                <VideoFrame label="Aegis scanning a login handler, flagging an SQL injection and fixing it">
-                  {(playing) => <CodeScanVideo playing={playing} />}
-                </VideoFrame>
-              </Clip>
-            </Section>
-
-            <Section id="stop" title="Stops attacks as they happen">
-              <P>
-                In production, Aegis sits in front of your app and inspects each request. Path traversal, injection and
-                cross-site scripting attempts are blocked before they reach your code, while real users pass straight
-                through.
-              </P>
-              <Clip caption="Malicious requests are blocked in real time; ordinary traffic is untouched.">
-                <VideoFrame label="Live request stream with malicious requests blocked">
-                  {(playing) => <TrafficShieldVideo playing={playing} />}
-                </VideoFrame>
-              </Clip>
-            </Section>
-
-            <Section id="harden" title="Hardens your servers">
-              <P>
-                Aegis watches your servers for brute-force logins and suspicious access, bans offending addresses
-                automatically, and checks every host against a hardening baseline: firewall rules, key-only SSH, modern
-                TLS and security updates.
-              </P>
-              <Clip caption="Repeated failed logins trigger an automatic ban while the hardening checklist completes.">
-                <VideoFrame label="Failed SSH logins rising until the IP is banned, beside a hardening checklist">
-                  {(playing) => <ServerHardenVideo playing={playing} />}
-                </VideoFrame>
-              </Clip>
-            </Section>
-
-            <Section id="fix" title="Fixes, not just alerts">
-              <P>
-                Every finding can become a pull request. Aegis writes the patch, re-scans it, and runs your tests, so
-                your team reviews a ready change instead of a ticket.
-              </P>
-              <Clip caption="Aegis opens a pull request with the fix; tests and a security re-scan pass before merge.">
-                <VideoFrame label="A pull request with the security fix, checks passing">
-                  {(playing) => <AutoFixVideo playing={playing} />}
-                </VideoFrame>
-              </Clip>
-            </Section>
-
-            <Section id="control" title="You stay in control">
-              <P>
-                Aegis proposes; your team decides. Fixes are never merged without review, blocking rules can be tuned or
-                switched off, and every action Aegis takes is logged so you can see exactly what it did and why.
-              </P>
-              <motion.ul variants={rise} custom={2} className="grid gap-3 sm:grid-cols-3">
-                {[
-                  ["Human review", "Patches wait for your approval."],
-                  ["Tunable rules", "Adjust or disable any protection."],
-                  ["Full audit log", "Every action, with its reason."],
-                ].map(([t, d]) => (
-                  <li key={t} className="rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-                    <Check className="h-4 w-4 text-white/70" />
-                    <p className="mt-3 text-sm font-semibold text-white">{t}</p>
-                    <p className="mt-1 text-sm text-white/55">{d}</p>
-                  </li>
-                ))}
-              </motion.ul>
-            </Section>
-
-            <Section id="access" title="Early access">
-              <P>
-                Aegis is in development. We're opening early access to teams that want an AI security engineer on
-                their apps and servers.
-              </P>
-              <motion.div variants={rise} custom={2} className="flex flex-col gap-3 sm:flex-row">
-                <Link
-                  to="/aegis/early-access"
-                  className="group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-slate-950 transition-all duration-300 hover:bg-white/90"
-                >
-                  Secure your app
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
-                </Link>
-              </motion.div>
-            </Section>
-          </article>
+          <section id="access" className="scroll-mt-28">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.92 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 1.1, ease: EASE }}
+              className="rounded-[5px] bg-white/[0.09] p-1.5 sm:p-2.5"
+            >
+              <div className="relative flex min-h-[30rem] items-end overflow-hidden rounded-[3px] p-6 sm:p-14 lg:min-h-[36rem]">
+                <img src={globe} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[70%_30%]" />
+                <div className="absolute inset-0 bg-[linear-gradient(to_top_right,rgba(5,4,9,0.95)_15%,rgba(5,4,9,0.55)_50%,transparent_80%)]" />
+                <div className="relative max-w-xl">
+                  <h2 className="text-balance text-4xl font-semibold leading-tight tracking-tight text-white sm:text-6xl">Be among the first teams on Aegis</h2>
+                  <p className="mt-5 text-base leading-[1.75] text-white/80 sm:text-lg">
+                    We're opening early access to teams that want an AI security engineer on their apps and servers.
+                  </p>
+                  <Link
+                    to="/aegis/early-access"
+                    className={`group mt-8 inline-flex h-12 items-center justify-center gap-2 rounded-full bg-white px-7 text-sm font-semibold text-slate-950 transition-colors duration-300 hover:bg-white/90 ${focus}`}
+                  >
+                    Request early access
+                    <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5" />
+                  </Link>
+                </div>
+              </div>
+            </motion.div>
+          </section>
         </div>
       </div>
     </PageTransition>

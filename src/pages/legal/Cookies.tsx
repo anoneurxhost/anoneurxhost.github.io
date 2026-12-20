@@ -92,7 +92,7 @@ const sections = [
     id: 'cookie-consent',
     title: '6. Cookie Consent',
     content: (
-      <p>When you first visit our platform, you will be presented with a cookie consent banner allowing you to accept or customize your cookie preferences. Essential cookies are always active as they are necessary for the platform to function. You can modify your consent preferences at any time through your account settings.</p>
+      <p>When you first visit our platform, you will be presented with a cookie consent banner allowing you to accept or customize your cookie preferences. Essential cookies are always active as they are necessary for the platform to function. You can modify your consent preferences at any time through "Cookie settings" in the website footer.</p>
     ),
   },
   {
