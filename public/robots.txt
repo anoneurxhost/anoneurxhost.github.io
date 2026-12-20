@@ -60,7 +60,6 @@ Sitemap: https://anoneurx.com/opensource/sitemap.xml
 Sitemap: https://anoneurx.com/opensource/lynx/sitemap.xml
 Sitemap: https://anoneurx.com/blackwall/sitemap.xml
 Sitemap: https://anoneurx.com/university/sitemap.xml
-Sitemap: https://anoneurx.com/auth/sitemap.xml
 Sitemap: https://anoneurx.com/lab/sitemap.xml
 Sitemap: https://anoneurx.com/blacklink/sitemap.xml
 Sitemap: https://anoneurx.com/astra/sitemap.xml

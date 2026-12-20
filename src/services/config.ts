@@ -29,8 +29,8 @@ export const APP_URL = (env.VITE_APP_URL as string) || `https://${MAIN_DOMAIN}`;
 export const MICROSERVICES: Record<ServiceDomain, MicroserviceConfig> = {
   auth: {
     name: 'Authentication & Identity',
-    domain: 'auth.anoneurx.com',
-    baseUrl: (env.VITE_AUTH_API_URL as string) || 'https://auth.anoneurx.com',
+    domain: 'api.anoneurx.com',
+    baseUrl: (env.VITE_AUTH_API_URL as string) || 'https://api.anoneurx.com',
     description: 'User authentication, OAuth2, session management, and RBAC security.',
   },
   opensource: {

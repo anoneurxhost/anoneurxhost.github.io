@@ -76,7 +76,7 @@ A comprehensive searchable overview of all routes, features, and search capabili
 - **Archive Storage** `/cloud/storage/archive`
 
 ### Cloud Connect (Console)
-- **Cloud Connect Login** `/connect/auth` → redirects to `/auth?mode=connect`
+- **Cloud Connect Login** `/connect/auth` → redirects to `https://auth.anoneurx.com/blacklink`
 - **Connect Home** `/connect` - Connect dashboard home
 - **Dashboard** `/connect/dashboard` - Main dashboard
 - **Network** `/connect/network` - Network management
@@ -555,10 +555,10 @@ Visit documentation
 ## 🔐 AUTHENTICATION
 
 ### Auth Routes
-- **Login/Signup** `/auth` - Main auth page
-- **Login** `/login` - Direct login
-- **Signup** `/signup` - Direct signup
-- **Cloud Connect Auth** `/cloud/connect/auth` → redirects to `/auth?mode=connect`
+- **Login/Signup** `https://auth.anoneurx.com` - Main auth page
+- **Login** `https://auth.anoneurx.com/login` - Direct login
+- **Signup** `https://auth.anoneurx.com/signup` - Direct signup
+- **Cloud Connect Auth** `/cloud/connect/auth` → redirects to `https://auth.anoneurx.com/blacklink`
 - **Connect Auth** `/auth/connect` - Connect-specific auth
 - **Apps Login** `/apps/login`
 - **Blackwall Login** `/blackwall/login`
