@@ -5,13 +5,31 @@ import { DASHBOARDS_URL } from './lib/site';
 import { UserProvider } from './contexts/UserContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import ExternalRedirect from './components/ExternalRedirect';
-import { DASHBOARD_URL } from './pages/auth/blacklink/handoff';
+import { AUTH_URL, signInUrl } from './lib/authHandoff';
 import { NavigationProvider } from './contexts/NavigationContext';
 import { AuthProvider } from './contexts/AuthContext';
 import RequireAuth from './components/RequireAuth';
 import CookieConsent from './components/cookies/CookieConsent';
 import { legacyProblemIds } from './pages/lab/data';
 
+const DASHBOARD_URL = (import.meta.env.VITE_BLACKLINK_DASHBOARD_URL as string | undefined) ?? 'https://blacklink.anoneurx.com/';
+/** /auth, /login and /signup -> auth.anoneurx.com */
+const ToAuth = ({ mode }: { mode?: string }) => {
+  const { search } = useLocation();
+  useEffect(() => {
+    const params = new URLSearchParams(search);
+    const wanted = mode ?? params.get('mode');
+    if (wanted === 'blacklink') {
+      // The Black Link dashboard adds ?return= and ?server=; pass them on.
+      params.delete('mode');
+      const rest = params.toString();
+      window.location.replace(`${AUTH_URL}/blacklink${rest ? `?${rest}` : ''}`);
+    } else {
+      window.location.replace(signInUrl(wanted, params.get('redirect')));
+    }
+  }, [mode, search]);
+  return <PageLoader />;
+};
 /** /dashboard/ceo/users -> dashboards.anoneurx.com/ceo/users, /portal/projects -> dashboards.anoneurx.com/portal/projects */
 const ToDashboards = ({ keep = '' }: { keep?: string }) => {
   const rest = useParams()['*'] ?? '';
@@ -76,7 +94,6 @@ const TeamPortfolio = React.lazy(() => import('./pages/community/TeamPortfolio')
 const OurBlogs = React.lazy(() => import('./pages/blogs/OurBlogs'));
 const Internships = React.lazy(() => import('./pages/career/Internships'));
 const InternshipApply = React.lazy(() => import('./pages/career/InternshipApply'));
-const Auth = React.lazy(() => import('./pages/auth/Auth'));
 // Marketing pages
 const PartnershipInquiry = React.lazy(() => import('./pages/collaboration/PartnershipInquiry'));
 const InvestmentOpportunities = React.lazy(() => import('./pages/marketing/InvestmentOpportunities'));
@@ -237,7 +254,6 @@ const ConnectPricing = React.lazy(() => import('./pages/connect/ConnectPricing')
 const ConnectStatus = React.lazy(() => import('./pages/connect/ConnectStatus'));
 const ConnectChangelog = React.lazy(() => import('./pages/connect/ConnectChangelog'));
 
-const ConnectAuth = React.lazy(() => import('./pages/auth/ConnectAuth'));
 
 // Career Pages
 const CareersHackathon = React.lazy(() => import('./pages/careers/Hackathon'));
@@ -420,9 +436,9 @@ function App() {
                 <Route path="internships/apply/:id" element={<RequireAuth><ProtectedInternshipApply /></RequireAuth>} />
                 <Route path="internship-apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
                 <Route path="internship-verify" element={<Navigate to="/verify?mode=internship" replace />} />
-                <Route path="auth" element={<Auth />} />
-                <Route path="login" element={<Auth />} />
-                <Route path="signup" element={<Auth />} />
+                <Route path="auth" element={<ToAuth />} />
+                <Route path="login" element={<ToAuth mode="login" />} />
+                <Route path="signup" element={<ToAuth mode="signup" />} />
 
                 {/* Checkout (formerly /pay) */}
                 <Route path="payment" element={<Navigate to="/checkout" replace />} />
@@ -449,7 +465,7 @@ function App() {
                 <Route path="blackwall/kinet" element={<BlackwallKinet />} />
                 <Route path="blackwall/support" element={<BlackwallSupport />} />
                 <Route path="blackwall/install" element={<BlackwallInstall />} />
-                <Route path="blackwall/login" element={<Auth />} />
+                <Route path="blackwall/login" element={<ToAuth />} />
                 <Route path="docs/blackwall" element={<BlackwallDocs />} />
                 
 

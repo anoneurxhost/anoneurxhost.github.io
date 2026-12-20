@@ -3,6 +3,7 @@ import { createRoot } from "react-dom/client";
 import { HelmetProvider } from "react-helmet-async";
 import { MotionConfig } from "framer-motion";
 import App from "./App.tsx";
+import { receiveSession } from "./lib/authHandoff";
 import { ErrorBoundary } from "./pages/other/NotFound.tsx";
 import "./index.css";
 import "./styles/lab.css";
@@ -13,6 +14,8 @@ import logo from "./assets/logo.jpeg";
 // place before the router mounts, so each page always renders from a single
 // canonical URL without a full page reload.
 const LOCALE_PREFIX = "/en-us";
+
+receiveSession();
 
 let pathname = window.location.pathname;
 if (pathname.endsWith("/index.html")) {
