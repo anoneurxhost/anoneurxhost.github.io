@@ -80,7 +80,7 @@ const EnrollForm = () => {
               <p className="text-base text-gray-400">Your application for {course?.title} is under review. We'll contact you within 48 hours.</p>
             </div>
             <div className="flex flex-col gap-3">
-              <Button asChild className="w-full"><Link to="/dashboard">Go to Dashboard</Link></Button>
+              <Button asChild className="w-full"><Link to="https://dashboards.anoneurx.com">Go to Dashboard</Link></Button>
               <Button variant="ghost" asChild className="text-gray-400"><Link to="/courses">Browse more courses</Link></Button>
             </div>
           </motion.div>

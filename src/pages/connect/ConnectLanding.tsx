@@ -97,7 +97,7 @@ const ConnectLanding = () => (
             </p>
             <div className="mt-8 flex items-center gap-3">
               <Link
-                to="/blacklink/dashboard"
+                to="https://blacklink.anoneurx.com/"
                 className="inline-flex h-12 items-center justify-center rounded-lg border border-slate-900 px-8 text-sm font-semibold text-slate-950 transition-colors hover:bg-slate-950 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60 sm:min-w-[13rem]"
               >
                 Open Dashboard
@@ -317,7 +317,7 @@ const ConnectLanding = () => (
         </p>
         <div className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
           <Link
-            to="/blacklink/dashboard"
+            to="https://blacklink.anoneurx.com/"
             className="inline-flex h-11 items-center gap-2 rounded-lg bg-slate-950 px-6 font-semibold text-white shadow-lg shadow-violet-500/20 transition-colors hover:bg-violet-700"
           >
             Open Dashboard <ArrowRight className="h-4 w-4" />

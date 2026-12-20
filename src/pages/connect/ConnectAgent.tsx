@@ -56,7 +56,7 @@ const ConnectAgent = () => (
             Back to overview <ArrowRight className="h-4 w-4" />
           </Link>
           <Link
-            to="/blacklink/dashboard"
+            to="https://blacklink.anoneurx.com/"
             className="inline-flex h-11 items-center gap-2 rounded-lg bg-slate-950 px-6 font-semibold text-white shadow-lg shadow-violet-500/20 transition-all hover:bg-violet-700"
           >
             Open Dashboard <ArrowUpRight className="h-4 w-4" />

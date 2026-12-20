@@ -8,6 +8,7 @@ import { useNotifications } from "@/contexts/NotificationContext";
 import { toast } from "@/components/ui/sonner";
 import { Badge } from "@/components/ui/badge";
 import NotificationPanel from "@/components/NotificationPanel";
+import { DASHBOARDS_URL } from "@/lib/site";
 import logoImg from "@/assets/logo.jpeg";
 
 const Navigation = () => {
@@ -98,21 +99,21 @@ const Navigation = () => {
   };
 
   const getDashboardPath = () => {
-    if (!user) return "/dashboard";
+    if (!user) return DASHBOARDS_URL;
     const primaryRole = Array.isArray(user.roles) ? user.roles[0] : 'client';
     switch (primaryRole) {
       case "ceo":
-        return "/dashboard";
+        return DASHBOARDS_URL;
       case "hr":
-        return "/dashboard/hr";
+        return `${DASHBOARDS_URL}/hr`;
       case "hod":
-        return "/dashboard/hod";
+        return `${DASHBOARDS_URL}/hod`;
       case "employee":
-        return "/dashboard/employee";
+        return `${DASHBOARDS_URL}/employee`;
       case "student":
-        return "/dashboard/student";
+        return `${DASHBOARDS_URL}/student`;
       default:
-        return "/dashboard";
+        return DASHBOARDS_URL;
     }
   };
 

@@ -18,3 +18,6 @@ export const canonicalPath = (path: string): string => {
 
 /** Maps an app route path onto its absolute canonical URL. */
 export const canonicalUrl = (path: string): string => `${SITE}${canonicalPath(path)}`;
+
+/** Dashboards and the participant portal (repo: anoneurx-dashboard). */
+export const DASHBOARDS_URL = "https://dashboards.anoneurx.com";

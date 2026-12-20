@@ -175,8 +175,8 @@ Visit documentation
 - **Search Interns** - Use SearchFilterBar on `/intern` page (name, department, status)
 
 ### Intern Dashboard (Protected)
-- **Dashboard** `/dashboard/intern` - Intern main dashboard
-- **Certifications** `/dashboard/intern/certifications` - Earned certifications
+- **Dashboard** `https://dashboards.anoneurx.com/intern` - Intern main dashboard
+- **Certifications** `https://dashboards.anoneurx.com/intern/certifications` - Earned certifications
 
 ---
 
@@ -209,7 +209,7 @@ Visit documentation
 - Department-based navigation
 
 ### Portal Global Search
-**Location:** `/portal/search` (requires auth)
+**Location:** `https://dashboards.anoneurx.com/portal/search` (requires auth)
 **Search Across:** Courses, tasks, projects, certificates, events, people
 **Features:**
 - Unified search across all enrolled programs
@@ -386,143 +386,143 @@ Visit documentation
 ## 📊 DASHBOARD (Protected Routes)
 
 ### Main Dashboard
-- **Dashboard Home** `/dashboard` - User dashboard hub
+- **Dashboard Home** `https://dashboards.anoneurx.com` - User dashboard hub
 
 ### User Dashboards
-- **Profile** `/dashboard/profile` - User profile management
-- **Settings** `/dashboard/settings` - User settings
-- **Users** `/dashboard/users` - User management (admin)
-- **Documents** `/dashboard/documents` - Document library
-- **Calendar** `/dashboard/calendar` - Calendar & scheduling
+- **Profile** `https://dashboards.anoneurx.com/profile` - User profile management
+- **Settings** `https://dashboards.anoneurx.com/settings` - User settings
+- **Users** `https://dashboards.anoneurx.com/users` - User management (admin)
+- **Documents** `https://dashboards.anoneurx.com/documents` - Document library
+- **Calendar** `https://dashboards.anoneurx.com/calendar` - Calendar & scheduling
 
 ### Role-Specific Dashboards
 
 #### CEO Dashboard
-- **CEO Home** `/dashboard/ceo`
-- **Analytics** `/dashboard/ceo/analytics`
-- **Strategic KPIs** `/dashboard/ceo/strategic-kpis`
-- **Finance** `/dashboard/ceo/finance`
-- **Users** `/dashboard/ceo/users`
-- **Departments** `/dashboard/ceo/departments`
-- **Projects** `/dashboard/ceo/projects`
-- **Internships** `/dashboard/ceo/internships`
-- **Research** `/dashboard/ceo/research`
-- **Content Manager** `/dashboard/ceo/content-manager`
-- **Team Portfolios** `/dashboard/ceo/team-portfolios`
-- **Audit Logs** `/dashboard/ceo/audit`
-- **Chat** `/dashboard/ceo/chat`
-- **Notifications** `/dashboard/ceo/notifications`
-- **Profile** `/dashboard/ceo/profile`
+- **CEO Home** `https://dashboards.anoneurx.com/ceo`
+- **Analytics** `https://dashboards.anoneurx.com/ceo/analytics`
+- **Strategic KPIs** `https://dashboards.anoneurx.com/ceo/strategic-kpis`
+- **Finance** `https://dashboards.anoneurx.com/ceo/finance`
+- **Users** `https://dashboards.anoneurx.com/ceo/users`
+- **Departments** `https://dashboards.anoneurx.com/ceo/departments`
+- **Projects** `https://dashboards.anoneurx.com/ceo/projects`
+- **Internships** `https://dashboards.anoneurx.com/ceo/internships`
+- **Research** `https://dashboards.anoneurx.com/ceo/research`
+- **Content Manager** `https://dashboards.anoneurx.com/ceo/content-manager`
+- **Team Portfolios** `https://dashboards.anoneurx.com/ceo/team-portfolios`
+- **Audit Logs** `https://dashboards.anoneurx.com/ceo/audit`
+- **Chat** `https://dashboards.anoneurx.com/ceo/chat`
+- **Notifications** `https://dashboards.anoneurx.com/ceo/notifications`
+- **Profile** `https://dashboards.anoneurx.com/ceo/profile`
 
 #### HR Dashboard
-- **HR Home** `/dashboard/hr`
-- **Internships** `/dashboard/hr/internships`
-- **Employees** `/dashboard/hr/employees`
-- **Payroll** `/dashboard/hr/payroll`
-- **Documents** `/dashboard/hr/documents`
-- **Leave Management** `/dashboard/hr/leave`
-- **Add Employee** `/dashboard/hr/add-employee`
-- **Analytics** `/dashboard/hr/analytics`
-- **Research** `/dashboard/hr/research`
-- **Team Portfolios** `/dashboard/hr/team-portfolios`
-- **Chat** `/dashboard/hr/chat`
-- **Notifications** `/dashboard/hr/notifications`
-- **Profile** `/dashboard/hr/profile`
+- **HR Home** `https://dashboards.anoneurx.com/hr`
+- **Internships** `https://dashboards.anoneurx.com/hr/internships`
+- **Employees** `https://dashboards.anoneurx.com/hr/employees`
+- **Payroll** `https://dashboards.anoneurx.com/hr/payroll`
+- **Documents** `https://dashboards.anoneurx.com/hr/documents`
+- **Leave Management** `https://dashboards.anoneurx.com/hr/leave`
+- **Add Employee** `https://dashboards.anoneurx.com/hr/add-employee`
+- **Analytics** `https://dashboards.anoneurx.com/hr/analytics`
+- **Research** `https://dashboards.anoneurx.com/hr/research`
+- **Team Portfolios** `https://dashboards.anoneurx.com/hr/team-portfolios`
+- **Chat** `https://dashboards.anoneurx.com/hr/chat`
+- **Notifications** `https://dashboards.anoneurx.com/hr/notifications`
+- **Profile** `https://dashboards.anoneurx.com/hr/profile`
 
 #### HOD (Head of Department) Dashboard
-- **HOD Home** `/dashboard/hod`
-- **Staff** `/dashboard/hod/staff`
-- **Interns** `/dashboard/hod/interns`
-- **Performance** `/dashboard/hod/performance`
-- **Budget** `/dashboard/hod/budget`
-- **Projects** `/dashboard/hod/projects`
-- **Add Staff** `/dashboard/hod/add-staff`
-- **Research** `/dashboard/hod/research`
-- **Team Portfolios** `/dashboard/hod/team-portfolios`
-- **Documents** `/dashboard/hod/documents`
-- **Chat** `/dashboard/hod/chat`
-- **Notifications** `/dashboard/hod/notifications`
-- **Profile** `/dashboard/hod/profile`
+- **HOD Home** `https://dashboards.anoneurx.com/hod`
+- **Staff** `https://dashboards.anoneurx.com/hod/staff`
+- **Interns** `https://dashboards.anoneurx.com/hod/interns`
+- **Performance** `https://dashboards.anoneurx.com/hod/performance`
+- **Budget** `https://dashboards.anoneurx.com/hod/budget`
+- **Projects** `https://dashboards.anoneurx.com/hod/projects`
+- **Add Staff** `https://dashboards.anoneurx.com/hod/add-staff`
+- **Research** `https://dashboards.anoneurx.com/hod/research`
+- **Team Portfolios** `https://dashboards.anoneurx.com/hod/team-portfolios`
+- **Documents** `https://dashboards.anoneurx.com/hod/documents`
+- **Chat** `https://dashboards.anoneurx.com/hod/chat`
+- **Notifications** `https://dashboards.anoneurx.com/hod/notifications`
+- **Profile** `https://dashboards.anoneurx.com/hod/profile`
 
 #### Employee Dashboard
-- **Employee Home** `/dashboard/employee`
-- **Tasks** `/dashboard/employee/tasks`
-- **Performance** `/dashboard/employee/performance`
-- **Documents** `/dashboard/employee/documents`
-- **Leave** `/dashboard/employee/leave`
-- **Support** `/dashboard/employee/support`
-- **Research** `/dashboard/employee/research`
+- **Employee Home** `https://dashboards.anoneurx.com/employee`
+- **Tasks** `https://dashboards.anoneurx.com/employee/tasks`
+- **Performance** `https://dashboards.anoneurx.com/employee/performance`
+- **Documents** `https://dashboards.anoneurx.com/employee/documents`
+- **Leave** `https://dashboards.anoneurx.com/employee/leave`
+- **Support** `https://dashboards.anoneurx.com/employee/support`
+- **Research** `https://dashboards.anoneurx.com/employee/research`
 
 #### Faculty Dashboard
-- **Faculty Home** `/dashboard/faculty`
+- **Faculty Home** `https://dashboards.anoneurx.com/faculty`
 
 #### Student Dashboard
-- **Student Home** `/dashboard/student`
-- **Courses** `/dashboard/student/courses`
-- **Assignments** `/dashboard/student/assignments`
-- **Grades** `/dashboard/student/grades`
-- **Schedule** `/dashboard/student/schedule`
-- **Resources** `/dashboard/student/resources`
-- **Progress** `/dashboard/student/progress`
-- **Projects** `/dashboard/student/projects`
+- **Student Home** `https://dashboards.anoneurx.com/student`
+- **Courses** `https://dashboards.anoneurx.com/student/courses`
+- **Assignments** `https://dashboards.anoneurx.com/student/assignments`
+- **Grades** `https://dashboards.anoneurx.com/student/grades`
+- **Schedule** `https://dashboards.anoneurx.com/student/schedule`
+- **Resources** `https://dashboards.anoneurx.com/student/resources`
+- **Progress** `https://dashboards.anoneurx.com/student/progress`
+- **Projects** `https://dashboards.anoneurx.com/student/projects`
 
 #### Intern Dashboard
-- **Intern Home** `/dashboard/intern`
-- **Certifications** `/dashboard/intern/certifications`
+- **Intern Home** `https://dashboards.anoneurx.com/intern`
+- **Certifications** `https://dashboards.anoneurx.com/intern/certifications`
 
 #### Client Dashboard
-- **Client Home** `/dashboard/client`
-- **Projects** `/dashboard/client/projects`
-- **Documents** `/dashboard/client/documents`
-- **Billing** `/dashboard/client/billing`
-- **Meetings** `/dashboard/client/meetings`
-- **Settings** `/dashboard/client/settings`
+- **Client Home** `https://dashboards.anoneurx.com/client`
+- **Projects** `https://dashboards.anoneurx.com/client/projects`
+- **Documents** `https://dashboards.anoneurx.com/client/documents`
+- **Billing** `https://dashboards.anoneurx.com/client/billing`
+- **Meetings** `https://dashboards.anoneurx.com/client/meetings`
+- **Settings** `https://dashboards.anoneurx.com/client/settings`
 
 #### Research Collaborator Dashboard
-- **Research Collaborator** `/dashboard/research-collaborator`
+- **Research Collaborator** `https://dashboards.anoneurx.com/research-collaborator`
 
 #### Auditor Dashboard
-- **Auditor Home** `/dashboard/auditor`
-- **Finance Audit** `/dashboard/auditor/finance`
-- **HR Audit** `/dashboard/auditor/hr`
-- **Security Audit** `/dashboard/auditor/security`
-- **Reports** `/dashboard/auditor/reports`
-- **Compliance** `/dashboard/auditor/compliance`
+- **Auditor Home** `https://dashboards.anoneurx.com/auditor`
+- **Finance Audit** `https://dashboards.anoneurx.com/auditor/finance`
+- **HR Audit** `https://dashboards.anoneurx.com/auditor/hr`
+- **Security Audit** `https://dashboards.anoneurx.com/auditor/security`
+- **Reports** `https://dashboards.anoneurx.com/auditor/reports`
+- **Compliance** `https://dashboards.anoneurx.com/auditor/compliance`
 
 #### Content Manager Dashboard
-- **Content Manager Home** `/dashboard/content-manager`
-- **Pages** `/dashboard/content-manager/pages`
-- **Portfolio** `/dashboard/content-manager/portfolio`
-- **Projects** `/dashboard/content-manager/projects`
-- **Arcadeum** `/dashboard/content-manager/arcadeum`
-- **Media** `/dashboard/content-manager/media`
-- **Settings** `/dashboard/content-manager/settings`
+- **Content Manager Home** `https://dashboards.anoneurx.com/content-manager`
+- **Pages** `https://dashboards.anoneurx.com/content-manager/pages`
+- **Portfolio** `https://dashboards.anoneurx.com/content-manager/portfolio`
+- **Projects** `https://dashboards.anoneurx.com/content-manager/projects`
+- **Arcadeum** `https://dashboards.anoneurx.com/content-manager/arcadeum`
+- **Media** `https://dashboards.anoneurx.com/content-manager/media`
+- **Settings** `https://dashboards.anoneurx.com/content-manager/settings`
 
 #### Finance Manager Dashboard
-- **Finance Manager Home** `/dashboard/finance-manager`
-- **Features** `/dashboard/finance-manager/features`
-- **Collaboration** `/dashboard/finance-manager/collaboration`
-- **Salaries** `/dashboard/finance-manager/salaries`
-- **Investment** `/dashboard/finance-manager/investment`
-- **Reports** `/dashboard/finance-manager/reports`
-- **Settings** `/dashboard/finance-manager/settings`
+- **Finance Manager Home** `https://dashboards.anoneurx.com/finance-manager`
+- **Features** `https://dashboards.anoneurx.com/finance-manager/features`
+- **Collaboration** `https://dashboards.anoneurx.com/finance-manager/collaboration`
+- **Salaries** `https://dashboards.anoneurx.com/finance-manager/salaries`
+- **Investment** `https://dashboards.anoneurx.com/finance-manager/investment`
+- **Reports** `https://dashboards.anoneurx.com/finance-manager/reports`
+- **Settings** `https://dashboards.anoneurx.com/finance-manager/settings`
 
 #### Shared Dashboards
-- **Departments** `/dashboard/departments`
-- **Finance** `/dashboard/finance`
-- **Analytics** `/dashboard/analytics`
-- **Projects** `/dashboard/projects`
-- **Internships** `/dashboard/internships`
-- **Research** `/dashboard/research`
-- **Audit Logs** `/dashboard/audit`
-- **Chat** `/dashboard/chat`
-- **Messages** `/dashboard/messages`
-- **Notifications** `/dashboard/notifications`
-- **Collaboration** `/dashboard/collaboration`
-- **Submitted Projects** `/dashboard/submitted-projects`
-- **Hackathon** `/dashboard/hackathon`
-- **Hackathon Verify** `/dashboard/hackathon/verify`
-- **Hackathon Enroll** `/dashboard/hackathon/enroll`
+- **Departments** `https://dashboards.anoneurx.com/departments`
+- **Finance** `https://dashboards.anoneurx.com/finance`
+- **Analytics** `https://dashboards.anoneurx.com/analytics`
+- **Projects** `https://dashboards.anoneurx.com/projects`
+- **Internships** `https://dashboards.anoneurx.com/internships`
+- **Research** `https://dashboards.anoneurx.com/research`
+- **Audit Logs** `https://dashboards.anoneurx.com/audit`
+- **Chat** `https://dashboards.anoneurx.com/chat`
+- **Messages** `https://dashboards.anoneurx.com/messages`
+- **Notifications** `https://dashboards.anoneurx.com/notifications`
+- **Collaboration** `https://dashboards.anoneurx.com/collaboration`
+- **Submitted Projects** `https://dashboards.anoneurx.com/submitted-projects`
+- **Hackathon** `https://dashboards.anoneurx.com/hackathon`
+- **Hackathon Verify** `https://dashboards.anoneurx.com/hackathon/verify`
+- **Hackathon Enroll** `https://dashboards.anoneurx.com/hackathon/enroll`
 
 ### Project Management
 - **Careers Submissions** `/careers/submissions` - Submitted projects
@@ -531,24 +531,24 @@ Visit documentation
 
 ## 🎯 PORTAL (Unified Participant Portal)
 
-**Access:** `/portal` (requires authentication)
+**Access:** `https://dashboards.anoneurx.com/portal` (requires authentication)
 
 ### Portal Main Sections
-- **Portal Home** `/portal` - Portal dashboard
-- **University Module** `/portal/university/:section?` - University courses & programs
-- **Internship Module** `/portal/internship/:section?` - Internship programs
-- **Hackathon Module** `/portal/hackathon/:section?` - Hackathon participation
+- **Portal Home** `https://dashboards.anoneurx.com/portal` - Portal dashboard
+- **University Module** `https://dashboards.anoneurx.com/portal/university/:section?` - University courses & programs
+- **Internship Module** `https://dashboards.anoneurx.com/portal/internship/:section?` - Internship programs
+- **Hackathon Module** `https://dashboards.anoneurx.com/portal/hackathon/:section?` - Hackathon participation
 
 ### Portal Features
-- **Projects** `/portal/projects` - All projects workspace
-- **Certificates** `/portal/certificates` - Certificates library
-- **Documents** `/portal/documents` - Documents library
-- **Calendar** `/portal/calendar` - Calendar & events
-- **Notifications** `/portal/notifications` - Notification center
-- **Messages** `/portal/messages` - Message inbox
-- **Search** `/portal/search` - Global search (see SEARCH FUNCTIONALITY section)
-- **Profile** `/portal/profile` - Portal profile management
-- **Settings** `/portal/settings` - Portal settings
+- **Projects** `https://dashboards.anoneurx.com/portal/projects` - All projects workspace
+- **Certificates** `https://dashboards.anoneurx.com/portal/certificates` - Certificates library
+- **Documents** `https://dashboards.anoneurx.com/portal/documents` - Documents library
+- **Calendar** `https://dashboards.anoneurx.com/portal/calendar` - Calendar & events
+- **Notifications** `https://dashboards.anoneurx.com/portal/notifications` - Notification center
+- **Messages** `https://dashboards.anoneurx.com/portal/messages` - Message inbox
+- **Search** `https://dashboards.anoneurx.com/portal/search` - Global search (see SEARCH FUNCTIONALITY section)
+- **Profile** `https://dashboards.anoneurx.com/portal/profile` - Portal profile management
+- **Settings** `https://dashboards.anoneurx.com/portal/settings` - Portal settings
 
 ---
 
@@ -615,7 +615,7 @@ Visit documentation
 | **Interns** | `/intern` | Name, dept, status, bio | Public |
 | **Faculty** | `/faculty` | Name, department, expertise | Public |
 | **People** | `/people` | Name, department, role | Public |
-| **Everything** | `/portal/search` | All content, courses, tasks | Portal (Auth) |
+| **Everything** | `https://dashboards.anoneurx.com/portal/search` | All content, courses, tasks | Portal (Auth) |
 | **Courses** | `/courses` | Name, description | Public |
 | **Blogs** | `/blogs/all` | Title, content | Public |
 | **Research** | `/research` | Paper title, author | Public |
@@ -645,8 +645,8 @@ Visit documentation
 - Contact/support pages
 
 ### Protected Routes (Auth Required)
-- All `/dashboard/*` routes
-- All `/portal/*` routes
+- All `https://dashboards.anoneurx.com/*` routes
+- All `https://dashboards.anoneurx.com/portal/*` routes
 - `/cloud/connect/*` routes
 - Application forms (careers, internships, etc.)
 - User settings & profiles
@@ -665,7 +665,7 @@ Visit documentation
 Find an intern | `/intern` (search by name/dept)
 Find faculty | `/faculty` (search by expertise)
 Find team members | `/people` (search by department)
-Search everything | `/portal/search` (if logged in)
+Search everything | `https://dashboards.anoneurx.com/portal/search` (if logged in)
 Apply for internship | `/internships/apply` (requires login)
 Use Black Wall Cloud | `/cloud/connect` (requires login)
 Access payment/banking | `/pay/dashboard` (requires login)
@@ -673,8 +673,8 @@ View research papers | `/research` (browse or search)
 Join the community | `/community` (forums, events, leaderboard)
 Contribute to open source | `/opensource/contribute`
 Report a bug | `/reportbug/:product`
-Access my dashboard | `/dashboard` (requires login)
-View my portal | `/portal` (requires login)
+Access my dashboard | `https://dashboards.anoneurx.com` (requires login)
+View my portal | `https://dashboards.anoneurx.com/portal` (requires login)
 
 ---
 

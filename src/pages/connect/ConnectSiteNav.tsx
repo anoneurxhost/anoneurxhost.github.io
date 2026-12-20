@@ -186,7 +186,7 @@ const ConnectSiteNav = ({ dark, tone = "blue" }: ConnectSiteNavProps) => {
             Sign In
           </Link>
           <Link
-            to="/blacklink/dashboard"
+            to="https://blacklink.anoneurx.com/"
             className={`inline-flex h-9 items-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${ctaClass}`}
           >
             Open Dashboard
@@ -259,7 +259,7 @@ const ConnectSiteNav = ({ dark, tone = "blue" }: ConnectSiteNavProps) => {
                 Sign In
               </Link>
               <Link
-                to="/blacklink/dashboard"
+                to="https://blacklink.anoneurx.com/"
                 onClick={() => setMobileOpen(false)}
                 className={`rounded-lg px-4 py-2.5 text-center text-sm font-semibold ${ctaClass}`}
               >

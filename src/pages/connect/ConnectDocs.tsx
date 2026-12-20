@@ -9,7 +9,7 @@ const categories = [
       { name: "Introduction", path: "/blacklink/docs" },
       { name: "Installation", path: "/blacklink/agent" },
       { name: "First Connection", path: "/blacklink/agent" },
-      { name: "Dashboard", path: "/blacklink/dashboard" },
+      { name: "Dashboard", path: "https://blacklink.anoneurx.com/" },
     ],
   },
   {
@@ -27,12 +27,12 @@ const categories = [
     title: "Server Management",
     icon: FolderOpen,
     items: [
-      { name: "Terminal", path: "/blacklink/dashboard/terminal" },
-      { name: "Files", path: "/blacklink/dashboard" },
-      { name: "Processes", path: "/blacklink/dashboard" },
-      { name: "Services", path: "/blacklink/dashboard" },
-      { name: "Logs", path: "/blacklink/dashboard" },
-      { name: "Network", path: "/blacklink/dashboard" },
+      { name: "Terminal", path: "https://blacklink.anoneurx.com/terminal" },
+      { name: "Files", path: "https://blacklink.anoneurx.com/" },
+      { name: "Processes", path: "https://blacklink.anoneurx.com/" },
+      { name: "Services", path: "https://blacklink.anoneurx.com/" },
+      { name: "Logs", path: "https://blacklink.anoneurx.com/" },
+      { name: "Network", path: "https://blacklink.anoneurx.com/" },
     ],
   },
   {

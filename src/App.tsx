@@ -1,6 +1,7 @@
 import React, { Suspense, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import PageLoader from './components/PageLoader';
+import { DASHBOARDS_URL } from './lib/site';
 import { UserProvider } from './contexts/UserContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import ExternalRedirect from './components/ExternalRedirect';
@@ -10,8 +11,6 @@ import { AuthProvider } from './contexts/AuthContext';
 import RequireAuth from './components/RequireAuth';
 import CookieConsent from './components/cookies/CookieConsent';
 import { legacyProblemIds } from './pages/lab/data';
-
-const DASHBOARDS_URL = 'https://dashboards.anoneurx.com';
 
 /** /dashboard/ceo/users -> dashboards.anoneurx.com/ceo/users, /portal/projects -> dashboards.anoneurx.com/portal/projects */
 const ToDashboards = ({ keep = '' }: { keep?: string }) => {
