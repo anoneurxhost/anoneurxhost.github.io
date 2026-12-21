@@ -46,7 +46,7 @@ export const OpenSource: React.FC = () => {
       description: "Global community of contributors, core maintainers, code reviewers, and technical mentors.",
       icon: Users,
       count: "25k+ Members",
-      path: "/community",
+      path: "/opensource/community",
     },
   ];
 

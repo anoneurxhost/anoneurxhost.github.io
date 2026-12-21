@@ -1,9 +1,8 @@
 import { useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import { findSeoSection, isSectionRoot } from "@/lib/seoSections";
-import { canonicalUrl } from "@/lib/site";
+import { SITE, canonicalUrl } from "@/lib/site";
 
-const SITE = "https://anoneurx.com";
 const BRAND = "ANONEURX";
 
 /** 1200x630 social card used whenever a page does not supply its own. */

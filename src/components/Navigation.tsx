@@ -30,14 +30,9 @@ const Navigation = () => {
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
   // Updated nav items - removed Our Blogs and Our Dev Team, added Portfolio
-  const isBlackwall = location.pathname.startsWith('/blackwall');
   const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
   const isResearch = /^\/(research|view-in-journal|strategic-kpis|read|collaboration)(\/|$)/.test(location.pathname);
-  const isOpensource = location.pathname.startsWith('/opensource');
   const isLab = location.pathname.startsWith('/lab');
-
-  const isUniversity = /^\/(university|professors|courses|intern|faculty)/.test(location.pathname);
-  const isConnect = location.pathname.startsWith("/blacklink");
 
   const navItems = isAegis ? [
     { name: "Overview", path: "/aegis" },
@@ -45,28 +40,11 @@ const Navigation = () => {
     { name: "Trust", path: "/aegis/trust" },
     { name: "About", path: "/aegis/about" },
     { name: "FAQ", path: "/aegis/faq" },
-  ] : isBlackwall ? [
-    { name: "Home", path: "/blackwall" },
-    { name: "About", path: "/blackwall/about" },
-    { name: "Server", path: "/blackwall/server" },
-    { name: "Kinet", path: "/blackwall/kinet" },
-    { name: "Support", path: "/blackwall/support" },
-  ] : isOpensource ? [
-    { name: "Home", path: "/opensource" },
-    { name: "About", path: "/opensource/about" },
-    { name: "Projects", path: "/opensource/projects" },
-    { name: "Events", path: "/opensource/events" },
-    { name: "Sponsors", path: "/opensource/sponsors" },
-    { name: "Contact", path: "/opensource/contact" },
   ] : isLab ? [
     { name: "Home", path: "/lab" },
     { name: "Problems", path: "/lab/problems" },
     { name: "Projects", path: "/lab/projects" },
     { name: "About", path: "/lab/about" },
-  ] : isUniversity ? [
-    { name: "University", path: "/university" },
-    { name: "Professors", path: "/faculty" },
-    { name: "Courses", path: "/courses" },
   ] : isResearch ? [
     { name: "Research", path: "/research" },
     { name: "View in Journal", path: "/view-in-journal" },
@@ -187,15 +165,6 @@ const Navigation = () => {
                 >
                   Early access
                 </Link>
-              ) : isBlackwall ? (
-                <Link
-                  to="/blackwall/download"
-                  className="relative group text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300"
-                >
-                  Download
-                  <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-fuchsia-600 to-blue-700 transition-all duration-300 group-hover:w-full"></span>
-
-                </Link>
               ) : (
                 <Link
                   to="/auth?mode=login"
@@ -273,12 +242,6 @@ const Navigation = () => {
                 {isAegis ? (
                   <Link to="/aegis/early-access" className="block" onClick={() => setIsMobileMenuOpen(false)}>
                     <Button className="h-12 w-full rounded-xl bg-white font-bold text-slate-950 hover:bg-white/90">Early access</Button>
-                  </Link>
-                ) : isBlackwall ? (
-                  <Link to="/blackwall/download" className="block" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Button className="w-full h-12 rounded-xl bg-gradient-to-r from-fuchsia-600 to-blue-600 text-white font-bold shadow-lg shadow-fuchsia-600/20 active:scale-[0.98] transition-all">
-                      Download Now
-                    </Button>
                   </Link>
                 ) : (
                   <Link to="/auth" className="block" onClick={() => setIsMobileMenuOpen(false)}>

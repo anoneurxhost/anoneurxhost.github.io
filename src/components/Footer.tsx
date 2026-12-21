@@ -4,81 +4,8 @@ import { openCookieSettings } from "@/lib/cookieConsent";
 
 const Footer = () => {
   const location = useLocation();
-  const isBlackwall = location.pathname.startsWith('/blackwall');
   const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
-  const isOpensource = location.pathname.startsWith('/opensource');
   const isLab = location.pathname.startsWith('/lab');
-
-
-
-  const blackwallLinks = [
-    {
-      title: "Editions",
-      links: [
-        { name: "Black Wall OS", path: "/blackwall/download" },
-        { name: "Black Wall Server", path: "/blackwall/server" },
-        { name: "Black Wall Kinet", path: "/blackwall/kinet" },
-      ]
-    },
-    {
-      title: "System",
-      links: [
-        { name: "Features", path: "/blackwall/features" },
-        { name: "Architecture", path: "/blackwall/architecture" },
-        { name: "Security", path: "/blackwall/security" },
-        { name: "Performance", path: "/blackwall/performance" },
-      ]
-    },
-    {
-      title: "Resources",
-      links: [
-        { name: "Documentation", path: "/docs/blackwall" },
-        { name: "FAQ", path: "/blackwall/faq" },
-        { name: "Bug Report", path: "/reportbug/blackwall" },
-        { name: "Screenshots", path: "/blackwall/screenshots" },
-      ]
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "About Us", path: "/blackwall/about" },
-        { name: "Anoneurx", path: "/" },
-        { name: "Contact", path: "/contact" },
-      ]
-    }
-  ];
-
-  
-
-  const opensourceLinks = [
-    {
-      title: "Ecosystem",
-      links: [
-        { name: "Projects", path: "/opensource/projects" },
-        { name: "Organizations", path: "/opensource/organizations" },
-        { name: "Libraries", path: "/opensource/libraries" },
-        { name: "Packages", path: "/opensource/packages" },
-      ]
-    },
-    {
-      title: "Tools & Showcase",
-      links: [
-        { name: "Templates", path: "/opensource/templates" },
-        { name: "VS Code Extensions", path: "/opensource/vscode-extensions" },
-        { name: "Showcase", path: "/opensource/showcase" },
-        { name: "Blog", path: "/blogs" },
-      ]
-    },
-    {
-      title: "Community",
-      links: [
-        { name: "Events", path: "/community/events" },
-        { name: "Community Hub", path: "/community" },
-        { name: "Sponsors", path: "/sponsors" },
-        { name: "Contributors", path: "/contributors" },
-      ]
-    }
-  ];
 
   const labLinks = [
     {
@@ -158,7 +85,6 @@ const Footer = () => {
     }
   ];
 
-
   const aegisLinks = [
     {
       title: "Aegis",
@@ -199,10 +125,6 @@ const Footer = () => {
 
   const activeLinks = isAegis
     ? aegisLinks
-    : isBlackwall
-    ? blackwallLinks
-    : isOpensource
-    ? opensourceLinks
     : isLab
     ? labLinks
     : globalLinks;

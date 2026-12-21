@@ -122,7 +122,7 @@ const CommunityForums = () => {
             </Card>
 
             <div className="mt-8 text-center">
-              <Link to="/community">
+              <Link to="/opensource/community">
                 <Button variant="outline" className="gap-2 border-white/[0.1] text-white/70 hover:bg-white/[0.06]">
                   Back to Community <ArrowRight className="w-3 h-3" />
                 </Button>

@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import images from "@/constants/images";
+import { HOME_PATH, siteHref } from "@/lib/site";
 import { RefreshCw, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -73,9 +74,8 @@ const ErrorDisplay = ({
             
             <Button
               onClick={() => {
-                if (window.location.pathname !== "/en-us" && window.location.pathname !== "/en-us/") {
-                  window.location.href = "/en-us/";
-                }
+                const home = siteHref(HOME_PATH);
+                if (window.location.pathname !== home) window.location.href = home;
               }}
               className="px-8 py-6 rounded-lg bg-gradient-to-r from-red-500 to-red-600 hover:scale-105 hover:shadow-lg hover:shadow-red-500/30 transition-all duration-300 text-xs font-bold uppercase tracking-[0.2em]"
             >

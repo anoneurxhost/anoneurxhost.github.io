@@ -2,7 +2,7 @@
  * Anoneurx Resilient Multi-Service API Client
  * 
  * Fault-Tolerant Microservice Architecture:
- * - Domain Isolation: auth.anoneurx.com, opensource.anoneurx.com, api.anoneurx.com, connect.anoneurx.com.
+ * - Domain Isolation: auth.anoneurx.com, api.anoneurx.com, api.anoneurx.com, connect.anoneurx.com.
  * - If one microservice backend goes down, other microservices continue functioning normally.
  * - Automatic Mock Data Fallback: When a backend is unreachable, the client transparently switches
  *   to local mock data for that service without throwing breaking unhandled exceptions.

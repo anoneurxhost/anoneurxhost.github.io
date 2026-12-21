@@ -152,7 +152,7 @@ const CommunityLeaderboard = () => {
                   <GraduationCap className="w-4 h-4" /> Apply as Mentor
                 </Button>
               </Link>
-              <Link to="/community">
+              <Link to="/opensource/community">
                 <Button variant="outline" className="gap-2 border-white/[0.1] text-muted-foreground">
                   Back to Community <ArrowRight className="w-3 h-3" />
                 </Button>

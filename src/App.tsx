@@ -1,7 +1,8 @@
 import React, { Suspense, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation, useParams } from 'react-router-dom';
 import PageLoader from './components/PageLoader';
-import { DASHBOARDS_URL } from './lib/site';
+import SiteRouter from './lib/SiteRouter';
+import { DASHBOARDS_URL, canonicalUrl } from './lib/site';
 import { UserProvider } from './contexts/UserContext';
 import { NotificationProvider } from './contexts/NotificationContext';
 import ExternalRedirect from './components/ExternalRedirect';
@@ -45,6 +46,24 @@ const ToDashboards = ({ keep = '' }: { keep?: string }) => {
   );
 };
 
+/**
+ * Open source, university and Black Wall pages have their own sites. Sends an old address to the
+ * same page there: /blackwall/features -> blackwall.anoneurx.com/features. `under` and `from`
+ * rewrite the start of the path first: /events/past -> /opensource/events/past.
+ */
+const ToSite = ({ under = '', from = '' }: { under?: string; from?: string }) => {
+  const { pathname, search, hash } = useLocation();
+  const target = `${canonicalUrl(under + pathname.slice(from.length))}${search}${hash}`;
+  useEffect(() => {
+    window.location.replace(target);
+  }, [target]);
+  return (
+    <p className="flex min-h-screen items-center justify-center bg-black px-6 text-center text-white/80">
+      <span>This page has moved. <a href={target} className="text-white underline">Continue</a></span>
+    </p>
+  );
+};
+
 /** Legacy paper URLs (/read-paper/:id, /research/read/:id) → canonical /read/:id */
 const LegacyPaperRedirect = () => {
   const { id } = useParams();
@@ -74,9 +93,6 @@ import BenchmarkRouteLayout from './layouts/BenchmarkRouteLayout';
 // Lazy-loaded Public Pages
 import Index from './pages/marketing/Index';
 const About = React.lazy(() => import('./pages/marketing/About'));
-const Sponsors = React.lazy(() => import('./pages/marketing/Sponsors'));
-const BlackwallServer = React.lazy(() => import('./pages/blackwall/BlackwallServer'));
-const BlackwallKinet = React.lazy(() => import('./pages/blackwall/BlackwallKinet'));
 
 const Collaboration = React.lazy(() => import('./pages/collaboration/Collaboration'));
 const CollaborationForm = React.lazy(() => import('./pages/collaboration/CollaborationForm'));
@@ -102,13 +118,8 @@ const ArtificialIntelligence = React.lazy(() => import('./pages/marketing/Artifi
 const RoboticsSystems = React.lazy(() => import('./pages/marketing/RoboticsSystems'));
 const SpaceProjects = React.lazy(() => import('./pages/projects/SpaceProjects'));
 const WebDevelopment = React.lazy(() => import('./pages/marketing/WebDevelopment'));
-const InternshipApplyPage = React.lazy(() => import('./pages/career/InternshipApplyPage'));
 const ProtectedInternshipApply = React.lazy(() => import('./pages/career/ProtectedInternshipApply'));
 const Verify = React.lazy(() => import('./pages/verify/Verify'));
-const Community = React.lazy(() => import('./pages/community/Community'));
-const Documentation = React.lazy(() => import('./pages/docs/Documentation'));
-const University = React.lazy(() => import('./pages/courses/University'));
-const Courses = React.lazy(() => import('./pages/courses/Courses'));
 const BlockchainSystems = React.lazy(() => import('./pages/marketing/BlockchainSystems'));
 const OperatingSystems = React.lazy(() => import('./pages/marketing/OperatingSystems'));
 const PrivacyPolicy = React.lazy(() => import('./pages/legal/PrivacyPolicy'));
@@ -116,12 +127,7 @@ const TermsOfService = React.lazy(() => import('./pages/legal/TermsOfService'));
 const Cookies = React.lazy(() => import('./pages/legal/Cookies'));
 const ProductPolicy = React.lazy(() => import('./pages/legal/ProductPolicy'));
 const Support = React.lazy(() => import('./pages/legal/Support'));
-const SubmitProject = React.lazy(() => import('./pages/projects/SubmitProject'));
 const SubmittedProjects = React.lazy(() => import('./pages/projects/SubmittedProjects'));
-const Professors = React.lazy(() => import('./pages/courses/Professors'));
-const FacultyProfile = React.lazy(() => import('./pages/faculty/FacultyProfile'));
-const InternList = React.lazy(() => import('./pages/intern/InternList'));
-const InternProfile = React.lazy(() => import('./pages/intern/InternProfile'));
 
 const CEOProfile = React.lazy(() => import('./pages/marketing/CEO'));
 
@@ -156,18 +162,9 @@ const DocsDeployment = React.lazy(() => import('./pages/docs/Deployment'));
 const DocsContributions = React.lazy(() => import('./pages/docs/ContributionsGuide'));
 const LynxBenchmarks = React.lazy(() => import('./pages/benchmark/LynxBenchmarks'));
 const BenchmarkHub = React.lazy(() => import('./pages/benchmark/BenchmarkHub'));
-
-// Community subpages
-const CommunityEvents = React.lazy(() => import('./pages/community/Events'));
 const CommunityLeaderboard = React.lazy(() => import('./pages/community/Leaderboard'));
 const CommunityForums = React.lazy(() => import('./pages/community/Forums'));
 const DiscussionCategory = React.lazy(() => import('./pages/community/DiscussionCategory'));
-const UpcomingEvents = React.lazy(() => import('./pages/community/UpcomingEvents'));
-const EventDetails = React.lazy(() => import('./pages/community/EventDetails'));
-const EventRegister = React.lazy(() => import('./pages/community/EventRegister'));
-const PastEvents = React.lazy(() => import('./pages/community/PastEvents'));
-const PastEventDetails = React.lazy(() => import('./pages/community/PastEventDetails'));
-const HostEvent = React.lazy(() => import('./pages/community/HostEvent'));
 const MentorshipApply = React.lazy(() => import('./pages/community/MentorshipApply'));
 
 // Docs subpages
@@ -175,60 +172,9 @@ const ProjectDocs = React.lazy(() => import('./pages/docs/ProjectDocs'));
 
 const Notes = React.lazy(() => import('./pages/notes/Notes'));
 const Pay = React.lazy(() => import('./pages/payment/Pay'));
-
-// Black Wall OS pages
-const Blackwall = React.lazy(() => import('./pages/blackwall/Blackwall'));
-const BlackwallDownload = React.lazy(() => import('./pages/blackwall/BlackwallDownload'));
-const BlackwallFeatures = React.lazy(() => import('./pages/blackwall/BlackwallFeatures'));
-const BlackwallScreenshots = React.lazy(() => import('./pages/blackwall/BlackwallScreenshots'));
-const BlackwallShowcase = React.lazy(() => import('./pages/blackwall/BlackwallShowcase'));
-const BlackwallAbout = React.lazy(() => import('./pages/blackwall/BlackwallAbout'));
-const BlackwallFAQ = React.lazy(() => import('./pages/blackwall/BlackwallFAQ'));
-const BlackwallDocs = React.lazy(() => import('./pages/blackwall/BlackwallDocs'));
-const BlackwallArchitecture = React.lazy(() => import('./pages/blackwall/BlackwallArchitecture'));
-const BlackwallSecurity = React.lazy(() => import('./pages/blackwall/BlackwallSecurity'));
-const BlackwallPerformance = React.lazy(() => import('./pages/blackwall/BlackwallPerformance'));
-const BlackwallSupport = React.lazy(() => import('./pages/blackwall/BlackwallSupport'));
-const BlackwallInstall = React.lazy(() => import('./pages/blackwall/BlackwallInstall'));
 const AtlasDocs = React.lazy(() => import('./pages/docs/AtlasDocs'));
 
 const ReportBug = React.lazy(() => import('./pages/bugs/ReportBug'));
-
-// Open Source module
-const OpenSourceLayout = React.lazy(() => import('./pages/opensource/OpenSourceLayout'));
-const OpenSourceHome = React.lazy(() => import('./pages/opensource/OpenSourceHome'));
-const OSAbout = React.lazy(() => import('./pages/opensource/OSAbout'));
-const OSProjects = React.lazy(() => import('./pages/opensource/OSProjects'));
-const OSOrganizations = React.lazy(() => import('./pages/opensource/OSOrganizations'));
-const OSLibraries = React.lazy(() => import('./pages/opensource/OSLibraries'));
-const OSPackages = React.lazy(() => import('./pages/opensource/OSPackages'));
-const OSTemplates = React.lazy(() => import('./pages/opensource/OSTemplates'));
-const OSVSCodeExtensions = React.lazy(() => import('./pages/opensource/OSVSCodeExtensions'));
-const OSShowcase = React.lazy(() => import('./pages/opensource/OSShowcase'));
-const OSReleases = React.lazy(() => import('./pages/opensource/OSReleases'));
-const OSRoadmaps = React.lazy(() => import('./pages/opensource/OSRoadmaps'));
-const OSDiscussions = React.lazy(() => import('./pages/opensource/OSDiscussions'));
-const OSRepos = React.lazy(() => import('./pages/opensource/OSRepos'));
-const OSProjectDetail = React.lazy(() => import('./pages/opensource/OSProjectDetail'));
-const OSRepoDetail = React.lazy(() => import('./pages/opensource/OSRepoDetail'));
-const OSSearch = React.lazy(() => import('./pages/opensource/OSSearch'));
-const ProjectSubPage = React.lazy(() => import('./pages/opensource/ProjectSubPage'));
-const OSContact = React.lazy(() => import('./pages/opensource/OSContact'));
-const OSSponsorshipInquiry = React.lazy(() => import('./pages/opensource/OSSponsorshipInquiry'));
-
-// Contributions subpages
-const ContributorsPage = React.lazy(() => import('./pages/contributions/Contributors'));
-const RewardsPage = React.lazy(() => import('./pages/contributions/Rewards'));
-const HowToContribute = React.lazy(() => import('./pages/contributions/HowToContribute'));
-const ReviewProgress = React.lazy(() => import('./pages/contributions/ReviewProgress'));
-const ArchitecturePage = React.lazy(() => import('./pages/contributions/Architecture'));
-const SecurityPolicyPage = React.lazy(() => import('./pages/contributions/SecurityPolicy'));
-const CodeOfConductPage = React.lazy(() => import('./pages/contributions/CodeOfConduct'));
-const OSContribute = React.lazy(() => import('./pages/opensource/OSContribute'));
-const OSContributeApply = React.lazy(() => import('./pages/opensource/OSContributeApply'));
-
-// Shared module contact / support
-const ModuleSupportPage = React.lazy(() => import('./pages/common/ModuleSupportPage'));
 
 // New Pages
 const OtherOpportunities = React.lazy(() => import('./pages/career/OtherOpportunities'));
@@ -282,9 +228,6 @@ const LabCareers = React.lazy(() => import('./pages/lab/LabCareers'));
 const LabPrograms = React.lazy(() => import('./pages/lab/LabPrograms'));
 const LabResources = React.lazy(() => import('./pages/lab/LabResources'));
 const LabTeams = React.lazy(() => import('./pages/lab/LabTeams'));
-
-const CourseDetail = React.lazy(() => import('./pages/courses/CourseDetail'));
-const EnrollForm = React.lazy(() => import('./pages/courses/EnrollForm'));
 const ChallengeDetail = React.lazy(() => import('./pages/community/ChallengeDetail'));
 
 // Dashboard Pages
@@ -293,7 +236,7 @@ const NotFound = React.lazy(() => import('./pages/other/NotFound'));
 
 function App() {
   return (
-    <BrowserRouter basename="/en-us">
+    <SiteRouter>
       <AuthProvider>
         <NavigationProvider>
           <UserProvider>
@@ -305,73 +248,31 @@ function App() {
                 <Route index element={<Index />} />
                 
                 {/* Open Source module */}
-                <Route path="opensource" element={<OpenSourceLayout />}>
-                  <Route index element={<OpenSourceHome />} />
-                  <Route path="about" element={<OSAbout />} />
-                  <Route path="projects" element={<OSProjects />} />
-                  <Route path="organizations" element={<OSOrganizations />} />
-                  <Route path="libraries" element={<OSLibraries />} />
-                  <Route path="packages" element={<OSPackages />} />
-                  <Route path="templates" element={<OSTemplates />} />
-                  <Route path="vscode-extensions" element={<OSVSCodeExtensions />} />
-                  <Route path="showcase" element={<OSShowcase />} />
-                  <Route path="releases" element={<OSReleases />} />
-                  <Route path="roadmaps" element={<OSRoadmaps />} />
-                  <Route path="discussions" element={<OSDiscussions />} />
-                  <Route path="repos" element={<OSRepos />} />
-                  <Route path="search" element={<OSSearch />} />
-                  <Route path=":id" element={<OSProjectDetail />} />
-                  <Route path=":id/:subPage" element={<ProjectSubPage />} />
-                  <Route path="repos/:id" element={<OSRepoDetail />} />
-                  <Route path="sponsors" element={<Sponsors />} />
-                  <Route path="sponcers" element={<Navigate to="/opensource/sponsors" replace />} />
-                  <Route path="community" element={<Community />} />
-                  <Route path="events" element={<CommunityEvents />} />
-                  <Route path="events/upcoming" element={<UpcomingEvents />} />
-                  <Route path="events/:eventId" element={<EventDetails />} />
-                  <Route path="events/:eventId/register" element={<EventRegister />} />
-                  <Route path="events/past" element={<PastEvents />} />
-                  <Route path="events/past/:eventId" element={<PastEventDetails />} />
-                  <Route path="events/host" element={<HostEvent />} />
-                  <Route path="contributors" element={<ContributorsPage />} />
-                  <Route path="contributers" element={<Navigate to="/opensource/contributors" replace />} />
-                  <Route path="contribute" element={<OSContribute />} />
-                  <Route path="contribute/apply" element={<OSContributeApply />} />
-                  <Route path="contact" element={<OSContact />} />
-                  <Route path="partnership-inquiry" element={<OSSponsorshipInquiry />} />
-                  <Route path="support" element={<ModuleSupportPage configKey="opensource-support" />} />
-                  <Route path="contributions" element={<Navigate to="/opensource/contribute" replace />} />
-                  <Route path="contributions/how-to-contribute" element={<HowToContribute />} />
-                  <Route path="contributions/review-progress" element={<ReviewProgress />} />
-                  <Route path="contributions/architecture" element={<ArchitecturePage />} />
-                  <Route path="contributions/security" element={<SecurityPolicyPage />} />
-                  <Route path="contributions/code-of-conduct" element={<CodeOfConductPage />} />
-                  <Route path="contributions/rewards" element={<RewardsPage />} />
-                  <Route path="contributions/contributors" element={<Navigate to="/opensource/contributors" replace />} />
-                </Route>
+                {/* Moved to their own sites (repos: anoneurx-opensource, anoneurx-university, anoneurx-blackwall) */}
+                <Route path="opensource/*" element={<ToSite />} />
+                <Route path="university/*" element={<ToSite />} />
+                <Route path="courses/*" element={<ToSite />} />
+                <Route path="faculty/*" element={<ToSite />} />
+                <Route path="intern/*" element={<ToSite />} />
+                <Route path="blackwall/*" element={<ToSite />} />
+                <Route path="docs/blackwall" element={<ToSite />} />
                 <Route path="about" element={<About />} />
                 <Route path="sponsors" element={<Navigate to="/opensource/sponsors" replace />} />
                 <Route path="sponcers" element={<Navigate to="/opensource/sponsors" replace />} />
                 <Route path="events" element={<Navigate to="/opensource/events" replace />} />
-                <Route path="events/*" element={<Navigate to="/opensource/events" replace />} />
+                <Route path="events/*" element={<ToSite under="/opensource" />} />
                 <Route path="contributors" element={<Navigate to="/opensource/contributors" replace />} />
                 <Route path="contributers" element={<Navigate to="/opensource/contributors" replace />} />
                 <Route path="portfolio" element={<Navigate to="/" replace />} />
                 <Route path="community" element={<Navigate to="/opensource/community" replace />} />
                 <Route path="community/events" element={<Navigate to="/opensource/events" replace />} />
-                <Route path="community/events/*" element={<Navigate to="/opensource/events" replace />} />
+                <Route path="community/events/*" element={<ToSite under="/opensource" from="/community" />} />
                 <Route path="community/leaderboard" element={<CommunityLeaderboard />} />
                 <Route path="community/mentorship" element={<MentorshipApply />} />
                 <Route path="community/forums" element={<CommunityForums />} />
                 <Route path="community/forums/:categoryId" element={<DiscussionCategory />} />
                 <Route path="docs/project/:projectId" element={<ProjectDocs />} />
-                <Route path="contributions/contributors" element={<Navigate to="/opensource/contributors" replace />} />
-                <Route path="contributions/rewards" element={<RewardsPage />} />
-                <Route path="contributions/how-to-contribute" element={<HowToContribute />} />
-                <Route path="contributions/review-progress" element={<ReviewProgress />} />
-                <Route path="contributions/architecture" element={<ArchitecturePage />} />
-                <Route path="contributions/security" element={<SecurityPolicyPage />} />
-                <Route path="contributions/code-of-conduct" element={<CodeOfConductPage />} />
+                <Route path="contributions/*" element={<ToSite under="/opensource" />} />
 
                 <Route path="careers/submissions" element={<SubmittedProjects />} />
                 <Route path="collaboration" element={<Collaboration />} />
@@ -415,15 +316,9 @@ function App() {
                 <Route path="team/:dept/:name" element={<LegacyTeamMemberRedirect />} />
                 <Route path="team/:name" element={<LegacyTeamMemberRedirect />} />
                 <Route path="ceo" element={<CEOProfile />} />
-                {/* Faculty */}
-                <Route path="faculty/:department/:name" element={<FacultyProfile />} />
                 {/* Unified Verification Route */}
                 <Route path="verify" element={<Verify />} />
-                {/* Interns (public) */}
-                <Route path="intern" element={<InternList />} />
                 <Route path="intern/verify" element={<Navigate to="/verify?mode=internship" replace />} />
-                <Route path="intern/:internId" element={<InternProfile />} />
-                <Route path="intern/:department/:name" element={<InternProfile />} />
 
                 <Route path="blogs" element={<OurBlogs />} />
                 <Route path="blog" element={<Navigate to="/blogs" replace />} />
@@ -451,22 +346,7 @@ function App() {
                 <Route path="docs/contributions" element={<DocsContributions />} />
                 <Route path="reportbug/:product" element={<ReportBug />} />
                 <Route path="reportbug" element={<ReportBug />} />
-                <Route path="blackwall" element={<Blackwall />} />
-                <Route path="blackwall/download" element={<BlackwallDownload />} />
-                <Route path="blackwall/features" element={<BlackwallFeatures />} />
-                <Route path="blackwall/screenshots" element={<BlackwallScreenshots />} />
-                <Route path="blackwall/showcase" element={<BlackwallShowcase />} />
-                <Route path="blackwall/about" element={<BlackwallAbout />} />
-                <Route path="blackwall/faq" element={<BlackwallFAQ />} />
-                <Route path="blackwall/architecture" element={<BlackwallArchitecture />} />
-                <Route path="blackwall/security" element={<BlackwallSecurity />} />
-                <Route path="blackwall/performance" element={<BlackwallPerformance />} />
-                <Route path="blackwall/server" element={<BlackwallServer />} />
-                <Route path="blackwall/kinet" element={<BlackwallKinet />} />
-                <Route path="blackwall/support" element={<BlackwallSupport />} />
-                <Route path="blackwall/install" element={<BlackwallInstall />} />
                 <Route path="blackwall/login" element={<ToAuth />} />
-                <Route path="docs/blackwall" element={<BlackwallDocs />} />
                 
 
                 {/* ATLAS language */}
@@ -491,14 +371,6 @@ function App() {
                 <Route path="hackathon/verify" element={<Navigate to="/verify?mode=hackathon" replace />} />
                 <Route path="hackathon/enroll" element={<HackathonEnroll />} />
 
-                <Route path="university" element={<University />} />
-                <Route path="courses" element={<Courses />} />
-                <Route path="courses/:courseId" element={<CourseDetail />} />
-                <Route path="courses/:courseId/enroll" element={<EnrollForm />} />
-                <Route path="faculty" element={<Professors />} />
-                <Route path="university/contact" element={<ModuleSupportPage configKey="university-contact" />} />
-                <Route path="university/support" element={<ModuleSupportPage configKey="university-support" />} />
-                <Route path="blackwall/contact" element={<ModuleSupportPage configKey="blackwall-contact" />} />
                 <Route path="professors" element={<Navigate to="/faculty" replace />} />
                 <Route path="blockchain-systems" element={<BlockchainSystems />} />
                 <Route path="operating-systems" element={<OperatingSystems />} />
@@ -594,7 +466,7 @@ function App() {
           </UserProvider>
         </NavigationProvider>
       </AuthProvider>
-    </BrowserRouter>
+    </SiteRouter>
   );
 }
 

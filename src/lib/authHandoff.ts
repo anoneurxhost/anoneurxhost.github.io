@@ -6,21 +6,24 @@
  *
  * Keep the format in sync with src/lib/handBack.ts in the auth repo.
  */
-import { LOCALE_PREFIX } from "./site";
+import { parsePath } from "react-router-dom";
+import { HOME_PATH, isLocal, siteHref } from "./site";
 
 export const AUTH_URL = ((import.meta.env.VITE_AUTH_URL as string | undefined) ?? "https://auth.anoneurx.com").replace(/\/+$/, "");
 
 const STATE_KEY = "anx:auth-state";
 const MODES = ["login", "signup", "forgot"];
 
-/** The address to sign in at. `returnPath` is a path on this site, e.g. "/careers/hackathon/apply". */
+/** The address to sign in at. `returnPath` is an app path of this site, e.g. "/careers/hackathon/apply". */
 export const signInUrl = (mode: string | null, returnPath: string | null): string => {
-  const path = returnPath && /^\/(?![/\\])/.test(returnPath) ? returnPath : "/";
+  const wanted = returnPath && /^\/(?![/\\])/.test(returnPath) ? parsePath(returnPath) : {};
+  // Only this site can finish the sign-in it started, so never return to another one.
+  const { pathname, search = "" } = wanted.pathname && isLocal(wanted.pathname) ? wanted : { pathname: HOME_PATH };
   const state = crypto.randomUUID();
   sessionStorage.setItem(STATE_KEY, state);
   const url = new URL(`${AUTH_URL}/`);
   url.searchParams.set("mode", mode && MODES.includes(mode) ? mode : "login");
-  url.searchParams.set("continue", `${window.location.origin}${LOCALE_PREFIX}${path}`);
+  url.searchParams.set("continue", `${window.location.origin}${siteHref(pathname)}${search}`);
   url.searchParams.set("state", state);
   return url.toString();
 };

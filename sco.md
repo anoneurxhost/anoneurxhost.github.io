@@ -30,24 +30,24 @@ A comprehensive searchable overview of all routes, features, and search capabili
 ## 🏢 BLACKWALL (OS & Infrastructure)
 
 ### Blackwall OS
-- **Landing Page** `/blackwall` - Blackwall OS main page
-- **Download** `/blackwall/download` - Download Blackwall
-- **Features** `/blackwall/features` - Feature overview
-- **Screenshots** `/blackwall/screenshots` - Visual showcase
-- **Showcase** `/blackwall/showcase` - Live demos
-- **About** `/blackwall/about` - About Blackwall
-- **FAQ** `/blackwall/faq` - Frequently asked questions
-- **Docs** `/docs/blackwall` - Documentation
-- **Architecture** `/blackwall/architecture` - System architecture
-- **Security** `/blackwall/security` - Security details
-- **Performance** `/blackwall/performance` - Performance specs
-- **Install Guide** `/blackwall/install` - Installation instructions
-- **Support** `/blackwall/support` - Technical support
-- **Contact** `/blackwall/contact` - Contact support
+- **Landing Page** `https://blackwall.anoneurx.com/` - Blackwall OS main page
+- **Download** `https://blackwall.anoneurx.com/download` - Download Blackwall
+- **Features** `https://blackwall.anoneurx.com/features` - Feature overview
+- **Screenshots** `https://blackwall.anoneurx.com/screenshots` - Visual showcase
+- **Showcase** `https://blackwall.anoneurx.com/showcase` - Live demos
+- **About** `https://blackwall.anoneurx.com/about` - About Blackwall
+- **FAQ** `https://blackwall.anoneurx.com/faq` - Frequently asked questions
+- **Docs** `https://blackwall.anoneurx.com/docs` - Documentation
+- **Architecture** `https://blackwall.anoneurx.com/architecture` - System architecture
+- **Security** `https://blackwall.anoneurx.com/security` - Security details
+- **Performance** `https://blackwall.anoneurx.com/performance` - Performance specs
+- **Install Guide** `https://blackwall.anoneurx.com/install` - Installation instructions
+- **Support** `https://blackwall.anoneurx.com/support` - Technical support
+- **Contact** `https://blackwall.anoneurx.com/contact` - Contact support
 - **Login** `/blackwall/login` - Blackwall auth
 
 ### Blackwall Server
-- **Server Dashboard** `/blackwall/server` - Main server page
+- **Server Dashboard** `https://blackwall.anoneurx.com/server` - Main server page
 
 ---
 
@@ -118,19 +118,19 @@ A comprehensive searchable overview of all routes, features, and search capabili
 ## 📚 EDUCATION
 
 ### University & Courses
-- **University** `/university` - University overview
-- **Courses** `/courses` - All courses listing
-- **Course Detail** `/courses/:courseId` - Individual course page
-- **Enroll** `/courses/:courseId/enroll` - Course enrollment form
-- **Faculty** `/faculty` - Faculty/Professors directory
-- **Professors** `/professors` → redirects to `/faculty`
+- **University** `https://university.anoneurx.com/` - University overview
+- **Courses** `https://university.anoneurx.com/courses` - All courses listing
+- **Course Detail** `https://university.anoneurx.com/courses/:courseId` - Individual course page
+- **Enroll** `https://university.anoneurx.com/courses/:courseId/enroll` - Course enrollment form
+- **Faculty** `https://university.anoneurx.com/faculty` - Faculty/Professors directory
+- **Professors** `/professors` → redirects to `https://university.anoneurx.com/faculty`
 
 ### University Modules
 - **Open Source Module** `/university/opensource`
 - **Blackwall Module** `/university/blackwall`
 - **Pay Module** `/university/pay`
 - **Cloud Module** `/university/cloud`
-- **Module Support** `/university/contact` & `
+- **Module Support** `https://university.anoneurx.com/contact` & `
 
 Welcome to React Native!
 
@@ -152,7 +152,7 @@ Visit documentation
 - **Legacy Profile Routes** `/team/:dept/:name` & `/team/:name` → legacy redirects
 
 ### Faculty Profiles
-- **Faculty Profile** `/faculty/:department/:name` - Individual faculty profile
+- **Faculty Profile** `https://university.anoneurx.com/faculty/:department/:name` - Individual faculty profile
 
 ---
 
@@ -168,11 +168,11 @@ Visit documentation
 - **Verify Auth** `/intern/verify` - Public verification page
 
 ### Intern Directory & Profiles
-- **Interns Listing** `/intern` - Public intern directory
+- **Interns Listing** `https://university.anoneurx.com/intern` - Public intern directory
 - **Intern Verification** `/intern/verify` - Verify intern status
-- **Intern Profile** `/intern/:internId` - Individual intern profile
-- **Intern by Name** `/intern/:department/:name` - Intern profile by department
-- **Search Interns** - Use SearchFilterBar on `/intern` page (name, department, status)
+- **Intern Profile** `https://university.anoneurx.com/intern/:internId` - Individual intern profile
+- **Intern by Name** `https://university.anoneurx.com/intern/:department/:name` - Intern profile by department
+- **Search Interns** - Use SearchFilterBar on `https://university.anoneurx.com/intern` page (name, department, status)
 
 ### Intern Dashboard (Protected)
 - **Dashboard** `https://dashboards.anoneurx.com/intern` - Intern main dashboard
@@ -183,7 +183,7 @@ Visit documentation
 ## 🔍 SEARCH FUNCTIONALITY
 
 ### Public Search - Interns
-**Location:** `/intern` page
+**Location:** `https://university.anoneurx.com/intern` page
 **Search By:** Name, department, status, bio, location
 **Features:**
 - Live search input with real-time filtering
@@ -194,7 +194,7 @@ Visit documentation
 **Example:** Type "Machine Learning" or "Alex" or filter by "Engineering" department
 
 ### Public Search - Faculty
-**Location:** `/faculty` page
+**Location:** `https://university.anoneurx.com/faculty` page
 **Search By:** Name, department, expertise
 **Features:**
 - SearchFilterBar component for live filtering
@@ -298,21 +298,21 @@ Visit documentation
 ## 🛠️ DEVELOPER & COMMUNITY
 
 ### Open Source
-- **Open Source Hub** `/opensource` - Open source home
-- **About** `/opensource/about` - About open source
-- **Projects** `/opensource/projects` - Open source projects
-- **Organizations** `/opensource/organizations` - Partner organizations
-- **Libraries** `/opensource/libraries` - Open source libraries
-- **Packages** `/opensource/packages` - Package registry
-- **Templates** `/opensource/templates` - Project templates
-- **VS Code Extensions** `/opensource/vscode-extensions` - VS Code extensions
-- **Showcase** `/opensource/showcase` - Community showcase
-- **Sponsors** `/opensource/sponsors` - Open source sponsors
-- **Contributors** `/opensource/contributors` - Contributor list
-- **Contribute** `/opensource/contribute` - How to contribute
-- **Contribute Apply** `/opensource/contribute/apply` - Contributor application
-- **Support** `/opensource/support` - Open source support
-- **Contact** `/opensource/contact` - Open source contact
+- **Open Source Hub** `https://opensource.anoneurx.com/` - Open source home
+- **About** `https://opensource.anoneurx.com/about` - About open source
+- **Projects** `https://opensource.anoneurx.com/projects` - Open source projects
+- **Organizations** `https://opensource.anoneurx.com/organizations` - Partner organizations
+- **Libraries** `https://opensource.anoneurx.com/libraries` - Open source libraries
+- **Packages** `https://opensource.anoneurx.com/packages` - Package registry
+- **Templates** `https://opensource.anoneurx.com/templates` - Project templates
+- **VS Code Extensions** `https://opensource.anoneurx.com/vscode-extensions` - VS Code extensions
+- **Showcase** `https://opensource.anoneurx.com/showcase` - Community showcase
+- **Sponsors** `https://opensource.anoneurx.com/sponsors` - Open source sponsors
+- **Contributors** `https://opensource.anoneurx.com/contributors` - Contributor list
+- **Contribute** `https://opensource.anoneurx.com/contribute` - How to contribute
+- **Contribute Apply** `https://opensource.anoneurx.com/contribute/apply` - Contributor application
+- **Support** `https://opensource.anoneurx.com/support` - Open source support
+- **Contact** `https://opensource.anoneurx.com/contact` - Open source contact
 
 ### Contributions Hub
 - **Contributions Rewards** `/contributions/rewards` - Contribution rewards
@@ -321,18 +321,18 @@ Visit documentation
 - **Architecture** `/contributions/architecture` - Architecture docs
 - **Security Policy** `/contributions/security` - Security policy
 - **Code of Conduct** `/contributions/code-of-conduct` - Community CoC
-- **Contributors List** `/opensource/contributors` - All contributors
+- **Contributors List** `https://opensource.anoneurx.com/contributors` - All contributors
 
 ### Community
 - **Community** `/community` - Community hub
-- **Community (OS module)** `/opensource/community` - Open source community
-- **Events** `/community/events` & `/opensource/events` - Community events
-- **Upcoming Events** `/community/events/upcoming`
-- **Event Details** `/community/events/:eventId`
-- **Event Register** `/community/events/:eventId/register`
-- **Past Events** `/community/events/past`
-- **Past Event Details** `/community/events/past/:eventId`
-- **Host Event** `/community/events/host` - Host an event
+- **Community (OS module)** `https://opensource.anoneurx.com/community` - Open source community
+- **Events** `https://opensource.anoneurx.com/events` - Community events
+- **Upcoming Events** `https://opensource.anoneurx.com/events/upcoming`
+- **Event Details** `https://opensource.anoneurx.com/events/:eventId`
+- **Event Register** `https://opensource.anoneurx.com/events/:eventId/register`
+- **Past Events** `https://opensource.anoneurx.com/events/past`
+- **Past Event Details** `https://opensource.anoneurx.com/events/past/:eventId`
+- **Host Event** `https://opensource.anoneurx.com/events/host` - Host an event
 - **Leaderboard** `/community/leaderboard` - Community leaderboard
 - **Mentorship** `/community/mentorship` - Mentorship programs
 - **Forums** `/community/forums` - Discussion forums
@@ -596,9 +596,9 @@ Visit documentation
 | `/share/paper/:id` | `/read/:id` | Paper |
 | `/share/read/:id` | `/read/:id` | Paper |
 | `/share/:id` | `/read/:id` | Paper |
-| `/professors` | `/faculty` | Directory |
-| `/org/sponcers` | `/opensource/sponsors` | Redirect |
-| `/org/contributers` | `/opensource/contributors` | Redirect |
+| `/professors` | `https://university.anoneurx.com/faculty` | Directory |
+| `/org/sponcers` | `https://opensource.anoneurx.com/sponsors` | Redirect |
+| `/org/contributers` | `https://opensource.anoneurx.com/contributors` | Redirect |
 | `/banking` | `/pay` | Product |
 | `/payment` | `/checkout` | Payment |
 | `/careers/internship/apply` | `/careers/internships/apply` | Form |
@@ -612,11 +612,11 @@ Visit documentation
 
 | What | Where | Search By | Type |
 |------|-------|-----------|------|
-| **Interns** | `/intern` | Name, dept, status, bio | Public |
-| **Faculty** | `/faculty` | Name, department, expertise | Public |
+| **Interns** | `https://university.anoneurx.com/intern` | Name, dept, status, bio | Public |
+| **Faculty** | `https://university.anoneurx.com/faculty` | Name, department, expertise | Public |
 | **People** | `/people` | Name, department, role | Public |
 | **Everything** | `https://dashboards.anoneurx.com/portal/search` | All content, courses, tasks | Portal (Auth) |
-| **Courses** | `/courses` | Name, description | Public |
+| **Courses** | `https://university.anoneurx.com/courses` | Name, description | Public |
 | **Blogs** | `/blogs/all` | Title, content | Public |
 | **Research** | `/research` | Paper title, author | Public |
 | **Apps** | `/apps/browse` | App name, category | Public |
@@ -662,8 +662,8 @@ Visit documentation
 
 **I want to...** | **Go to...**
 ---|---
-Find an intern | `/intern` (search by name/dept)
-Find faculty | `/faculty` (search by expertise)
+Find an intern | `https://university.anoneurx.com/intern` (search by name/dept)
+Find faculty | `https://university.anoneurx.com/faculty` (search by expertise)
 Find team members | `/people` (search by department)
 Search everything | `https://dashboards.anoneurx.com/portal/search` (if logged in)
 Apply for internship | `/internships/apply` (requires login)
@@ -671,7 +671,7 @@ Use Black Wall Cloud | `/cloud/connect` (requires login)
 Access payment/banking | `/pay/dashboard` (requires login)
 View research papers | `/research` (browse or search)
 Join the community | `/community` (forums, events, leaderboard)
-Contribute to open source | `/opensource/contribute`
+Contribute to open source | `https://opensource.anoneurx.com/contribute`
 Report a bug | `/reportbug/:product`
 Access my dashboard | `https://dashboards.anoneurx.com` (requires login)
 View my portal | `https://dashboards.anoneurx.com/portal` (requires login)

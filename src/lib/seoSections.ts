@@ -20,19 +20,13 @@ export type SeoSection = {
 };
 
 export const SEO_SECTIONS: SeoSection[] = [
-  { prefix: "/opensource", label: "Open Source", words: ["Open Source", "Opensource"] },
-  { prefix: "/blackwall", label: "Black Wall", words: ["Black Wall", "Blackwall"] },
   { prefix: "/blacklink", label: "Black Link", words: ["Black Link", "Blacklink"] },
   { prefix: "/internships", label: "Internships", words: ["Internships"] },
-  { prefix: "/university", label: "University", words: ["Anoneurx University", "University"] },
   { prefix: "/community", label: "Community", words: ["Anoneurx Community", "Community"] },
   { prefix: "/hackathon", label: "Hackathon", words: ["Anoneurx Hackathon", "Hackathon"] },
   { prefix: "/careers", label: "Careers", words: ["Careers"] },
   { prefix: "/research", label: "Research", words: ["Anoneurx Research", "Research"] },
   { prefix: "/astra", label: "ASTRA", words: ["ASTRA", "Astra"] },
-  { prefix: "/courses", label: "Courses", words: ["Courses"] },
-  { prefix: "/faculty", label: "Faculty", words: ["Faculty"] },
-  { prefix: "/intern", label: "Interns", words: ["Anoneurx Interns", "Interns"] },
   { prefix: "/people", label: "People", words: ["Anoneurx Team", "People"] },
   { prefix: "/arcadeum", label: "Arcadeum", words: ["Anoneurx Arcadeum", "Arcadeum"] },
   { prefix: "/connect", label: "Connect", words: ["Anoneurx Connect", "Connect"] },

@@ -18,13 +18,13 @@ const stats = [
 ];
 
 const subpages = [
-  { title: "Contributors", description: "Meet the people who build and maintain Anoneurx every day.", icon: Users, path: "/contributions/contributors", color: "from-green-500/20 to-emerald-500/20", border: "border-green-500/20" },
-  { title: "How to Contribute", description: "Step-by-step guide to making your first contribution.", icon: BookOpen, path: "/contributions/how-to-contribute", color: "from-blue-500/20 to-cyan-500/20", border: "border-blue-500/20" },
-  { title: "Review Progress", description: "Track PR statuses and understand our review pipeline.", icon: BarChart3, path: "/contributions/review-progress", color: "from-blue-500/20 to-rose-500/20", border: "border-blue-500/20" },
-  { title: "Rewards & Recognition", description: "Earn badges, swag, and exclusive perks for contributing.", icon: Trophy, path: "/contributions/rewards", color: "from-yellow-500/20 to-amber-500/20", border: "border-yellow-500/20" },
-  { title: "Architecture Overview", description: "Understand the system design, layers, and how components interact.", icon: Layers, path: "/contributions/architecture", color: "from-cyan-500/20 to-blue-500/20", border: "border-cyan-500/20" },
-  { title: "Security Policy", description: "How we handle vulnerabilities and protect our users.", icon: Lock, path: "/contributions/security", color: "from-red-500/20 to-rose-500/20", border: "border-red-500/20" },
-  { title: "Code of Conduct", description: "Our commitment to a welcoming and inclusive community.", icon: Shield, path: "/contributions/code-of-conduct", color: "from-rose-500/20 to-blue-500/20", border: "border-rose-500/20" },
+  { title: "Contributors", description: "Meet the people who build and maintain Anoneurx every day.", icon: Users, path: "/opensource/contributors", color: "from-green-500/20 to-emerald-500/20", border: "border-green-500/20" },
+  { title: "How to Contribute", description: "Step-by-step guide to making your first contribution.", icon: BookOpen, path: "/opensource/contributions/how-to-contribute", color: "from-blue-500/20 to-cyan-500/20", border: "border-blue-500/20" },
+  { title: "Review Progress", description: "Track PR statuses and understand our review pipeline.", icon: BarChart3, path: "/opensource/contributions/review-progress", color: "from-blue-500/20 to-rose-500/20", border: "border-blue-500/20" },
+  { title: "Rewards & Recognition", description: "Earn badges, swag, and exclusive perks for contributing.", icon: Trophy, path: "/opensource/contributions/rewards", color: "from-yellow-500/20 to-amber-500/20", border: "border-yellow-500/20" },
+  { title: "Architecture Overview", description: "Understand the system design, layers, and how components interact.", icon: Layers, path: "/opensource/contributions/architecture", color: "from-cyan-500/20 to-blue-500/20", border: "border-cyan-500/20" },
+  { title: "Security Policy", description: "How we handle vulnerabilities and protect our users.", icon: Lock, path: "/opensource/contributions/security", color: "from-red-500/20 to-rose-500/20", border: "border-red-500/20" },
+  { title: "Code of Conduct", description: "Our commitment to a welcoming and inclusive community.", icon: Shield, path: "/opensource/contributions/code-of-conduct", color: "from-rose-500/20 to-blue-500/20", border: "border-rose-500/20" },
 ];
 
 const ContributionsGuide = () => (
@@ -101,7 +101,7 @@ const ContributionsGuide = () => (
             <h2 className="text-white mb-3">Ready to Contribute?</h2>
             <p className="text-white/50 mb-6">Pick an issue, submit a PR, and begin your journey.</p>
             <div className="flex gap-4 justify-center flex-wrap">
-              <Link to="/contributions/how-to-contribute">
+              <Link to="/opensource/contributions/how-to-contribute">
                 <button className="gap-2 px-6 py-2.5 rounded-lg bg-white/[0.06] backdrop-blur border border-white/[0.1] text-white hover:bg-white/[0.1] transition-colors inline-flex items-center">
                   <BookOpen className="w-4 h-4" /> Get Started
                 </button>

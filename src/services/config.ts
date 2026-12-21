@@ -35,8 +35,8 @@ export const MICROSERVICES: Record<ServiceDomain, MicroserviceConfig> = {
   },
   opensource: {
     name: 'Open Source Ecosystem',
-    domain: 'opensource.anoneurx.com',
-    baseUrl: (env.VITE_OPENSOURCE_API_URL as string) || 'https://opensource.anoneurx.com',
+    domain: 'api.anoneurx.com',
+    baseUrl: (env.VITE_OPENSOURCE_API_URL as string) || 'https://api.anoneurx.com',
     description: 'Repositories, libraries, packages, community contributions, and project stats.',
   },
   core: {

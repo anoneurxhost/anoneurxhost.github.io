@@ -1,9 +1,8 @@
-import { useLocation, useParams, matchPath } from "react-router-dom";
+import { useLocation, matchPath } from "react-router-dom";
 import { POLICY_TITLES, PRODUCT_POLICY_META, isPolicyProduct } from "@/pages/legal/products/meta";
 import SEO from "./SEO";
 import detailedResearchData from "@/data/detailedResearchData.json";
 import jsonResearchPapers from "@/data/researchPapers.json";
-import { projects } from "@/pages/opensource/data";
 import { shortIdSlug } from "@/lib/utils";
 import { canonicalUrl } from "@/lib/site";
 
@@ -112,30 +111,6 @@ const paperEntry = (id: string | undefined, canonicalPath: string): Entry => {
 
 const SITE = "https://anoneurx.com";
 
-/** Course titles/descriptions mirror the program cards on /university. */
-const UNIVERSITY_PROGRAMS = [
-  {
-    title: "Artificial Intelligence",
-    description:
-      "Deep learning, natural language processing, computer vision and intelligent systems. Course material covers model training and evaluation.",
-  },
-  {
-    title: "Robotics & Automation",
-    description:
-      "Kinematics, control and autonomous systems. Course material covers simulation and hardware integration.",
-  },
-  {
-    title: "Space Technology",
-    description:
-      "Satellite systems, orbital mechanics and aerospace engineering. Course material covers ground segment design.",
-  },
-  {
-    title: "Distributed Systems",
-    description:
-      "Consensus, smart contracts and peer-to-peer architectures. Course material covers protocol design and analysis.",
-  },
-];
-
 const BREADCRUMB = (items: { name: string; item: string }[]) => ({
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
@@ -165,23 +140,6 @@ const humanize = (s?: string) =>
     .filter(Boolean)
     .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
     .join(" ");
-
-/** Display names are authored in the registry (e.g. "LYNX", "Black Wall OS"). */
-const projectName = (id?: string) =>
-  projects.find((p) => p.id === id)?.name ?? humanize(id);
-
-/** Titles and per-page blurbs for /opensource/:id/:subPage. */
-const SUBPAGE_META: Record<string, { title: string; description: string }> = {
-  features: { title: "Features", description: "Capabilities and technical highlights" },
-  download: { title: "Download", description: "Releases, artefacts and install instructions" },
-  demo: { title: "Demo", description: "A guided walkthrough of the interface" },
-  changelog: { title: "Changelog", description: "Release history and version notes" },
-  roadmap: { title: "Roadmap", description: "What ships next" },
-  faq: { title: "FAQ", description: "Frequently asked questions" },
-  security: { title: "Security", description: "Disclosure policy and threat model" },
-  privacy: { title: "Privacy Policy", description: "Data practices" },
-  contributors: { title: "Contributors", description: "Maintainers, contributors and testers" },
-};
 
 const PERSON = (name: string, path: string, jobTitle: string, department?: string) => ({
   "@context": "https://schema.org",
@@ -250,11 +208,6 @@ const map: Record<string, Entry> = {
   "/careers/other-opportunities": { title: "Other Opportunities at Anoneurx", description: "Fellowships, grants and partnerships beyond full-time roles." },
   "/internships": { title: "Anoneurx Internships", description: "Paid, remote-friendly internships across engineering, research, design and product." },
   "/hackathon": { title: "Anoneurx Hackathon", description: "Register for the Anoneurx global hackathon and build something remarkable." },
-  "/community": { title: "Anoneurx Community", description: "Events, forums, mentorship and leaderboards — the Anoneurx developer community." },
-  "/community/events": { title: "Community Events", description: "Upcoming meetups, workshops and conferences from the Anoneurx community." },
-  "/community/events/upcoming": { title: "Upcoming Community Events", description: "Every upcoming Anoneurx community event in one place." },
-  "/community/events/past": { title: "Past Community Events", description: "Recaps and recordings of past Anoneurx community events." },
-  "/community/events/host": { title: "Host an Anoneurx Event", description: "Run a local Anoneurx meetup, workshop or hackathon — request sponsorship and swag." },
   "/community/leaderboard": { title: "Community Leaderboard", description: "Top Anoneurx community contributors ranked by activity and impact." },
   "/community/mentorship": { title: "Mentorship Program", description: "Apply for the Anoneurx mentorship program and grow alongside experienced engineers." },
   "/community/forums": { title: "Community Forums", description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community." },
@@ -265,7 +218,6 @@ const map: Record<string, Entry> = {
   "/docs/api-reference": { title: "API Reference — Anoneurx Documentation", description: "Endpoints, request and response shapes, authentication and rate limits for the public Anoneurx APIs." },
   "/docs/deployment": { title: "Deployment Guide — Anoneurx Documentation", description: "Build, configure and ship Anoneurx services to production, including environment and rollout guidance." },
   "/docs/contributions": { title: "Contribution Guide — Anoneurx Documentation", description: "How to report issues, propose changes and land a first contribution across Anoneurx repositories." },
-  "/docs/blackwall": { title: "Black Wall OS Documentation", description: "Black Wall OS documentation — installation, syscall bindings, architecture and the enclave security model." },
   "/docs/atlas": { title: "ATLAS Documentation", description: "ATLAS compiler and GPU renderer documentation — toolchain setup, language reference and backend notes." },
   "/benchmark": { title: "Benchmarks — Anoneurx", description: "Reproducible benchmarks for Anoneurx systems, including LYNX search quality, latency, indexing and crawler performance.", image: "/og-images/og-image.png" },
   "/benchmark/lynx": { title: "LYNX Benchmarks — Anoneurx", description: "Standardized benchmarks for LYNX search quality, API latency, index building, crawler throughput and hardware baselines.", image: "/og-images/og-image.png" },
@@ -276,61 +228,6 @@ const map: Record<string, Entry> = {
   },
   "/view-in-journal": { title: "Research Journal — Anoneurx", description: "Browse published Anoneurx research papers in journal format." },
   "/strategic-kpis": { title: "Strategic KPIs — Anoneurx", description: "Anoneurx research strategy, milestones and KPIs." },
-  "/opensource": {
-    title: "Anoneurx Open Source — Projects, Libraries & Templates",
-    description: "Explore Anoneurx open source — projects, libraries, packages, templates and VS Code extensions. Free forever, community-driven.",
-    image: "/og-images/og-opensource.png",
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "CollectionPage",
-      name: "Anoneurx Open Source",
-      url: canonicalUrl("/opensource"),
-      description: "The Anoneurx open source ecosystem — projects, libraries, packages, templates and VS Code extensions.",
-    },
-  },
-  "/opensource/about": { title: "About Anoneurx Open Source", description: "Why Anoneurx invests in open source and how the community is governed." },
-  "/opensource/projects": { title: "Anoneurx Open Source Projects", description: "Every open source project maintained by Anoneurx and its community." },
-  "/opensource/organizations": { title: "Open Source Organizations", description: "Organizations and working groups inside the Anoneurx open source ecosystem." },
-  "/opensource/libraries": { title: "Open Source Libraries", description: "Reusable Anoneurx libraries you can drop into your project today." },
-  "/opensource/packages": { title: "Open Source Packages", description: "Anoneurx packages across npm, cargo, pip and go registries." },
-  "/opensource/templates": { title: "Open Source Templates", description: "Starter templates for every Anoneurx stack — CLI, web, edge and services." },
-  "/opensource/vscode-extensions": { title: "VS Code Extensions", description: "Official Anoneurx VS Code extensions — language support, tokens and DevTools." },
-  "/opensource/showcase": { title: "Showcase — Anoneurx Open Source", description: "Real products the community has built using Anoneurx open source projects." },
-  "/opensource/roadmaps": { title: "Roadmaps — Anoneurx Open Source", description: "Public roadmaps for every major Anoneurx open source project." },
-  "/opensource/releases": { title: "Releases — Anoneurx Open Source", description: "The latest releases and changelogs across Anoneurx open source." },
-  "/opensource/discussions": { title: "Discussions — Anoneurx Open Source", description: "Community discussions, RFCs and support threads." },
-  "/contributors": { title: "Anoneurx Contributors", description: "The engineers, designers and researchers who contribute to Anoneurx open source." },
-  "/sponsors": { title: "Anoneurx Sponsors", description: "Companies and organizations that sponsor Anoneurx open source and community programs." },
-  "/blackwall": {
-    title: "Black Wall OS — Anoneurx Secure Operating System",
-    description: "Black Wall is Anoneurx's privacy-first operating system: hardened Rust core, zero telemetry, blazing performance and blockchain-backed identity.",
-    image: "/og-images/blackwall/og-imageblackwall.jpg",
-    jsonLd: SOFTWARE("Black Wall OS", "/blackwall", "Privacy-first operating system with hardened kernel, zero telemetry and Rust core."),
-  },
-  "/blackwall/download": { title: "Download Black Wall OS", description: "Get Black Wall OS ISO images, checksums and installation guides." },
-  "/blackwall/features": { title: "Black Wall OS Features", description: "Every feature of Black Wall OS — kernel, security, performance, DX." },
-  "/blackwall/screenshots": { title: "Black Wall OS Screenshots", description: "Screenshots of the Black Wall desktop, terminal, installer and tooling." },
-  "/blackwall/showcase": { title: "Black Wall Showcase", description: "Real hardware, real workloads — Black Wall in production." },
-  "/blackwall/about": { title: "About Black Wall OS", description: "The mission, team and philosophy behind Black Wall OS." },
-  "/blackwall/faq": { title: "Black Wall FAQ", description: "Frequently asked questions about Black Wall OS." },
-  "/blackwall/architecture": { title: "Black Wall Architecture", description: "Kernel, userland and enclave architecture of Black Wall OS." },
-  "/blackwall/security": { title: "Black Wall Security", description: "Security model, threat model and audits for Black Wall OS." },
-  "/blackwall/performance": { title: "Black Wall Performance", description: "Boot times, memory footprint and workload benchmarks for Black Wall OS." },
-  "/blackwall/server": {
-    title: "Black Wall Server OS — Coming December 2026",
-    description: "Black Wall Server OS — a hardened Anoneurx operating system for servers. Zero-trust, container-native, air-gap capable. Coming Dec 2026.",
-    jsonLd: SOFTWARE("Black Wall Server OS", "/blackwall/server", "Hardened server operating system by Anoneurx. Zero-trust, container-native. Coming December 2026.", {
-      releaseDate: "2026-12",
-      applicationSubCategory: "ServerApplication",
-    }),
-  },
-  "/blackwall/kinet": {
-    title: "Black Wall Kinet — Robotics OS",
-    description: "Black Wall Kinet is the Black Wall operating system for robotics: a real-time core with motion safety, sensor pipelines, on-device AI and secure fleet updates.",
-    jsonLd: SOFTWARE("Black Wall Kinet", "/blackwall/kinet", "Real-time robotics operating system by Anoneurx, built on the Black Wall core.", {
-      applicationSubCategory: "Robotics",
-    }),
-  },
   "/astra": {
     title: "ASTRA — Self-Learning AI Research (Anoneurx Lab)",
     description: "ASTRA is an Anoneurx Lab research project in self-learning AI — a model that records, reflects and improves from its own experience. 20B parameters today, architected for a 1T target. In development.",
@@ -368,40 +265,6 @@ const map: Record<string, Entry> = {
   "/partnership-inquiry": { title: "Partnership Inquiry — Anoneurx", description: "Submit a partnership inquiry to Anoneurx." },
   "/collaboration": { title: "Collaborate with Anoneurx", description: "Research, product and enterprise collaboration with Anoneurx." },
   "/collaboration/form": { title: "Collaboration Form — Anoneurx", description: "Start a collaboration with Anoneurx." },
-  "/university": {
-    title: "Anoneurx University | Courses, Faculty & Programs",
-    description: "Anoneurx University — degree programmes, certificates and short courses for the next generation of engineers.",
-    jsonLd: [
-      ...UNIVERSITY_PROGRAMS.map((program) => ({
-        "@context": "https://schema.org",
-        "@type": "Course",
-        name: program.title,
-        description: program.description,
-        url: canonicalUrl("/university/programs"),
-        inLanguage: "en",
-        provider: {
-          "@type": "EducationalOrganization",
-          name: "Anoneurx University",
-          url: canonicalUrl("/university"),
-        },
-        isAccessibleForFree: true,
-        offers: {
-          "@type": "Offer",
-          category: "Free",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: canonicalUrl("/university"),
-        },
-      })),
-      BREADCRUMB([
-        { name: "University", item: "/university" },
-        { name: "Programs", item: "/university/programs" },
-      ]),
-    ],
-  },
-  "/courses": { title: "Courses — Anoneurx University", description: "Every course from Anoneurx University — engineering, AI, systems, design and more." },
-  "/faculty": { title: "Anoneurx University Faculty — Professors & Researchers", description: "Meet the faculty behind Anoneurx University — professors, researchers and educators across every department." },
   "/notes": { title: "Notes — Anoneurx", description: "Study notes, cheatsheets and reference material curated by Anoneurx." },
   "/arcadeum": { title: "Anoneurx Arcadeum", description: "Anoneurx Arcadeum — indie games, engines and creator tools." },
   "/privacy": { title: "Privacy Policy — Anoneurx", description: "How Anoneurx protects your data — the privacy policy in full." },
@@ -481,19 +344,6 @@ const map: Record<string, Entry> = {
       },
     ],
   },
-  "/university/programs": { title: "Programs — Anoneurx University", description: "Degree programmes, certificates and short courses at Anoneurx University across engineering, AI, systems and design." },
-  "/university/admissions": { title: "Admissions — Anoneurx University", description: "How to apply to Anoneurx University — intakes, requirements, scholarships and the step-by-step admissions timeline." },
-  "/university/research": { title: "Research — Anoneurx University", description: "Research labs, groups and publications at Anoneurx University spanning AI, quantum, robotics and secure systems." },
-  "/university/campus-life": { title: "Campus Life — Anoneurx University", description: "Student clubs, hackathons, labs, housing and community life at Anoneurx University." },
-  "/university/faculty": { title: "Faculty — Anoneurx University", description: "Professors, researchers and lecturers of Anoneurx University with full academic portfolios." },
-  "/university/contact": { title: "Contact Anoneurx University", description: "Reach Anoneurx University — admissions, faculty, registrar and student services at university@anoneurx.com." },
-  "/university/support": { title: "Anoneurx University Support", description: "Help with enrolment, courses, certificates, billing and student accounts at Anoneurx University." },
-  "/opensource/contact": { title: "Contact Anoneurx Open Source", description: "Reach the Anoneurx Open Source program — maintainers, security disclosure, sponsorship and community at opensource@anoneurx.com." },
-  "/opensource/partnership-inquiry": { title: "Sponsor an Open Source Project — Anoneurx", description: "Fund the open source work behind Black Wall OS and Anoneurx. Choose a sponsorship tier, pick a project, and support the maintainers." },
-  "/opensource/support": { title: "Anoneurx Open Source Support", description: "Help with Anoneurx open source projects — builds, packages, contributions, licensing and security reports." },
-  "/opensource/contribute": { title: "Contribute to Anoneurx Open Source", description: "Start contributing to Anoneurx open source — good first issues, contribution workflow, review process and rewards." },
-  "/opensource/contribute/apply": { title: "Apply to Contribute — Anoneurx Open Source", description: "Apply to join the Anoneurx open source contributor program — pick a project, area of interest and get matched with a maintainer." },
-  "/blackwall/contact": { title: "Contact Black Wall OS", description: "Reach the Black Wall OS team — engineering, security disclosure, OEM and press at blackwall@anoneurx.com." },
 
   "/ceo": {
     title: "Muhammad Qasim — Founder & CEO of Anoneurx",
@@ -503,11 +353,6 @@ const map: Record<string, Entry> = {
       BREADCRUMB([{ name: "Anoneurx", item: "/" }, { name: "CEO", item: "/ceo" }]),
     ],
   },
-  "/intern": { title: "Anoneurx Interns — Engineering, Research & Design", description: "Every Anoneurx intern across AI, Robotics, Cyber Security, Data Science and more." },
-  "/opensource/repos": { title: "Repositories — Anoneurx Open Source", description: "Every public Anoneurx repository — stars, languages, activity and maintainers." },
-  "/opensource/events": { title: "Events — Anoneurx Open Source", description: "Open source events, sprints and release parties from the Anoneurx community." },
-  "/opensource/search": { title: "Search Anoneurx Open Source", description: "Search projects, repositories, libraries, packages, templates and events across Anoneurx open source." },
-  "/blackwall/support": { title: "Black Wall OS Support", description: "Help with Black Wall OS — installation, drivers, hardening, updates and security reports." },
 };
 
 // Pattern-based fallbacks for dynamic routes
@@ -564,126 +409,6 @@ const patterns: { pattern: string; build: (params: Record<string, string | undef
       ],
     }),
   },
-  {
-    pattern: "/faculty/:department/:name",
-    build: (p) => ({
-      title: `${humanize(p.name)} — Anoneurx University Faculty (${humanize(p.department)})`,
-      description: `Faculty profile of ${humanize(p.name)} — education, position, research areas, publications and office hours at Anoneurx University.`,
-      jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: humanize(p.name),
-          url: canonicalUrl(`/faculty/${p.department}/${p.name}`),
-          jobTitle: `Professor, ${humanize(p.department)}`,
-          worksFor: { "@type": "Organization", name: "Anoneurx University", url: SITE },
-          affiliation: { "@type": "EducationalOrganization", name: "Anoneurx University" },
-          alternateName: `${humanize(p.name)} — Anoneurx University`,
-          memberOf: { "@type": "Organization", name: `Anoneurx ${humanize(p.department)}` },
-        },
-        BREADCRUMB([
-          { name: "University", item: "/university" },
-          { name: "Faculty", item: "/faculty" },
-          { name: humanize(p.name), item: `/faculty/${p.department}/${p.name}` },
-        ]),
-      ],
-    }),
-  },
-  {
-    pattern: "/intern/:department/:name",
-    build: (p) => ({
-      title: `${humanize(p.name)} — Anoneurx ${humanize(p.department)} Intern`,
-      description: `Intern profile of ${humanize(p.name)} — bio, internship history, open source contributions, certificates and badges.`,
-      jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: humanize(p.name),
-          url: canonicalUrl(`/intern/${p.department}/${p.name}`),
-          jobTitle: `Intern, ${humanize(p.department)}`,
-          worksFor: { "@type": "Organization", name: "Anoneurx", url: SITE },
-          alternateName: `${humanize(p.name)} — Anoneurx`,
-        },
-        BREADCRUMB([
-          { name: "Interns", item: "/intern" },
-          { name: humanize(p.department), item: "/intern" },
-          { name: humanize(p.name), item: `/intern/${p.department}/${p.name}` },
-        ]),
-      ],
-    }),
-  },
-  {
-    pattern: "/opensource/:id",
-    build: (p) => {
-      const name = projectName(p.id);
-      const imageMap: Record<string, string> = {
-        blackwall: "/og-images/opensource/projects/og-image-blackwall.jpg",
-        authenticator: "/og-images/opensource/projects/og-image-auth.jpg",
-        lynx: "/og-images/opensource/projects/og-image-lynx.jpg",
-      };
-      return {
-        title: `${name} — Anoneurx Open Source Project`,
-        description: p.id === "lynx"
-          ? "LYNX is an independent, privacy-focused open source web search engine by Anoneurx, built with Rust, Tantivy, BM25F ranking and an ethical robots.txt-compliant crawler. Explore its benchmark results, privacy model and source code."
-          : `README, activity, maintainers and releases for ${name}, an Anoneurx open source project.`,
-        image: imageMap[p.id] ?? undefined,
-        jsonLd: {
-          "@context": "https://schema.org",
-          "@type": "SoftwareSourceCode",
-          name,
-          url: canonicalUrl(`/opensource/${p.id}`),
-          codeRepository: canonicalUrl(`/opensource/repos/${p.id}`),
-          ...(p.id === "lynx" ? {
-            keywords: "LYNX search engine, privacy-focused search, open source search engine, Rust search engine, Tantivy, BM25F, web crawler, robots.txt, Anoneurx",
-            programmingLanguage: ["Rust", "TypeScript"],
-            license: "https://www.gnu.org/licenses/agpl-3.0.html",
-          } : {}),
-        },
-      };
-    },
-  },
-  {
-    pattern: "/opensource/:id/:subPage",
-    build: (p) => {
-      const name = projectName(p.id);
-      const sub = SUBPAGE_META[p.subPage as string] ?? SUBPAGE_META.features;
-      const imageMap: Record<string, string> = {
-        blackwall: "/og-images/opensource/projects/og-image-blackwall.jpg",
-        authenticator: "/og-images/opensource/projects/og-image-auth.jpg",
-        lynx: "/og-images/opensource/projects/og-image-lynx.jpg",
-      };
-      return {
-        title: `${sub.title} — ${name}`,
-        description: `${sub.description} for ${name}, an Anoneurx open source project.`,
-        image: imageMap[p.id] ?? undefined,
-        jsonLd: [
-          BREADCRUMB([
-            { name: "Open Source", item: "/opensource" },
-            { name, item: `/opensource/${p.id}` },
-            { name: sub.title, item: `/opensource/${p.id}/${p.subPage}` },
-          ]),
-        ],
-      };
-    },
-  },
-  {
-    pattern: "/opensource/repos/:id",
-    build: (p) => ({
-      title: `${humanize(p.id)} — Anoneurx Repository`,
-      description: `Source, language breakdown, contributors and releases for the ${humanize(p.id)} Anoneurx repository.`,
-      jsonLd: {
-        "@context": "https://schema.org",
-        "@type": "SoftwareSourceCode",
-        name: humanize(p.id),
-        url: canonicalUrl(`/opensource/repos/${p.id}`),
-        codeRepository: canonicalUrl(`/opensource/repos/${p.id}`),
-      },
-    }),
-  },
-  { pattern: "/courses/:courseId", build: (p) => ({ title: `Course — ${p.courseId}`, description: `Details, syllabus and enrolment for the ${p.courseId} course at Anoneurx University.` }) },
-  { pattern: "/courses/:courseId/enroll", build: (p) => ({ title: `Enroll — ${p.courseId}`, description: `Enroll in the ${p.courseId} course at Anoneurx University.` }) },
-  { pattern: "/community/events/:eventId", build: (p) => ({ title: `Event — ${p.eventId}`, description: `Anoneurx community event: ${p.eventId}.` }) },
-  { pattern: "/community/events/past/:eventId", build: (p) => ({ title: `Past Event — ${p.eventId}`, description: `Recap of past Anoneurx community event: ${p.eventId}.` }) },
   { pattern: "/community/forums/:categoryId", build: (p) => ({ title: `Forum — ${p.categoryId}`, description: `Discussions in the ${p.categoryId} forum category.` }) },
   { pattern: "/docs/project/:projectId", build: (p) => ({ title: `Docs — ${p.projectId}`, description: `Documentation for the ${p.projectId} project.` }) },
   { pattern: "/challenge/:challengeId", build: (p) => ({ title: `Challenge — ${p.challengeId}`, description: `Details for the ${p.challengeId} community challenge.` }) },

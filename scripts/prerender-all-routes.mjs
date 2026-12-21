@@ -26,22 +26,16 @@ const PREVIEW_URL = `http://localhost:${PREVIEW_PORT}`;
 
 // Section registry, mirroring src/lib/seoSections.ts. Section landing pages keep
 // the brand prefix; pages inside a section are prefixed by the section instead:
-//   /opensource      -> "ANONEURX | Open Source"
-//   /opensource/lynx -> "OPEN SOURCE | LYNX"
+//   /lab          -> "ANONEURX | Lab"
+//   /lab/problems -> "LAB | Problems"
 const SEO_SECTIONS = [
-  ["/opensource", "Open Source", ["Open Source", "Opensource"]],
-  ["/blackwall", "Black Wall", ["Black Wall", "Blackwall"]],
   ["/blacklink", "Black Link", ["Black Link", "Blacklink"]],
   ["/internships", "Internships", ["Internships"]],
-  ["/university", "University", ["Anoneurx University", "University"]],
   ["/community", "Community", ["Anoneurx Community", "Community"]],
   ["/hackathon", "Hackathon", ["Anoneurx Hackathon", "Hackathon"]],
   ["/careers", "Careers", ["Careers"]],
   ["/research", "Research", ["Anoneurx Research", "Research"]],
   ["/astra", "ASTRA", ["ASTRA", "Astra"]],
-  ["/courses", "Courses", ["Courses"]],
-  ["/faculty", "Faculty", ["Faculty"]],
-  ["/intern", "Interns", ["Anoneurx Interns", "Interns"]],
   ["/people", "People", ["Anoneurx Team", "People"]],
   ["/arcadeum", "Arcadeum", ["Anoneurx Arcadeum", "Arcadeum"]],
   ["/connect", "Connect", ["Anoneurx Connect", "Connect"]],
@@ -246,16 +240,6 @@ const routes = [
     ],
   },
   {
-    path: "/intern",
-    title: "Anoneurx Interns — Engineering, Research & Design",
-    description: "Every Anoneurx intern across AI, Robotics, Cyber Security, Data Science and Web Engineering.",
-  },
-  {
-    path: "/intern/ANX26INTSE044",
-    title: "Insha — Anoneurx Software Engineering Intern",
-    description: "Intern profile of Insha — Software Engineering student at Lahore College For Women University Lahore. Department: Software Engineering, Batch: 2026 Summer, Status: Completed.",
-  },
-  {
     path: "/people",
     title: "Anoneurx Team — Engineers, Researchers & Designers",
     description: "Meet the engineers, researchers and designers of Anoneurx across every department.",
@@ -402,12 +386,6 @@ const routes = [
       "How to report issues, propose changes and land a first contribution across Anoneurx repositories.",
   },
   {
-    path: "/docs/blackwall",
-    title: "Black Wall OS Documentation",
-    description:
-      "Black Wall OS documentation — installation, syscall bindings, architecture and the enclave security model.",
-  },
-  {
     path: "/docs/atlas",
     title: "ATLAS Documentation",
     description: "ATLAS compiler and GPU renderer documentation — toolchain setup, language reference and backend notes.",
@@ -428,87 +406,6 @@ const routes = [
     path: "/blogs/all",
     title: "All Articles — Anoneurx Blog",
     description: "The full archive of Anoneurx blog posts across engineering, research and product.",
-  },
-  {
-    path: "/blackwall",
-    title: "Black Wall OS — Anoneurx Secure Operating System",
-    description: "Black Wall is Anoneurx's privacy-first operating system: hardened Rust core, zero telemetry, blazing performance and blockchain-backed identity.",
-    ogImage: "/og-images/blackwall/og-imageblackwall.jpg",
-  },
-  {
-    path: "/blackwall/download",
-    title: "Download Black Wall OS",
-    description: "Get Black Wall OS ISO images, checksums and installation guides.",
-  },
-  {
-    path: "/blackwall/features",
-    title: "Black Wall OS Features",
-    description: "Every feature of Black Wall OS — kernel, security, performance, DX.",
-  },
-  {
-    path: "/blackwall/screenshots",
-    title: "Black Wall OS Screenshots",
-    description: "Screenshots of the Black Wall desktop, terminal, installer and tooling.",
-  },
-  {
-    path: "/blackwall/showcase",
-    title: "Black Wall Showcase",
-    description: "Real hardware, real workloads — Black Wall in production.",
-  },
-  {
-    path: "/blackwall/about",
-    title: "About Black Wall OS",
-    description: "The mission, team and philosophy behind Black Wall OS.",
-  },
-  {
-    path: "/blackwall/faq",
-    title: "Black Wall FAQ",
-    description: "Frequently asked questions about Black Wall OS.",
-  },
-  {
-    path: "/blackwall/architecture",
-    title: "Black Wall Architecture",
-    description: "Kernel, userland and enclave architecture of Black Wall OS.",
-  },
-  {
-    path: "/blackwall/security",
-    title: "Black Wall Security",
-    description: "Security model, threat model and audits for Black Wall OS.",
-  },
-  {
-    path: "/blackwall/performance",
-    title: "Black Wall Performance",
-    description: "Boot times, memory footprint and workload benchmarks for Black Wall OS.",
-  },
-  {
-    path: "/blackwall/server",
-    title: "Black Wall Server OS — Coming December 2026",
-    description: "Black Wall Server OS — a hardened Anoneurx operating system for servers. Zero-trust, container-native, air-gap capable.",
-  },
-  {
-    path: "/blackwall/kinet",
-    title: "Black Wall Kinet — Robotics OS",
-    description: "Black Wall Kinet is the Black Wall operating system for robotics: a real-time core with motion safety, sensor pipelines, on-device AI and secure fleet updates.",
-  },
-  {
-    path: "/blackwall/install",
-    title: "Install Black Wall OS",
-    description: "Step-by-step installation instructions for Black Wall OS.",
-  },
-  {
-    path: "/blackwall/support",
-    title: "Black Wall OS Support",
-    description: "Help with Black Wall OS — installation, drivers, hardening and updates.",
-  },
-  {
-    path: "/blackwall/contact",
-    title: "Contact Blackwall OS",
-    description: "Reach the Blackwall OS team — engineering, security disclosure, OEM and press.",
-  },
-  {
-    path: "/docs/blackwall",
-    title: "Black Wall OS Documentation",
-    description: "Guides, kernel specs, shell manual and developer docs for Black Wall OS.",
   },
   {
     path: "/astra",
@@ -550,84 +447,6 @@ const routes = [
     description: "Securely complete your payment on Anoneurx.",
   },
   {
-    path: "/university",
-    title: "Anoneurx University | Courses, Faculty & Programs",
-    description: "Anoneurx University — degree programmes, certificates and short courses for engineers.",
-    jsonLd: [
-      ...[
-        {
-          title: "Artificial Intelligence",
-          description:
-            "Deep learning, natural language processing, computer vision and intelligent systems. Course material covers model training and evaluation.",
-        },
-        {
-          title: "Robotics & Automation",
-          description:
-            "Kinematics, control and autonomous systems. Course material covers simulation and hardware integration.",
-        },
-        {
-          title: "Space Technology",
-          description:
-            "Satellite systems, orbital mechanics and aerospace engineering. Course material covers ground segment design.",
-        },
-        {
-          title: "Distributed Systems",
-          description:
-            "Consensus, smart contracts and peer-to-peer architectures. Course material covers protocol design and analysis.",
-        },
-      ].map((program) => ({
-        "@context": "https://schema.org",
-        "@type": "Course",
-        name: program.title,
-        description: program.description,
-        url: `${SITE}/university/programs`,
-        inLanguage: "en",
-        provider: {
-          "@type": "EducationalOrganization",
-          name: "Anoneurx University",
-          url: `${SITE}/university`,
-        },
-        isAccessibleForFree: true,
-        offers: {
-          "@type": "Offer",
-          category: "Free",
-          price: "0",
-          priceCurrency: "USD",
-          availability: "https://schema.org/InStock",
-          url: `${SITE}/university`,
-        },
-      })),
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: "University", item: `${SITE}/university` },
-          { "@type": "ListItem", position: 2, name: "Programs", item: `${SITE}/university/programs` },
-        ],
-      },
-    ],
-  },
-  {
-    path: "/courses",
-    title: "Courses — Anoneurx University",
-    description: "Every course from Anoneurx University — engineering, AI, systems, design and more.",
-  },
-  {
-    path: "/faculty",
-    title: "Anoneurx University Faculty — Professors & Researchers",
-    description: "Meet the faculty behind Anoneurx University — professors, researchers and educators.",
-  },
-  {
-    path: "/university/contact",
-    title: "Contact Anoneurx University",
-    description: "Reach Anoneurx University — admissions, faculty, registrar and student services.",
-  },
-  {
-    path: "/university/support",
-    title: "Anoneurx University Support",
-    description: "Help with enrolment, courses, certificates, billing and student accounts at Anoneurx University.",
-  },
-  {
     path: "/community/leaderboard",
     title: "Community Leaderboard — Anoneurx",
     description: "Top Anoneurx community contributors ranked by activity and impact.",
@@ -641,127 +460,6 @@ const routes = [
     path: "/community/forums",
     title: "Community Forums — Anoneurx",
     description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community.",
-  },
-  {
-    path: "/opensource",
-    title: "Anoneurx Open Source — Projects, Libraries & Templates",
-    description: "Explore Anoneurx open source — projects, libraries, packages, templates and VS Code extensions. Free forever, community-driven.",
-    ogImage: "/og-images/og-opensource.png",
-  },
-  {
-    path: "/opensource/about",
-    title: "About Anoneurx Open Source",
-    description: "Why Anoneurx invests in open source and how the community is governed.",
-  },
-  {
-    path: "/opensource/projects",
-    title: "Anoneurx Open Source Projects",
-    description: "Every open source project maintained by Anoneurx and its community.",
-  },
-  {
-    path: "/opensource/organizations",
-    title: "Open Source Organizations",
-    description: "Organizations and working groups inside the Anoneurx open source ecosystem.",
-  },
-  {
-    path: "/opensource/libraries",
-    title: "Open Source Libraries",
-    description: "Reusable Anoneurx libraries you can drop into your project today.",
-  },
-  {
-    path: "/opensource/packages",
-    title: "Open Source Packages",
-    description: "Anoneurx packages across npm, cargo, pip and go registries.",
-  },
-  {
-    path: "/opensource/templates",
-    title: "Open Source Templates",
-    description: "Starter templates for every Anoneurx stack — CLI, web, edge and services.",
-  },
-  {
-    path: "/opensource/vscode-extensions",
-    title: "VS Code Extensions — Anoneurx",
-    description: "Official Anoneurx VS Code extensions — language support, tokens and DevTools.",
-  },
-  {
-    path: "/opensource/showcase",
-    title: "Showcase — Anoneurx Open Source",
-    description: "Real products the community has built using Anoneurx open source projects.",
-  },
-  {
-    path: "/opensource/contributors",
-    title: "Anoneurx Contributors",
-    description: "The engineers, designers and researchers who contribute to Anoneurx open source.",
-  },
-  {
-    path: "/opensource/sponsors",
-    title: "Anoneurx Sponsors",
-    description: "Companies and organizations that sponsor Anoneurx open source and community programs.",
-  },
-  {
-    path: "/opensource/contribute",
-    title: "Contribute to Anoneurx Open Source",
-    description: "Start contributing to Anoneurx open source — workflow, code review and rewards.",
-  },
-  {
-    path: "/opensource/contribute/apply",
-    title: "Apply to Contribute — Anoneurx Open Source",
-    description: "Apply to join the Anoneurx open source contributor program.",
-  },
-  {
-    path: "/opensource/community",
-    title: "Anoneurx Community",
-    description: "Events, forums, mentorship and leaderboards — the Anoneurx developer community.",
-  },
-  {
-    path: "/opensource/events",
-    title: "Events — Anoneurx Open Source",
-    description: "Open source events, sprints and release parties from the Anoneurx community.",
-  },
-  {
-    path: "/opensource/contact",
-    title: "Contact Anoneurx Open Source",
-    description: "Reach the Anoneurx Open Source program team.",
-  },
-  {
-    path: "/opensource/partnership-inquiry",
-    title: "Sponsor an Open Source Project — Anoneurx",
-    description: "Fund the open source work behind Blackwall OS and Anoneurx — choose a tier, pick a project, and support the maintainers.",
-  },
-  {
-    path: "/opensource/support",
-    title: "Anoneurx Open Source Support",
-    description: "Help with Anoneurx open source projects, packages and builds.",
-  },
-  {
-    path: "/contributions/how-to-contribute",
-    title: "How to Contribute — Anoneurx",
-    description: "Step-by-step guide on contributing code, docs and feedback to Anoneurx.",
-  },
-  {
-    path: "/contributions/review-progress",
-    title: "Review Progress — Anoneurx",
-    description: "Track PR reviews and contribution progress across Anoneurx projects.",
-  },
-  {
-    path: "/contributions/architecture",
-    title: "Architecture — Anoneurx",
-    description: "System architecture and module boundaries across Anoneurx projects.",
-  },
-  {
-    path: "/contributions/security",
-    title: "Security Policy — Anoneurx",
-    description: "Vulnerability reporting, disclosures and security practices at Anoneurx.",
-  },
-  {
-    path: "/contributions/code-of-conduct",
-    title: "Code of Conduct — Anoneurx",
-    description: "Community guidelines and code of conduct for all Anoneurx spaces.",
-  },
-  {
-    path: "/contributions/rewards",
-    title: "Contributor Rewards — Anoneurx",
-    description: "Grants, bounties and swag for top Anoneurx contributors.",
   },
   {
     path: "/artificial-intelligence",
@@ -1278,48 +976,6 @@ for (const [legacyId, canonicalId] of Object.entries(legacyProblemAliases)) {
 }
 
 
-// `/opensource/:id` and `/opensource/:id/:subPage` are dynamic routes in the
-// SPA, but on static hosting they must exist as real files — otherwise GitHub
-// Pages answers 404 before the client router can pick them up.
-const OPEN_SOURCE_PROJECTS = [
-  { id: "blackwall", name: "Black Wall OS" },
-  { id: "authenticator", name: "Authenticator" },
-  { id: "lynx", name: "LYNX" },
-];
-const PROJECT_SUBPAGES = [
-  ["features", "Features", "Capabilities and technical highlights"],
-  ["download", "Download", "Releases, artefacts and install instructions"],
-  ["demo", "Demo", "A guided walkthrough of the interface"],
-  ["changelog", "Changelog", "Release history and version notes"],
-  ["roadmap", "Roadmap", "What ships next"],
-  ["faq", "FAQ", "Frequently asked questions"],
-  ["security", "Security", "Disclosure policy and threat model"],
-  ["privacy", "Privacy Policy", "Data practices"],
-  ["contributors", "Contributors", "Maintainers, contributors and testers"],
-];
-for (const project of OPEN_SOURCE_PROJECTS) {
-  const projectOgImageMap = {
-    blackwall: "/og-images/opensource/projects/og-image-blackwall.jpg",
-    authenticator: "/og-images/opensource/projects/og-image-auth.jpg",
-    lynx: "/og-images/opensource/projects/og-image-lynx.jpg",
-  };
-
-  routes.push({
-    path: `/opensource/${project.id}`,
-    title: `${project.name} — Anoneurx Open Source Project`,
-    description: `README, activity, maintainers and releases for ${project.name}, an Anoneurx open source project.`,
-    ogImage: projectOgImageMap[project.id] ?? undefined,
-  });
-  for (const [subPath, subTitle, subBlurb] of PROJECT_SUBPAGES) {
-    routes.push({
-      path: `/opensource/${project.id}/${subPath}`,
-      title: `${subTitle} — ${project.name}`,
-      description: `${subBlurb} for ${project.name}, an Anoneurx open source project.`,
-      ogImage: projectOgImageMap[project.id] ?? undefined,
-    });
-  }
-}
-
 /**
  * Builds the head section with custom SEO tags. Adds light/dark theme-color
  * (F-03) and uses the route's ogImage when supplied (F-02).
@@ -1524,6 +1180,30 @@ let count = 0;
 
   await browser.close();
   preview.kill();
+
+  // Pages that moved to opensource., university. and blackwall.anoneurx.com keep their old addresses
+  // as small redirect pages. Search engines treat an instant refresh as a permanent redirect.
+  const moved = JSON.parse(readFileSync(resolve(__dirname, "moved-pages.json"), "utf-8"));
+  for (const [oldPath, target] of Object.entries(moved)) {
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>This page has moved</title>
+  <link rel="canonical" href="${target}" />
+  <script>location.replace(${JSON.stringify(target)} + location.search + location.hash);</script>
+  <meta http-equiv="refresh" content="0; url=${target}" />
+</head>
+<body><p>This page has moved to <a href="${target}">${target}</a>.</p></body>
+</html>
+`;
+    for (const base of ["en-us", ""]) {
+      const file = resolve(dist, base, oldPath.slice(1));
+      mkdirSync(file, { recursive: true });
+      writeFileSync(resolve(file, "index.html"), html, "utf-8");
+      writeFileSync(`${file}.html`, html, "utf-8");
+    }
+  }
 
   console.log(`✓ Prerendered ${count} public routes with server-rendered body content!`);
 })().catch((err) => {

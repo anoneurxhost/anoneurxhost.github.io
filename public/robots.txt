@@ -11,20 +11,11 @@ Allow: /en-us/hackathon/verify
 Allow: /en-us/careers/hackathon/verify
 Allow: /en-us/careers/join-dev-team/verify
 Allow: /en-us/careers/other-opportunities/verify
-Allow: /en-us/intern
-Allow: /en-us/intern/
 Allow: /en-us/people
 Allow: /en-us/careers
 Allow: /en-us/research
 Allow: /en-us/read/
 Allow: /en-us/blogs
-Allow: /en-us/opensource
-Allow: /en-us/opensource/
-Allow: /en-us/blackwall
-Allow: /en-us/blackwall/
-Allow: /en-us/university
-Allow: /en-us/courses
-Allow: /en-us/faculty
 Allow: /en-us/lab
 Allow: /en-us/astra
 Allow: /en-us/astra/
@@ -38,7 +29,6 @@ Disallow: /en-us/dashboard
 Disallow: /en-us/dashboard/
 Disallow: /en-us/portal
 Disallow: /en-us/portal/
-Disallow: /en-us/blackwall/login
 Disallow: /en-us/careers/internships/apply
 Disallow: /en-us/careers/hackathon/apply
 Disallow: /en-us/careers/join-dev-team/apply
@@ -56,10 +46,6 @@ Allow: /
 
 # Sitemap
 Sitemap: https://anoneurx.com/sitemap.xml
-Sitemap: https://anoneurx.com/opensource/sitemap.xml
-Sitemap: https://anoneurx.com/opensource/lynx/sitemap.xml
-Sitemap: https://anoneurx.com/blackwall/sitemap.xml
-Sitemap: https://anoneurx.com/university/sitemap.xml
 Sitemap: https://anoneurx.com/lab/sitemap.xml
 Sitemap: https://anoneurx.com/blacklink/sitemap.xml
 Sitemap: https://anoneurx.com/astra/sitemap.xml
