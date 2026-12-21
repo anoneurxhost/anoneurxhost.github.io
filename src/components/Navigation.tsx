@@ -31,8 +31,11 @@ const Navigation = () => {
 
   const navItems = [
     { name: "Black Wall", path: "/blackwall" },
-    { name: "University", path: "/university" },
     { name: "Black Link", path: "/blacklink" },
+    { name: "Aegis", path: "/aegis" },
+    { name: "University", path: "/university" },
+    { name: "Research", path: "/research" },
+    { name: "Careers", path: "/careers" },
   ];
 
   const pageOrder = navItems.map(item => item.path);
@@ -93,7 +96,7 @@ const Navigation = () => {
               key={item.name}
               to={item.path}
               aria-current={isActive(item.path) ? "page" : undefined}
-              className={`relative px-6 py-3 text-sm font-semibold transition-all duration-300 rounded-xl ${isActive(item.path)
+              className={`relative px-3 xl:px-5 py-3 text-sm font-semibold transition-all duration-300 rounded-xl ${isActive(item.path)
                   ? "text-white shadow-lg"
                   : "text-white/90 hover:text-white hover:shadow-lg"
                 } group`}

@@ -5,42 +5,56 @@ import { openCookieSettings } from "@/lib/cookieConsent";
 const Footer = () => {
   const activeLinks = [
     {
-      title: "Quick Links",
+      title: "Products",
       links: [
-        { name: "Career Hub", path: "/careers" },
-        { name: "Interns", path: "/intern" },
-        { name: "Collaboration", path: "/collaboration" },
+        { name: "Black Wall", path: "/blackwall" },
         { name: "Black Link", path: "/blacklink" },
-        // { name: "Verify Credentials", path: "/verify" },
+        { name: "Aegis", path: "/aegis" },
+        { name: "ASTRA", path: "/astra" },
+        { name: "Open Source", path: "/opensource" },
+      ]
+    },
+    {
+      title: "Research",
+      links: [
+        { name: "Research", path: "/research" },
+        { name: "Lab", path: "/lab" },
+        { name: "Benchmarks", path: "/benchmark" },
+        { name: "University", path: "/university" },
+        { name: "Professors", path: "/faculty" },
       ]
     },
     {
       title: "Technologies",
       links: [
-        // { name: "Robotics", path: "/robotics-systems" },
-        { name: "Blockchain", path: "/blockchain-systems" },
-        { name: "Operating Systems", path: "/operating-systems" },
         { name: "Artificial Intelligence", path: "/artificial-intelligence" },
-      ]
-    },
-    {
-      title: "Education",
-      links: [
-        { name: "University", path: "/university" },
-        { name: "Research", path: "/research" },
-        { name: "Professors", path: "/faculty" },
-        // { name: "Courses", path: "/courses" },
+        { name: "Operating Systems", path: "/operating-systems" },
+        { name: "Robotics", path: "/robotics-systems" },
+        { name: "Blockchain", path: "/blockchain-systems" },
+        { name: "Web Development", path: "/web-development" },
       ]
     },
     {
       title: "Company",
       links: [
-        // { name: "About Us", path: "/about" },
+        { name: "About", path: "/about" },
         { name: "People", path: "/people" },
-        { name: "Our Blogs", path: "/blogs" },
-        { name: "Open Source", path: "/opensource" },
+        { name: "Careers", path: "/careers" },
+        { name: "Interns", path: "/intern" },
+        { name: "Collaboration", path: "/collaboration" },
+        { name: "Blog", path: "/blogs" },
       ]
-    }
+    },
+    {
+      title: "Help",
+      links: [
+        { name: "Documentation", path: "/docs" },
+        { name: "Support", path: "/support" },
+        { name: "Feedback", path: "/reportbug" },
+        { name: "Verify credentials", path: "/verify" },
+        { name: "Contact", path: "/contact" },
+      ]
+    },
   ];
 
   return (
@@ -50,7 +64,7 @@ const Footer = () => {
           <BrandSection />
 
           {/* Links Grid */}
-          <div className="flex-2 grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-10 lg:gap-x-12">
+          <div className="flex-2 grid grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-x-8 gap-y-10 lg:gap-x-12">
             {activeLinks.map((section, idx) => (
               <div key={idx} className="space-y-4">
                 <h4 className="text-sm font-semibold text-white tracking-widest uppercase">

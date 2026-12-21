@@ -11,7 +11,7 @@ export const Home: React.FC = () => {
     "@type": "Organization",
     name: "Anoneurx",
     url: "https://anoneurx.com",
-    logo: "https://anoneurx.com/assets/logo.jpeg",
+    logo: "https://anoneurx.com/logo.png",
     description:
       "Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research.",
     sameAs: [

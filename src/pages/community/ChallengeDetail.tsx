@@ -105,7 +105,7 @@ const ChallengeDetail = () => {
         <div className="min-h-screen flex items-center justify-center">
           <div className="text-center">
             <h1 className="text-4xl font-bold text-white mb-4">Challenge Not Found</h1>
-            <Link to="/dev-team">
+            <Link to="/people">
               <Button>Back to Dev Team</Button>
             </Link>
           </div>
@@ -136,7 +136,7 @@ const ChallengeDetail = () => {
     <PageTransition>
       <div className="min-h-screen">
         <div className="container-responsive py-16">
-          <Link to="/dev-team" className="text-blue-400 hover:text-blue-300 mb-8 inline-block">
+          <Link to="/people" className="text-blue-400 hover:text-blue-300 mb-8 inline-block">
             ← Back to Challenges
           </Link>
 

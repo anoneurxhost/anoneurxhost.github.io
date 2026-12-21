@@ -170,7 +170,7 @@ function App() {
                 <Route path="events/*" element={<ToSite under="/opensource" />} />
                 <Route path="contributors" element={<Navigate to="/opensource/contributors" replace />} />
                 <Route path="contributers" element={<Navigate to="/opensource/contributors" replace />} />
-                <Route path="portfolio" element={<Navigate to="/" replace />} />
+                <Route path="portfolio" element={<Navigate to="/opensource/projects" replace />} />
                 <Route path="community" element={<Navigate to="/opensource/community" replace />} />
                 <Route path="community/events" element={<Navigate to="/opensource/events" replace />} />
                 <Route path="community/events/*" element={<ToSite under="/opensource" from="/community" />} />

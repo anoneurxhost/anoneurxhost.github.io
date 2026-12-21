@@ -78,7 +78,7 @@ const map: Record<string, Entry> = {
         "@type": "Organization",
         name: "Anoneurx",
         url: SITE,
-        logo: `${SITE}/assets/logo.jpeg`,
+        logo: `${SITE}/logo.png`,
         sameAs: [],
       },
       {

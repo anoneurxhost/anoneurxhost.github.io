@@ -256,5 +256,22 @@
   "/lab/problems/anxroK3FWT": "https://lab.anoneurx.com/problems/anxrok3fwt",
   "/lab/problems/anxcsV9LXP": "https://lab.anoneurx.com/problems/anxcsv9lxp",
   "/checkout": "https://magic.anoneurx.com/",
-  "/payment": "https://magic.anoneurx.com/"
+  "/payment": "https://magic.anoneurx.com/",
+  "/portfolio": "https://opensource.anoneurx.com/projects",
+  "/team": "https://anoneurx.com/en-us/people",
+  "/dev-team": "https://anoneurx.com/en-us/people",
+  "/our-dev-team": "https://anoneurx.com/en-us/people",
+  "/people/muhammadqasim": "https://anoneurx.com/en-us/ceo",
+  "/sponcers": "https://opensource.anoneurx.com/sponsors",
+  "/contributers": "https://opensource.anoneurx.com/contributors",
+  "/contributions": "https://opensource.anoneurx.com/contribute",
+  "/dashboard": "https://dashboards.anoneurx.com/",
+  "/portal": "https://dashboards.anoneurx.com/portal",
+  "/blacklink/dashboard": "https://blacklink.anoneurx.com/",
+  "/careers/submissions": "https://careers.anoneurx.com/submissions",
+  "/careers/join-dev-team/apply": "https://careers.anoneurx.com/join-dev-team/apply",
+  "/careers/hackathon/apply": "https://careers.anoneurx.com/hackathon/apply",
+  "/internships/apply": "https://careers.anoneurx.com/internships/apply",
+  "/opportunities/apply": "https://careers.anoneurx.com/opportunities/apply",
+  "/lab/black-wall": "https://lab.anoneurx.com/problems"
 }

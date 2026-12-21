@@ -41,7 +41,7 @@ const RoboticsSystems = () => (
             </p>
             <div className="flex gap-3 flex-wrap">
               <Button asChild className="bg-primary hover:bg-primary/90"><Link to="/contact">Get a Quote <ArrowRight className="w-4 h-4 ml-1.5" /></Link></Button>
-              <Button asChild variant="outline" className="border-white/15 text-white hover:bg-white/5"><Link to="/portfolio">View Projects</Link></Button>
+              <Button asChild variant="outline" className="border-white/15 text-white hover:bg-white/5"><Link to="/opensource/projects">View Projects</Link></Button>
             </div>
           </motion.div>
           <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.2 }} className="relative">

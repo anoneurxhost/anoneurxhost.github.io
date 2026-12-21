@@ -28,9 +28,6 @@ const PublicLayout = () => {
     "/robotics-systems": { desktop: images.universal, mobile: images.universalMobile },
     "/space-projects": { desktop: images.universal, mobile: images.universalMobile },
     "/web-development": { desktop: images.universal, mobile: images.universalMobile },
-    "/portfolio": { desktop: images.universal, mobile: images.universalMobile },
-    "/dev-lab": { desktop: images.universal, mobile: images.universalMobile },
-    "/dev-team": { desktop: images.universal, mobile: images.universalMobile },
   };
 
   // Get current background

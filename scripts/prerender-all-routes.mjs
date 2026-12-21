@@ -86,7 +86,7 @@ const routes = [
         "@type": "Organization",
         name: "Anoneurx",
         url: SITE,
-        logo: `${SITE}/assets/logo.png`,
+        logo: `${SITE}/logo.png`,
       },
       {
         "@context": "https://schema.org",
@@ -362,7 +362,7 @@ const buildHead = (title, description, canonicalUrl, ogImageUrl, jsonLd) => {
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 
-  <link rel="icon" type="image/png" href="/assets/logo.png" />
+  <link rel="icon" type="image/png" href="/logo.png" />
 
   ${jsonLd.map((ld) => `<script type="application/ld+json">${JSON.stringify(ld)}</script>`).join("\n  ")}
 
@@ -498,7 +498,7 @@ let count = 0;
   await browser.close();
   preview.kill();
 
-  // Pages that moved to their own anoneurx.com subdomains keep their old addresses
+  // Pages that moved, mostly to their own anoneurx.com subdomains, keep their old addresses
   // as small redirect pages. Search engines treat an instant refresh as a permanent redirect.
   const moved = JSON.parse(readFileSync(resolve(__dirname, "moved-pages.json"), "utf-8"));
   for (const [oldPath, target] of Object.entries(moved)) {
