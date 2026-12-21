@@ -9,9 +9,7 @@ import ExternalRedirect from './components/ExternalRedirect';
 import { AUTH_URL, signInUrl } from './lib/authHandoff';
 import { NavigationProvider } from './contexts/NavigationContext';
 import { AuthProvider } from './contexts/AuthContext';
-import RequireAuth from './components/RequireAuth';
 import CookieConsent from './components/cookies/CookieConsent';
-import { legacyProblemIds } from './pages/lab/data';
 
 const DASHBOARD_URL = (import.meta.env.VITE_BLACKLINK_DASHBOARD_URL as string | undefined) ?? 'https://blacklink.anoneurx.com/';
 /** /auth, /login and /signup -> auth.anoneurx.com */
@@ -47,7 +45,7 @@ const ToDashboards = ({ keep = '' }: { keep?: string }) => {
 };
 
 /**
- * Open source, university, Black Wall, docs, support and feedback pages have their own sites. Sends an old address to the
+ * Most sections have their own site (see lib/site.ts). Sends an old address to the
  * same page there: /blackwall/features -> blackwall.anoneurx.com/features. `under` and `from`
  * rewrite the start of the path first: /events/past -> /opensource/events/past.
  */
@@ -64,12 +62,6 @@ const ToSite = ({ under = '', from = '' }: { under?: string; from?: string }) =>
   );
 };
 
-/** Legacy paper URLs (/read-paper/:id, /research/read/:id) → canonical /read/:id */
-const LegacyPaperRedirect = () => {
-  const { id } = useParams();
-  return <Navigate to={`/read/${id}`} replace />;
-};
-
 /** Legacy /team/... profile URLs → canonical /people/... */
 const LegacyTeamMemberRedirect = () => {
   const { dept, name } = useParams();
@@ -78,47 +70,20 @@ const LegacyTeamMemberRedirect = () => {
   return <Navigate to="/people" replace />;
 };
 
-/** Legacy problem IDs (anx-rp-001, anxroN8CVD, ...) → canonical lowercase IDs */
-const LabProblemRoute = () => {
-  const { id } = useParams();
-  const canonical = id ? legacyProblemIds[id] : undefined;
-  if (canonical) return <Navigate to={`/lab/problems/${canonical}`} replace />;
-  return <LabProblemDetail />;
-};
-
 // Layouts (keep static - they wrap everything)
 import PublicLayout from './layouts/PublicLayout';
-import BenchmarkRouteLayout from './layouts/BenchmarkRouteLayout';
 
 // Lazy-loaded Public Pages
 import Index from './pages/marketing/Index';
 const About = React.lazy(() => import('./pages/marketing/About'));
-
-const Collaboration = React.lazy(() => import('./pages/collaboration/Collaboration'));
-const CollaborationForm = React.lazy(() => import('./pages/collaboration/CollaborationForm'));
-
-const CareerHub = React.lazy(() => import('./pages/career/CareerHub'));
-const JoinUs = React.lazy(() => import('./pages/career/JoinUs'));
-const BlogsAll = React.lazy(() => import('./pages/blogs/BlogsAll'));
-const ReadBlog = React.lazy(() => import('./pages/blogs/ReadBlog'));
-const Research = React.lazy(() => import('./pages/research/Research'));
-const ReadPaper = React.lazy(() => import('./pages/research/ReadPaper'));
-const ViewInJournal = React.lazy(() => import('./pages/research/ViewInJournal'));
 const Contact = React.lazy(() => import('./pages/marketing/Contact'));
 const Team = React.lazy(() => import('./pages/community/Team'));
 const TeamPortfolio = React.lazy(() => import('./pages/community/TeamPortfolio'));
-const OurBlogs = React.lazy(() => import('./pages/blogs/OurBlogs'));
-const Internships = React.lazy(() => import('./pages/career/Internships'));
-const InternshipApply = React.lazy(() => import('./pages/career/InternshipApply'));
-// Marketing pages
-const PartnershipInquiry = React.lazy(() => import('./pages/collaboration/PartnershipInquiry'));
-const InvestmentOpportunities = React.lazy(() => import('./pages/marketing/InvestmentOpportunities'));
 const Arcadeum = React.lazy(() => import('./pages/community/Arcadeum'));
 const ArtificialIntelligence = React.lazy(() => import('./pages/marketing/ArtificialIntelligence'));
 const RoboticsSystems = React.lazy(() => import('./pages/marketing/RoboticsSystems'));
 const SpaceProjects = React.lazy(() => import('./pages/projects/SpaceProjects'));
 const WebDevelopment = React.lazy(() => import('./pages/marketing/WebDevelopment'));
-const ProtectedInternshipApply = React.lazy(() => import('./pages/career/ProtectedInternshipApply'));
 const Verify = React.lazy(() => import('./pages/verify/Verify'));
 const BlockchainSystems = React.lazy(() => import('./pages/marketing/BlockchainSystems'));
 const OperatingSystems = React.lazy(() => import('./pages/marketing/OperatingSystems'));
@@ -126,53 +91,14 @@ const PrivacyPolicy = React.lazy(() => import('./pages/legal/PrivacyPolicy'));
 const TermsOfService = React.lazy(() => import('./pages/legal/TermsOfService'));
 const Cookies = React.lazy(() => import('./pages/legal/Cookies'));
 const ProductPolicy = React.lazy(() => import('./pages/legal/ProductPolicy'));
-const SubmittedProjects = React.lazy(() => import('./pages/projects/SubmittedProjects'));
 
 const CEOProfile = React.lazy(() => import('./pages/marketing/CEO'));
-
-// ASTRA — Anoneurx Lab self-learning AI research project
-const AegisHome = React.lazy(() => import('./pages/aegis/AegisHome'));
-const AegisAboutPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisAboutPage })));
-const AegisHowItWorksPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisHowItWorksPage })));
-const AegisTrustPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisTrustPage })));
-const AegisFaqPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisFaqPage })));
-const AegisEarlyAccessPage = React.lazy(() => import('./pages/aegis/AegisPages').then((m) => ({ default: m.AegisEarlyAccessPage })));
-const AstraLayout = React.lazy(() => import('./pages/astra/AstraLayout'));
-const AstraHome = React.lazy(() => import('./pages/astra/AstraHome'));
-const AstraWhatIsPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.WhatIsPage })));
-const AstraLearningLoopPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.LearningLoopPage })));
-const AstraScalePage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ScalePage })));
-const AstraArchitecturePage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ArchitecturePage })));
-const AstraSelfLearningPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.SelfLearningPage })));
-const AstraMemoryPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.MemoryPage })));
-const AstraResearchPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ResearchPage })));
-const AstraStatusPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.StatusPage })));
-const AstraLogPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.LogPage })));
-const AstraRoadmapPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.RoadmapPage })));
-const AstraPhilosophyPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.PhilosophyPage })));
-const AstraLabPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.LabPage })));
-const AstraContributePage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ContributePage })));
-const LynxBenchmarks = React.lazy(() => import('./pages/benchmark/LynxBenchmarks'));
-const BenchmarkHub = React.lazy(() => import('./pages/benchmark/BenchmarkHub'));
 const CommunityLeaderboard = React.lazy(() => import('./pages/community/Leaderboard'));
 const CommunityForums = React.lazy(() => import('./pages/community/Forums'));
 const DiscussionCategory = React.lazy(() => import('./pages/community/DiscussionCategory'));
 const MentorshipApply = React.lazy(() => import('./pages/community/MentorshipApply'));
 
 const Notes = React.lazy(() => import('./pages/notes/Notes'));
-const Pay = React.lazy(() => import('./pages/payment/Pay'));
-
-// New Pages
-const OtherOpportunities = React.lazy(() => import('./pages/career/OtherOpportunities'));
-const Fellowships = React.lazy(() => import('./pages/opportunities/Fellowships'));
-const ResearchGrants = React.lazy(() => import('./pages/opportunities/ResearchGrants'));
-const TechPartnerships = React.lazy(() => import('./pages/opportunities/TechPartnerships'));
-const StartupIncubation = React.lazy(() => import('./pages/opportunities/StartupIncubation'));
-const GlobalExchange = React.lazy(() => import('./pages/opportunities/GlobalExchange'));
-const StrategicKPIs = React.lazy(() => import('./pages/research/StrategicKPIs'));
-const Hackathon = React.lazy(() => import('./pages/hackathon/Hackathon'));
-const HackathonEnroll = React.lazy(() => import('./pages/hackathon/HackathonEnroll'));
-const OtherOpportunitiesApply = React.lazy(() => import('./pages/opportunities/OtherOpportunitiesApply'));
 
 // Anoneurx Connect — public site
 const ConnectSiteLayout = React.lazy(() => import('./pages/connect/ConnectSiteLayout'));
@@ -185,35 +111,6 @@ const ConnectDocs = React.lazy(() => import('./pages/connect/ConnectDocs'));
 const ConnectPricing = React.lazy(() => import('./pages/connect/ConnectPricing'));
 const ConnectStatus = React.lazy(() => import('./pages/connect/ConnectStatus'));
 const ConnectChangelog = React.lazy(() => import('./pages/connect/ConnectChangelog'));
-
-
-// Career Pages
-const CareersHackathon = React.lazy(() => import('./pages/careers/Hackathon'));
-const CareersHackathonApply = React.lazy(() => import('./pages/careers/HackathonApply'));
-const CareersJoinDevTeam = React.lazy(() => import('./pages/careers/JoinDevTeam'));
-const CareersJoinDevTeamApply = React.lazy(() => import('./pages/careers/JoinDevTeamApply'));
-
-// Lab module
-const LabLayout = React.lazy(() => import('./pages/lab/LabLayout'));
-const LabHome = React.lazy(() => import('./pages/lab/LabHome'));
-const LabProblems = React.lazy(() => import('./pages/lab/LabProblems'));
-const LabProblemDetail = React.lazy(() => import('./pages/lab/LabProblemDetail'));
-const LabProjects = React.lazy(() => import('./pages/lab/LabProjects'));
-const LabProjectDetail = React.lazy(() => import('./pages/lab/LabProjectDetail'));
-const LabAreas = React.lazy(() => import('./pages/lab/LabAreas'));
-const LabAbout = React.lazy(() => import('./pages/lab/LabAbout'));
-const LabApply = React.lazy(() => import('./pages/lab/LabApply'));
-const LabPeople = React.lazy(() => import('./pages/lab/LabPeople'));
-const LabGuide = React.lazy(() => import('./pages/lab/LabGuide'));
-const LabFaq = React.lazy(() => import('./pages/lab/LabFaq'));
-const LabPolicies = React.lazy(() => import('./pages/lab/LabPolicies'));
-const LabPolicy = React.lazy(() => import('./pages/lab/LabPolicy'));
-const LabBlog = React.lazy(() => import('./pages/lab/LabBlog'));
-const LabBlogPost = React.lazy(() => import('./pages/lab/LabBlogPost'));
-const LabCareers = React.lazy(() => import('./pages/lab/LabCareers'));
-const LabPrograms = React.lazy(() => import('./pages/lab/LabPrograms'));
-const LabResources = React.lazy(() => import('./pages/lab/LabResources'));
-const LabTeams = React.lazy(() => import('./pages/lab/LabTeams'));
 const ChallengeDetail = React.lazy(() => import('./pages/community/ChallengeDetail'));
 
 // Dashboard Pages
@@ -233,8 +130,7 @@ function App() {
               <Route path="/" element={<PublicLayout />}>
                 <Route index element={<Index />} />
                 
-                {/* Open Source module */}
-                {/* Moved to their own sites (repos: anoneurx-opensource, -university, -blackwall, -docs, -support, -feedback) */}
+                {/* Moved to their own sites (one anoneurx-<site> repo each, see lib/site.ts) */}
                 <Route path="opensource/*" element={<ToSite />} />
                 <Route path="university/*" element={<ToSite />} />
                 <Route path="courses/*" element={<ToSite />} />
@@ -244,6 +140,29 @@ function App() {
                 <Route path="docs/*" element={<ToSite />} />
                 <Route path="support" element={<ToSite />} />
                 <Route path="reportbug/*" element={<ToSite />} />
+                <Route path="benchmark/*" element={<ToSite />} />
+                <Route path="careers/*" element={<ToSite />} />
+                <Route path="internships/*" element={<ToSite />} />
+                <Route path="internship-apply" element={<ToSite />} />
+                <Route path="hackathon/*" element={<ToSite />} />
+                <Route path="collaboration/*" element={<ToSite />} />
+                <Route path="opportunities/*" element={<ToSite />} />
+                <Route path="other-opportunities" element={<ToSite />} />
+                <Route path="partnership-inquiry" element={<ToSite />} />
+                <Route path="investment-opportunities" element={<ToSite />} />
+                <Route path="lab/*" element={<ToSite />} />
+                <Route path="research/*" element={<ToSite />} />
+                <Route path="read/*" element={<ToSite />} />
+                <Route path="read-paper/*" element={<ToSite />} />
+                <Route path="share/*" element={<ToSite />} />
+                <Route path="view-in-journal" element={<ToSite />} />
+                <Route path="strategic-kpis" element={<ToSite />} />
+                <Route path="blogs/*" element={<ToSite />} />
+                <Route path="blog/*" element={<ToSite />} />
+                <Route path="checkout/*" element={<ToSite />} />
+                <Route path="aegis/*" element={<ToSite />} />
+                <Route path="astra/*" element={<ToSite />} />
+                <Route path="payment" element={<Navigate to="/checkout" replace />} />
                 <Route path="about" element={<About />} />
                 <Route path="sponsors" element={<Navigate to="/opensource/sponsors" replace />} />
                 <Route path="sponcers" element={<Navigate to="/opensource/sponsors" replace />} />
@@ -261,38 +180,11 @@ function App() {
                 <Route path="community/forums/:categoryId" element={<DiscussionCategory />} />
                 <Route path="contributions/*" element={<ToSite under="/opensource" />} />
 
-                <Route path="careers/submissions" element={<SubmittedProjects />} />
-                <Route path="collaboration" element={<Collaboration />} />
-                <Route path="collaboration/form" element={<CollaborationForm />} />
-                <Route path="collaboration/form/:type" element={<RequireAuth><CollaborationForm /></RequireAuth>} />
                 <Route path="dev-team" element={<Navigate to="/people" replace />} />
-                <Route path="careers" element={<CareerHub />} />
-                <Route path="careers/hackathon" element={<CareersHackathon />} />
                 <Route path="careers/hackathon/verify" element={<Navigate to="/verify?mode=hackathon" replace />} />
-                <Route path="careers/hackathon/apply" element={<RequireAuth><CareersHackathonApply /></RequireAuth>} />
-                <Route path="careers/join-dev-team" element={<CareersJoinDevTeam />} />
                 <Route path="careers/join-dev-team/verify" element={<Navigate to="/verify?mode=dev-team" replace />} />
-                <Route path="careers/join-dev-team/apply" element={<RequireAuth><CareersJoinDevTeamApply /></RequireAuth>} />
                 <Route path="careers/other-opportunities/verify" element={<Navigate to="/verify?mode=other" replace />} />
-                <Route path="careers/join" element={<JoinUs />} />
-                <Route path="blogs/all" element={<BlogsAll />} />
-                <Route path="blog/:id" element={<ReadBlog />} />
-                <Route path="research" element={<Research />} />
-                <Route path="read/:id" element={<ReadPaper />} />
-                <Route path="read-paper/:id" element={<LegacyPaperRedirect />} />
-                <Route path="research/read/:id" element={<LegacyPaperRedirect />} />
-                <Route path="research/read-paper/:id" element={<LegacyPaperRedirect />} />
-                <Route path="share/paper/:id" element={<ReadPaper />} />
-                <Route path="share/read/:id" element={<ReadPaper />} />
-                <Route path="share/:id" element={<ReadPaper />} />
-                <Route path="view-in-journal" element={<ViewInJournal />} />
                 <Route path="contact" element={<Contact />} />
-                <Route path="aegis" element={<AegisHome />} />
-                <Route path="aegis/about" element={<AegisAboutPage />} />
-                <Route path="aegis/how-it-works" element={<AegisHowItWorksPage />} />
-                <Route path="aegis/trust" element={<AegisTrustPage />} />
-                <Route path="aegis/faq" element={<AegisFaqPage />} />
-                <Route path="aegis/early-access" element={<AegisEarlyAccessPage />} />
                 {/* Team → People rename (keep team routes as backwards-compatible aliases) */}
                 <Route path="people" element={<Team />} />
                 <Route path="people/muhammadqasim" element={<Navigate to="/ceo" replace />} />
@@ -307,46 +199,22 @@ function App() {
                 <Route path="verify" element={<Verify />} />
                 <Route path="intern/verify" element={<Navigate to="/verify?mode=internship" replace />} />
 
-                <Route path="blogs" element={<OurBlogs />} />
-                <Route path="blog" element={<Navigate to="/blogs" replace />} />
                 <Route path="our-dev-team" element={<Navigate to="/people" replace />} />
-                <Route path="internships" element={<Internships />} />
-                <Route path="careers/internships" element={<Internships />} />
-                <Route path="internships/apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
-                <Route path="careers/internships/apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
-                <Route path="careers/internship/apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
-                <Route path="internships/apply/:id" element={<RequireAuth><ProtectedInternshipApply /></RequireAuth>} />
-                <Route path="internship-apply" element={<RequireAuth><InternshipApply /></RequireAuth>} />
                 <Route path="internship-verify" element={<Navigate to="/verify?mode=internship" replace />} />
                 <Route path="auth" element={<ToAuth />} />
                 <Route path="login" element={<ToAuth mode="login" />} />
                 <Route path="signup" element={<ToAuth mode="signup" />} />
 
-                {/* Checkout (formerly /pay) */}
-                <Route path="payment" element={<Navigate to="/checkout" replace />} />
-                <Route path="checkout" element={<Pay />} />
                 <Route path="notes" element={<Notes />} />
                 <Route path="blackwall/login" element={<ToAuth />} />
                 
 
-                <Route path="partnership-inquiry" element={<PartnershipInquiry />} />
-                <Route path="investment-opportunities" element={<InvestmentOpportunities />} />
                 <Route path="arcadeum" element={<Arcadeum />} />
                 <Route path="artificial-intelligence" element={<ArtificialIntelligence />} />
                 <Route path="robotics-systems" element={<RoboticsSystems />} />
                 <Route path="space-projects" element={<SpaceProjects />} />
                 <Route path="web-development" element={<WebDevelopment />} />
-                <Route path="other-opportunities" element={<OtherOpportunities />} />
-                <Route path="opportunities/fellowships" element={<Fellowships />} />
-                <Route path="opportunities/research-grants" element={<ResearchGrants />} />
-                <Route path="opportunities/tech-partnerships" element={<TechPartnerships />} />
-                <Route path="opportunities/startup-incubation" element={<StartupIncubation />} />
-                <Route path="opportunities/global-exchange" element={<GlobalExchange />} />
-                <Route path="opportunities/apply" element={<RequireAuth><OtherOpportunitiesApply /></RequireAuth>} />
-                <Route path="strategic-kpis" element={<StrategicKPIs />} />
-                <Route path="hackathon" element={<Hackathon />} />
                 <Route path="hackathon/verify" element={<Navigate to="/verify?mode=hackathon" replace />} />
-                <Route path="hackathon/enroll" element={<HackathonEnroll />} />
 
                 <Route path="professors" element={<Navigate to="/faculty" replace />} />
                 <Route path="blockchain-systems" element={<BlockchainSystems />} />
@@ -359,64 +227,11 @@ function App() {
                 <Route path="terms/:product" element={<ProductPolicy kind="terms" />} />
                 <Route path="cookies/:product" element={<ProductPolicy kind="cookies" />} />
                 <Route path="challenge/:challengeId" element={<ChallengeDetail />} />
-
-                {/* Anoneurx Research Lab */}
-                <Route path="lab" element={<LabLayout />}>
-                  <Route index element={<LabHome />} />
-                  <Route path="problems" element={<LabProblems />} />
-                  <Route path="black-wall" element={<Navigate to="/lab/problems" replace />} />
-                  <Route path="problems/:id" element={<LabProblemRoute />} />
-                  <Route path="projects" element={<LabProjects />} />
-                  <Route path="projects/:slug" element={<LabProjectDetail />} />
-                  <Route path="areas" element={<LabAreas />} />
-                  <Route path="people" element={<LabPeople />} />
-                  <Route path="teams" element={<LabTeams />} />
-                  <Route path="blog" element={<LabBlog />} />
-                  <Route path="blog/:slug" element={<LabBlogPost />} />
-                  <Route path="careers" element={<LabCareers />} />
-                  <Route path="programs" element={<LabPrograms />} />
-                  <Route path="resources" element={<LabResources />} />
-                  <Route path="about" element={<LabAbout />} />
-                  <Route path="apply" element={<LabApply />} />
-                  <Route path="guide" element={<LabGuide />} />
-                  <Route path="faq" element={<LabFaq />} />
-                  <Route path="policies" element={<LabPolicies />} />
-                  <Route path="privacy" element={<LabPolicy slug="privacy" />} />
-                  <Route path="cookies" element={<LabPolicy slug="cookies" />} />
-                  <Route path="terms" element={<LabPolicy slug="terms" />} />
-                  <Route path="accessibility" element={<LabPolicy slug="accessibility" />} />
-                  <Route path="ethics" element={<LabPolicy slug="ethics" />} />
-                  <Route path="security" element={<LabPolicy slug="security" />} />
-                </Route>
-              </Route>
-
-              {/* Benchmark pages use a standalone shell without the public navigation/footer. */}
-              <Route path="/benchmark" element={<BenchmarkRouteLayout />}>
-                <Route index element={<BenchmarkHub />} />
-                <Route path="lynx" element={<LynxBenchmarks />} />
               </Route>
 
               {/* Dashboards and the participant portal live at dashboards.anoneurx.com (repo: anoneurx-dashboard) */}
               <Route path="/dashboard/*" element={<ToDashboards />} />
               <Route path="/portal/*" element={<ToDashboards keep="/portal" />} />
-
-                            {/* Anoneurx ASTRA — self-learning AI research lab site */}
-              <Route path="/astra" element={<AstraLayout />}>
-                <Route index element={<AstraHome />} />
-                <Route path="what-is" element={<AstraWhatIsPage />} />
-                <Route path="learning-loop" element={<AstraLearningLoopPage />} />
-                <Route path="scale" element={<AstraScalePage />} />
-                <Route path="architecture" element={<AstraArchitecturePage />} />
-                <Route path="self-learning" element={<AstraSelfLearningPage />} />
-                <Route path="memory" element={<AstraMemoryPage />} />
-                <Route path="research" element={<AstraResearchPage />} />
-                <Route path="status" element={<AstraStatusPage />} />
-                <Route path="log" element={<AstraLogPage />} />
-                <Route path="roadmap" element={<AstraRoadmapPage />} />
-                <Route path="philosophy" element={<AstraPhilosophyPage />} />
-                <Route path="lab" element={<AstraLabPage />} />
-                <Route path="contribute" element={<AstraContributePage />} />
-              </Route>
 
               {/* Anoneurx Connect — public site + Black Wall console */}
               <Route path="/blacklink/auth" element={<Navigate to="/auth?mode=blacklink" replace />} />

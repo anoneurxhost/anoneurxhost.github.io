@@ -1,51 +1,9 @@
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { BrandSection } from "@/components/BrandSection";
 import { openCookieSettings } from "@/lib/cookieConsent";
 
 const Footer = () => {
-  const location = useLocation();
-  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
-  const isLab = location.pathname.startsWith('/lab');
-
-  const labLinks = [
-    {
-      title: "Research",
-      links: [
-        { name: "Research Lab", path: "/lab" },
-        { name: "Open Problems", path: "/lab/problems" },
-        { name: "Research Areas", path: "/lab/areas" },
-        { name: "Projects", path: "/lab/projects" },
-      ]
-    },
-    {
-      title: "Participate",
-      links: [
-        { name: "Join the Lab", path: "/lab/apply" },
-        { name: "Research Guide", path: "/lab/guide" },
-        { name: "For Students", path: "/lab/apply" },
-        { name: "For Researchers", path: "/lab/areas" },
-        { name: "FAQ", path: "/lab/faq" },
-      ]
-    },
-    {
-      title: "Anoneurx",
-      links: [
-        { name: "About Anoneurx", path: "/about" },
-        { name: "Open Source", path: "/opensource" },
-        { name: "Black Wall", path: "/blackwall" },
-      ]
-    },
-    {
-      title: "Connect",
-      links: [
-        { name: "GitHub", path: "https://github.com/anoneurx" },
-        { name: "LinkedIn", path: "https://linkedin.com/company/anoneurx" },
-        { name: "Contact", path: "/contact" },
-      ]
-    }
-  ];
-
-  const globalLinks = [
+  const activeLinks = [
     {
       title: "Quick Links",
       links: [
@@ -85,50 +43,6 @@ const Footer = () => {
     }
   ];
 
-  const aegisLinks = [
-    {
-      title: "Aegis",
-      links: [
-        { name: "Overview", path: "/aegis" },
-        { name: "How it works", path: "/aegis/how-it-works" },
-        { name: "Early access", path: "/aegis/early-access" },
-      ]
-    },
-    {
-      title: "Trust",
-      links: [
-        { name: "Trust & privacy", path: "/aegis/trust" },
-        { name: "Report a vulnerability", path: "/aegis/trust" },
-        { name: "FAQ", path: "/aegis/faq" },
-      ]
-    },
-    {
-      title: "Company",
-      links: [
-        { name: "About Aegis", path: "/aegis/about" },
-        { name: "Anoneurx", path: "/" },
-        { name: "Contact", path: "/contact" },
-      ]
-    },
-    {
-      title: "Legal",
-      links: [
-        { name: "Privacy Policy", path: "/privacy/aegis" },
-        { name: "Terms", path: "/terms/aegis" },
-        { name: "Cookies", path: "/cookies/aegis" },
-      ]
-    }
-  ];
-
-  // Aegis has its own policies at /privacy/aegis, /terms/aegis and /cookies/aegis.
-  const policySuffix = isAegis ? "/aegis" : "";
-
-  const activeLinks = isAegis
-    ? aegisLinks
-    : isLab
-    ? labLinks
-    : globalLinks;
-
   return (
     <footer className="relative mt-20 border-t border-white/5 bg-black/40 backdrop-blur-md pt-16 pb-8">
       <div className="container-responsive">
@@ -166,9 +80,9 @@ const Footer = () => {
             <span className="font-brand">A N O N E U R X</span>. All rights reserved.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-            <Link to={`/privacy${policySuffix}`} className="text-gray-500 text-xs hover:text-white transition-colors">Privacy Policy</Link>
-            <Link to={`/terms${policySuffix}`} className="text-gray-500 text-xs hover:text-white transition-colors">Terms of Service</Link>
-            <Link to={`/cookies${policySuffix}`} className="text-gray-500 text-xs hover:text-white transition-colors">Cookies</Link>
+            <Link to="/privacy" className="text-gray-500 text-xs hover:text-white transition-colors">Privacy Policy</Link>
+            <Link to="/terms" className="text-gray-500 text-xs hover:text-white transition-colors">Terms of Service</Link>
+            <Link to="/cookies" className="text-gray-500 text-xs hover:text-white transition-colors">Cookies</Link>
             <button type="button" onClick={openCookieSettings} className="text-gray-500 text-xs hover:text-white transition-colors">Cookie settings</button>
             <Link to="/support" className="text-gray-500 text-xs hover:text-white transition-colors">Support</Link>
           </div>

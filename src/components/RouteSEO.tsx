@@ -1,9 +1,6 @@
 import { useLocation, matchPath } from "react-router-dom";
 import { POLICY_TITLES, PRODUCT_POLICY_META, isPolicyProduct } from "@/pages/legal/products/meta";
 import SEO from "./SEO";
-import detailedResearchData from "@/data/detailedResearchData.json";
-import jsonResearchPapers from "@/data/researchPapers.json";
-import { shortIdSlug } from "@/lib/utils";
 import { canonicalUrl } from "@/lib/site";
 
 /**
@@ -24,88 +21,6 @@ type Entry = {
   /** Overrides the canonical/og:url path (used by /share/* aliases). */
   canonicalPath?: string;
   noindex?: boolean;
-};
-
-/** Research paper metadata used to build unique /read and /share head tags. */
-type PaperMeta = {
-  slug: string;
-  title: string;
-  abstract: string;
-  authors: string[];
-  category?: string;
-  date?: string;
-  journal?: string;
-  doi?: string;
-};
-
-const allPapers: PaperMeta[] = [
-  ...((detailedResearchData as any).papers || []),
-  ...((jsonResearchPapers as any[]) || []),
-].map((p: any) => ({
-  slug: String(p.paperId || shortIdSlug(p.id)).toLowerCase(),
-  title: String(p.title || ""),
-  abstract: String(p.abstract || ""),
-  authors: Array.isArray(p.authors) ? p.authors : [],
-  category: p.category,
-  date: p.date || p.publishDate,
-  journal: p.journal,
-  doi: p.doi,
-  id: String(p.id ?? ""),
-})) as PaperMeta[];
-
-const findPaper = (id?: string): PaperMeta | undefined => {
-  if (!id) return undefined;
-  const key = id.trim().toLowerCase();
-  return (
-    allPapers.find((p) => p.slug === key) ||
-    allPapers.find((p) => String((p as any).id).toLowerCase() === key)
-  );
-};
-
-const clamp = (s: string, n = 155) =>
-  s.length <= n ? s : `${s.slice(0, n - 1).trimEnd()}…`;
-
-const paperEntry = (id: string | undefined, canonicalPath: string): Entry => {
-  const paper = findPaper(id);
-  const readPath = paper ? `/read/${paper.slug}` : canonicalPath;
-  if (!paper) {
-    return {
-      title: `Research Paper — ${id ?? ""}`.trim(),
-      description:
-        "Read this paper from Anoneurx Research — abstract, methodology, results and references.",
-      type: "article",
-      canonicalPath,
-      jsonLd: [
-        ARTICLE(String(id), readPath),
-        BREADCRUMB([{ name: "Research", item: "/research" }, { name: "Read", item: readPath }]),
-      ],
-    };
-  }
-  const authors = paper.authors.slice(0, 3).join(", ");
-  return {
-    title: paper.title,
-    description: clamp(paper.abstract || `${paper.title} — Anoneurx Research paper by ${authors}.`),
-    type: "article",
-    canonicalPath: readPath,
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "ScholarlyArticle",
-        headline: paper.title,
-        abstract: clamp(paper.abstract, 400),
-        url: canonicalUrl(readPath),
-        datePublished: paper.date,
-        author: paper.authors.map((a) => ({ "@type": "Person", name: a })),
-        publisher: { "@type": "Organization", name: "Anoneurx", url: SITE },
-        isPartOf: paper.journal ? { "@type": "Periodical", name: paper.journal } : undefined,
-        identifier: paper.doi,
-      },
-      BREADCRUMB([
-        { name: "Research", item: "/research" },
-        { name: paper.title, item: readPath },
-      ]),
-    ],
-  };
 };
 
 
@@ -151,14 +66,6 @@ const PERSON = (name: string, path: string, jobTitle: string, department?: strin
   ...(department ? { memberOf: { "@type": "Organization", name: `Anoneurx ${department}` } } : {}),
 });
 
-const ARTICLE = (id: string, path: string) => ({
-  "@context": "https://schema.org",
-  "@type": "ScholarlyArticle",
-  headline: `Anoneurx Research Paper ${id}`,
-  url: canonicalUrl(path),
-  publisher: { "@type": "Organization", name: "Anoneurx", url: SITE },
-});
-
 // Exact-path map. For dynamic routes we fall back to pattern matching below.
 const map: Record<string, Entry> = {
   "/": {
@@ -193,72 +100,17 @@ const map: Record<string, Entry> = {
   "/blacklink/changelog": { title: "Changelog — Anoneurx Black Link", description: "Release notes for Anoneurx Black Link." },
   "/blacklink/auth": { title: "Black Link Authentication — Anoneurx", description: "Sign in to Anoneurx Black Link." },
   "/about": { title: "About Anoneurx", description: "Anoneurx is a global software company shipping operating systems, AI, cloud and open source infrastructure for developers." },
-  "/aegis": { title: "Aegis — AI Security", description: "Aegis is an AI security engineer: it finds bugs and vulnerabilities before you ship, blocks attacks as they happen, hardens your servers and proposes fixes your team can merge." },
-  "/aegis/about": { title: "About Aegis", description: "Why Anoneurx is building Aegis, an AI security engineer for apps and servers, and the principles it is built on." },
-  "/aegis/how-it-works": { title: "How Aegis works", description: "How Aegis connects to your code and servers, finds vulnerabilities, blocks attacks in production and proposes fixes." },
-  "/aegis/trust": { title: "Aegis Trust & Privacy", description: "How Aegis protects your code, data and servers: least-privilege access, encryption, human approval, audit logs and responsible disclosure." },
-  "/aegis/faq": { title: "Aegis FAQ", description: "Answers to common questions about Aegis: what it does, what it can access, and how fixes and blocking work." },
-  "/aegis/early-access": { title: "Aegis Early Access", description: "Request early access to Aegis, the AI security engineer for your apps and servers." },
   "/contact": { title: "Contact Anoneurx", description: "Get in touch with Anoneurx for partnerships, support, press or general enquiries." },
   "/people": { title: "Anoneurx Team — Engineers, Researchers & Designers", description: "Meet the engineers, researchers and designers of Anoneurx across every department." },
-  "/careers": { title: "Careers at Anoneurx", description: "Join Anoneurx — engineering, research, design and operations roles across our global teams." },
-  "/careers/join": { title: "Join Anoneurx", description: "Apply to open Anoneurx roles and become part of our global engineering team." },
-  "/careers/hackathon": { title: "Anoneurx Hackathon", description: "Compete in the Anoneurx Hackathon — global challenges, prizes and recruitment fast-track." },
-  "/careers/join-dev-team": { title: "Join the Anoneurx Dev Team", description: "Apply to join the core Anoneurx development team." },
-  "/careers/other-opportunities": { title: "Other Opportunities at Anoneurx", description: "Fellowships, grants and partnerships beyond full-time roles." },
-  "/internships": { title: "Anoneurx Internships", description: "Paid, remote-friendly internships across engineering, research, design and product." },
-  "/hackathon": { title: "Anoneurx Hackathon", description: "Register for the Anoneurx global hackathon and build something remarkable." },
   "/community/leaderboard": { title: "Community Leaderboard", description: "Top Anoneurx community contributors ranked by activity and impact." },
   "/community/mentorship": { title: "Mentorship Program", description: "Apply for the Anoneurx mentorship program and grow alongside experienced engineers." },
   "/community/forums": { title: "Community Forums", description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community." },
-  "/blogs": { title: "Anoneurx Blog", description: "Product updates, engineering deep-dives and community stories from Anoneurx." },
-  "/blogs/all": { title: "All Articles — Anoneurx Blog", description: "The full archive of Anoneurx blog posts across engineering, research and product." },
-  "/benchmark": { title: "Benchmarks — Anoneurx", description: "Reproducible benchmarks for Anoneurx systems, including LYNX search quality, latency, indexing and crawler performance.", image: "/og-images/og-image.png" },
-  "/benchmark/lynx": { title: "LYNX Benchmarks — Anoneurx", description: "Standardized benchmarks for LYNX search quality, API latency, index building, crawler throughput and hardware baselines.", image: "/og-images/og-image.png" },
-  "/research": {
-    title: "Anoneurx Research",
-    description: "Applied research from Anoneurx across AI, systems, distributed compute and security.",
-    image: "/og-images/research-og-image.png",
-  },
-  "/view-in-journal": { title: "Research Journal — Anoneurx", description: "Browse published Anoneurx research papers in journal format." },
-  "/strategic-kpis": { title: "Strategic KPIs — Anoneurx", description: "Anoneurx research strategy, milestones and KPIs." },
-  "/astra": {
-    title: "ASTRA — Self-Learning AI Research (Anoneurx Lab)",
-    description: "ASTRA is an Anoneurx Lab research project in self-learning AI — a model that records, reflects and improves from its own experience. 20B parameters today, architected for a 1T target. In development.",
-    jsonLd: {
-      "@context": "https://schema.org",
-      "@type": "ResearchProject",
-      name: "ASTRA",
-      alternateName: "Anoneurx Self-Teaching Research AI",
-      url: canonicalUrl("/astra"),
-      description: "An Anoneurx Lab research project exploring models that learn continuously from experience. Current research scale: 20B parameters. Long-term architectural target: 1T parameters.",
-      isPartOf: { "@type": "Organization", name: "Anoneurx Lab", url: canonicalUrl("/lab") },
-    },
-  },
-  "/astra/what-is": { title: "What is ASTRA? — Self-Learning AI Explained (Anoneurx Lab)", description: "What ASTRA is, what it is not, and the honest current state of this self-learning AI research project from Anoneurx Lab." },
-  "/astra/learning-loop": { title: "ASTRA Learning Loop — The Continual Learning Cycle (Anoneurx Lab)", description: "Perceive, reason, act, record, reflect, improve — the continual learning loop that lets ASTRA improve from real experience." },
-  "/astra/scale": { title: "ASTRA Model Scale — From 20B to 1T Parameters (Anoneurx Lab)", description: "ASTRA is built at 20B parameters and architected for a 1T long-term target — scale is stated honestly, no inflated claims." },
-  "/astra/architecture": { title: "ASTRA System Architecture — Reasoning, Memory and Tools (Anoneurx Lab)", description: "The reference architecture of ASTRA: interface, looping core, memory and tools built around a continual reasoning loop." },
-  "/astra/self-learning": { title: "ASTRA Self-Learning — Learning from Usage, Not Just Datasets (Anoneurx Lab)", description: "How ASTRA learns from usage — record, judge, update and consolidate — with guardrails, consent and no human retraining loop." },
-  "/astra/memory": { title: "ASTRA Memory Pipeline — Episodic, Semantic and Procedural (Anoneurx Lab)", description: "ASTRA's episodic, semantic and procedural memory pipeline — how experience becomes lasting, recallable capability." },
-  "/astra/research": { title: "ASTRA Open Research Modules — Eight AI Problems (Anoneurx Lab)", description: "The eight open research problems behind ASTRA: continual learning, task generation, memory, self-evaluation, skill compounding, alignment, efficiency and honest evaluation." },
-  "/astra/status": { title: "ASTRA Project Status — Current Research Phase (Anoneurx Lab)", description: "The current, transparent status of ASTRA — phase, scale, learning method and evaluation state, reported as-is with no smoothing." },
-  "/astra/log": { title: "ASTRA Development Log — Weekly AI Research Updates (Anoneurx Lab)", description: "ASTRA's development log — a running, honest record of what exists, what is active, and what does not." },
-  "/astra/roadmap": { title: "ASTRA Roadmap — From Foundations to a 1T Target (Anoneurx Lab)", description: "Phases, not promises — ASTRA's roadmap from foundations and memory to task generation, 100B and the 1T architectural target." },
-  "/astra/philosophy": { title: "ASTRA Principles — Honest, Consent-Based AI Development (Anoneurx Lab)", description: "Five principles ASTRA won't break: honesty, structural consent, capability before scale, transparency and safe self-improvement." },
-  "/astra/lab": { title: "Anoneurx Lab — Home of ASTRA AI Research (Anoneurx Lab)", description: "ASTRA is built inside the Anoneurx Lab — the research lab behind open problems in AI, cyber-physical security, robotics and systems." },
-  "/astra/contribute": { title: "Contribute to ASTRA — Open AI Research Roles (Anoneurx Lab)", description: "Contribute to ASTRA — open research problems, join the Anoneurx Lab, or review and critique the code and evaluation." },
-  "/checkout": { title: "Checkout — Anoneurx", description: "Securely complete your payment on Anoneurx." },
   "/artificial-intelligence": { title: "Artificial Intelligence — Anoneurx", description: "Anoneurx AI — research, applied models, edge inference and enterprise deployments." },
   "/robotics-systems": { title: "Robotics Systems — Anoneurx", description: "Robotics research and platforms from Anoneurx — perception, control and autonomy." },
   "/space-projects": { title: "Space Projects — Anoneurx", description: "Anoneurx space projects — satellite imagery, ground stations and edge compute in orbit." },
   "/web-development": { title: "Web Development — Anoneurx", description: "Anoneurx builds high-performance web applications, platforms and design systems." },
   "/blockchain-systems": { title: "Blockchain Systems — Anoneurx", description: "Anoneurx builds blockchain infrastructure and applied cryptography systems." },
   "/operating-systems": { title: "Operating Systems — Anoneurx", description: "Every operating system from Anoneurx — Black Wall, Black Wall Server and more." },
-  "/investment-opportunities": { title: "Investment Opportunities — Anoneurx", description: "Explore investment opportunities across the Anoneurx portfolio." },
-  "/partnership-inquiry": { title: "Partnership Inquiry — Anoneurx", description: "Submit a partnership inquiry to Anoneurx." },
-  "/collaboration": { title: "Collaborate with Anoneurx", description: "Research, product and enterprise collaboration with Anoneurx." },
-  "/collaboration/form": { title: "Collaboration Form — Anoneurx", description: "Start a collaboration with Anoneurx." },
   "/notes": { title: "Notes — Anoneurx", description: "Study notes, cheatsheets and reference material curated by Anoneurx." },
   "/arcadeum": { title: "Anoneurx Arcadeum", description: "Anoneurx Arcadeum — indie games, engines and creator tools." },
   "/privacy": { title: "Privacy Policy — Anoneurx", description: "How Anoneurx protects your data — the privacy policy in full." },
@@ -350,13 +202,6 @@ const map: Record<string, Entry> = {
 
 // Pattern-based fallbacks for dynamic routes
 const patterns: { pattern: string; build: (params: Record<string, string | undefined>) => Entry }[] = [
-  { pattern: "/blog/:id", build: (p) => ({ title: `Blog — ${p.id}`, description: "Read this article on the Anoneurx blog.", type: "article" }) },
-  { pattern: "/read/:id", build: (p) => paperEntry(p.id, `/read/${p.id}`) },
-  { pattern: "/read-paper/:id", build: (p) => paperEntry(p.id, `/read/${p.id}`) },
-  { pattern: "/research/read/:id", build: (p) => paperEntry(p.id, `/read/${p.id}`) },
-  { pattern: "/share/paper/:id", build: (p) => paperEntry(p.id, `/share/paper/${p.id}`) },
-  { pattern: "/share/read/:id", build: (p) => paperEntry(p.id, `/share/read/${p.id}`) },
-  { pattern: "/share/:paperId", build: (p) => paperEntry(p.paperId, `/share/${p.paperId}`) },
 
   { pattern: "/team/:name", build: (p) => ({ title: `${p.name} — Anoneurx Team`, description: `Team member profile: ${p.name}.` }) },
   { pattern: "/team/:dept/:name", build: (p) => ({ title: `${p.name} — Anoneurx ${p.dept}`, description: `${p.name} in the ${p.dept} team at Anoneurx.` }) },
@@ -440,7 +285,7 @@ const patterns: { pattern: string; build: (params: Record<string, string | undef
   },
 ];
 
-const NOINDEX_PREFIXES = ["/auth", "/login", "/signup", "/dashboard", "/blacklink/auth", "/blacklink/dashboard", "/share/"];
+const NOINDEX_PREFIXES = ["/auth", "/login", "/signup", "/dashboard", "/checkout/thanks", "/blacklink/auth", "/blacklink/dashboard", "/share/"];
 const isNoindexPath = (p: string) => NOINDEX_PREFIXES.some((x) => p === x || p.startsWith(x));
 
 const RouteSEO = () => {

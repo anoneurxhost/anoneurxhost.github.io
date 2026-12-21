@@ -28,20 +28,13 @@ const PublicLayout = () => {
     "/robotics-systems": { desktop: images.universal, mobile: images.universalMobile },
     "/space-projects": { desktop: images.universal, mobile: images.universalMobile },
     "/web-development": { desktop: images.universal, mobile: images.universalMobile },
-    "/internships": { desktop: images.universal, mobile: images.universalMobile },
     "/portfolio": { desktop: images.universal, mobile: images.universalMobile },
     "/dev-lab": { desktop: images.universal, mobile: images.universalMobile },
     "/dev-team": { desktop: images.universal, mobile: images.universalMobile },
   };
 
   // Get current background
-  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
-  const isLab = location.pathname.startsWith('/lab');
   const isAbout = location.pathname.startsWith('/about/');
-  const isResearch = location.pathname.startsWith('/research')
-    || location.pathname.startsWith('/read')
-    || location.pathname === '/view-in-journal'
-    || location.pathname === '/strategic-kpis';
 
   // Legal pages draw their own background in code (LegalBackground).
   const isLegal = /^\/(privacy|terms|cookies)(\/|$)/.test(location.pathname);
@@ -49,30 +42,20 @@ const PublicLayout = () => {
   // /contact draws its own full-page background.
   const currentBg = isLegal || location.pathname.replace(/\/+$/, '') === '/contact'
     ? null
-    : isLab
-    ? null
-    : isAegis
-    ? { desktop: images.aegis, mobile: images.aegis }
-    : isResearch
-    ? { desktop: images.research, mobile: images.research }
     : isAbout
     ? { desktop: images.fluidWaves, mobile: images.fluidWaves }
     : backgroundMap[location.pathname] || { desktop: images.universal, mobile: images.universalMobile };
 
 
   const isAuthPage = ['/auth', '/login', '/signup'].includes(location.pathname);
-  const isPaymentPage = location.pathname.startsWith('/payment');
   const isVerifyPage = location.pathname === '/intern/verify' || location.pathname === '/verify';
   const isProfilePage = location.pathname === '/ceo'
     || (location.pathname.startsWith('/people/') && location.pathname !== '/people')
-    || location.pathname.startsWith('/read/');
-  // The whole /lab section renders its own navigation and footer. Paths are
-  // compared without the trailing slash because the site serves "/lab/".
-  const labPath = location.pathname.replace(/\/+$/, '') || '/';
-  const isLabSection = labPath === '/lab' || labPath.startsWith('/lab/');
+;
+  const path = location.pathname.replace(/\/+$/, '') || '/';
   // The contact page is a full-bleed experience with its own home link.
-  const isContactPage = labPath === '/contact';
-  const hideNavAndFooter = isAuthPage || isPaymentPage || isProfilePage || isVerifyPage || isLabSection || isContactPage;
+  const isContactPage = path === '/contact';
+  const hideNavAndFooter = isAuthPage || isProfilePage || isVerifyPage || isContactPage;
 
   return (
     <div className="min-h-screen relative">

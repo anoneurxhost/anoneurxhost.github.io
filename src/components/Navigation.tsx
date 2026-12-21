@@ -29,28 +29,7 @@ const Navigation = () => {
 
   const toggleMobileMenu = () => setIsMobileMenuOpen(!isMobileMenuOpen);
 
-  // Updated nav items - removed Our Blogs and Our Dev Team, added Portfolio
-  const isAegis = /^\/aegis(\/|$)/.test(location.pathname);
-  const isResearch = /^\/(research|view-in-journal|strategic-kpis|read|collaboration)(\/|$)/.test(location.pathname);
-  const isLab = location.pathname.startsWith('/lab');
-
-  const navItems = isAegis ? [
-    { name: "Overview", path: "/aegis" },
-    { name: "How it works", path: "/aegis/how-it-works" },
-    { name: "Trust", path: "/aegis/trust" },
-    { name: "About", path: "/aegis/about" },
-    { name: "FAQ", path: "/aegis/faq" },
-  ] : isLab ? [
-    { name: "Home", path: "/lab" },
-    { name: "Problems", path: "/lab/problems" },
-    { name: "Projects", path: "/lab/projects" },
-    { name: "About", path: "/lab/about" },
-  ] : isResearch ? [
-    { name: "Research", path: "/research" },
-    { name: "View in Journal", path: "/view-in-journal" },
-    { name: "Strategic KPIs", path: "/strategic-kpis" },
-    { name: "Collaboration", path: "/collaboration" },
-  ] : [
+  const navItems = [
     { name: "Black Wall", path: "/blackwall" },
     { name: "University", path: "/university" },
     { name: "Black Link", path: "/blacklink" },
@@ -158,22 +137,13 @@ const Navigation = () => {
             </div>
           ) : (
             <>
-              {isAegis ? (
-                <Link
-                  to="/aegis/early-access"
-                  className="inline-flex h-10 items-center rounded-full bg-white px-5 text-sm font-semibold text-slate-950 transition-colors hover:bg-white/90"
-                >
-                  Early access
-                </Link>
-              ) : (
-                <Link
+              <Link
                   to="/auth?mode=login"
                   className="relative group text-white font-semibold px-4 py-2 rounded-lg transition-all duration-300"
                 >
                   Login
                   <span className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-0 h-0.5 bg-gradient-to-r from-fuchsia-600 to-blue-700 transition-all duration-300 group-hover:w-full"></span>
                 </Link>
-              )}
             </>
           )}
         </div>
@@ -239,18 +209,12 @@ const Navigation = () => {
               </div>
             ) : (
               <div className="pt-4 border-t border-white/10 space-y-3">
-                {isAegis ? (
-                  <Link to="/aegis/early-access" className="block" onClick={() => setIsMobileMenuOpen(false)}>
-                    <Button className="h-12 w-full rounded-xl bg-white font-bold text-slate-950 hover:bg-white/90">Early access</Button>
-                  </Link>
-                ) : (
-                  <Link to="/auth" className="block" onClick={() => setIsMobileMenuOpen(false)}>
+                <Link to="/auth" className="block" onClick={() => setIsMobileMenuOpen(false)}>
                     <Button className="w-full h-12 rounded-xl bg-white/10 text-white font-bold border border-white/10 active:scale-[0.98] transition-all relative group overflow-hidden">
                       <span className="relative z-10 text-white">Login</span>
                       <div className="absolute inset-0 bg-gradient-to-r from-blue-600/20 to-fuchsia-600/20 opacity-0 group-hover:opacity-100 transition-opacity" />
                     </Button>
                   </Link>
-                )}
               </div>
             )}
           </nav>

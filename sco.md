@@ -110,8 +110,8 @@ A comprehensive searchable overview of all routes, features, and search capabili
 - **Login** `/pay/login` - Banking auth
 
 ### Payment Checkout
-- **Checkout** `/checkout` - Payment checkout page
-- **Payment (legacy)** `/payment` → redirects to `/checkout`
+- **Checkout** `https://magic.anoneurx.com/` - Payment checkout page
+- **Payment (legacy)** `https://magic.anoneurx.com/` → redirects to `https://magic.anoneurx.com/`
 
 ---
 
@@ -123,7 +123,7 @@ A comprehensive searchable overview of all routes, features, and search capabili
 - **Course Detail** `https://university.anoneurx.com/courses/:courseId` - Individual course page
 - **Enroll** `https://university.anoneurx.com/courses/:courseId/enroll` - Course enrollment form
 - **Faculty** `https://university.anoneurx.com/faculty` - Faculty/Professors directory
-- **Professors** `/professors` → redirects to `https://university.anoneurx.com/faculty`
+- **Professors** `https://university.anoneurx.com/faculty` → redirects to `https://university.anoneurx.com/faculty`
 
 ### University Modules
 - **Open Source Module** `/university/opensource`
@@ -159,8 +159,8 @@ Visit documentation
 ## 🎓 INTERNSHIP PROGRAM
 
 ### Internship Pages
-- **Internships Listing** `/internships` - All internships
-- **Internships (careers)** `/careers/internships` - Career hub internships
+- **Internships Listing** `https://careers.anoneurx.com/internships` - All internships
+- **Internships (careers)** `https://careers.anoneurx.com/internships` - Career hub internships
 - **Apply** `/internships/apply` - Internship application (requires auth)
 - **Apply by ID** `/internships/apply/:id` - Specific internship application (requires auth)
 - **Apply (careers routes)** `/careers/internships/apply` & `/careers/internship/apply`
@@ -229,56 +229,56 @@ Visit documentation
 ## 💼 CAREERS & OPPORTUNITIES
 
 ### Career Hub
-- **Career Hub** `/careers` - Main careers page
-- **Join Us** `/careers/join` - Join our team
+- **Career Hub** `https://careers.anoneurx.com/` - Main careers page
+- **Join Us** `https://careers.anoneurx.com/join` - Join our team
 
 ### Hackathon
-- **Hackathon Listing** `/hackathon` - Hackathon overview
+- **Hackathon Listing** `https://careers.anoneurx.com/hackathon` - Hackathon overview
 - **Hackathon Verify** `/hackathon/verify` - Verify hackathon participation
-- **Hackathon Enroll** `/hackathon/enroll` - Enroll in hackathon
-- **Careers Hackathon** `/careers/hackathon` - Career track hackathon
+- **Hackathon Enroll** `https://careers.anoneurx.com/hackathon/enroll` - Enroll in hackathon
+- **Careers Hackathon** `https://careers.anoneurx.com/hackathon/events` - Career track hackathon
 - **Careers Hackathon Verify** `/careers/hackathon/verify`
 - **Careers Hackathon Apply** `/careers/hackathon/apply` (requires auth)
 
 ### Dev Team
-- **Join Dev Team** `/careers/join-dev-team` - Development team opportunities
+- **Join Dev Team** `https://careers.anoneurx.com/join-dev-team` - Development team opportunities
 - **Verify** `/careers/join-dev-team/verify` - Verify dev team status
 - **Apply** `/careers/join-dev-team/apply` (requires auth)
 
 ### Other Opportunities
-- **Opportunities** `/careers/other-opportunities`
+- **Opportunities** `https://careers.anoneurx.com/other-opportunities`
 - **Verify** `/careers/other-opportunities/verify`
-- **All Opportunities** `/other-opportunities`
+- **All Opportunities** `https://careers.anoneurx.com/other-opportunities`
 - **Apply** `/opportunities/apply` (requires auth)
 
 ### Specific Opportunities
-- **Fellowships** `/opportunities/fellowships` - Fellowship programs
-- **Research Grants** `/opportunities/research-grants` - Research grant opportunities
-- **Tech Partnerships** `/opportunities/tech-partnerships` - Partnership programs
-- **Startup Incubation** `/opportunities/startup-incubation` - Startup programs
-- **Global Exchange** `/opportunities/global-exchange` - Exchange programs
-- **Investment Opportunities** `/investment-opportunities` - Investment opportunities
-- **Partnership Inquiry** `/partnership-inquiry` - Partnership inquiries
+- **Fellowships** `https://careers.anoneurx.com/opportunities/fellowships` - Fellowship programs
+- **Research Grants** `https://careers.anoneurx.com/opportunities/research-grants` - Research grant opportunities
+- **Tech Partnerships** `https://careers.anoneurx.com/opportunities/tech-partnerships` - Partnership programs
+- **Startup Incubation** `https://careers.anoneurx.com/opportunities/startup-incubation` - Startup programs
+- **Global Exchange** `https://careers.anoneurx.com/opportunities/global-exchange` - Exchange programs
+- **Investment Opportunities** `https://careers.anoneurx.com/investment-opportunities` - Investment opportunities
+- **Partnership Inquiry** `https://careers.anoneurx.com/partnership-inquiry` - Partnership inquiries
 
 ---
 
 ## 📖 RESEARCH & CONTENT
 
 ### Research
-- **Research Hub** `/research` - Research overview
+- **Research Hub** `https://research.anoneurx.com/` - Research overview
 - **Read Paper** `/read/:id` - View research paper
 - **Read Paper (legacy)** `/read-paper/:id` & `/research/read/:id` → redirect to `/read/:id`
 - **Share Paper** `/share/paper/:id` & `/share/read/:id` & `/share/:id` → all to `/read/:id`
-- **View in Journal** `/view-in-journal`
-- **Strategic KPIs** `/strategic-kpis` - Strategic performance indicators
+- **View in Journal** `https://research.anoneurx.com/view-in-journal`
+- **Strategic KPIs** `https://research.anoneurx.com/strategic-kpis` - Strategic performance indicators
 
 ### Blogs
-- **All Blogs** `/blogs/all` - Blog listing
-- **Our Blogs** `/blogs` - Featured blogs
+- **All Blogs** `https://blogs.anoneurx.com/all` - Blog listing
+- **Our Blogs** `https://blogs.anoneurx.com/` - Featured blogs
 - **Read Blog** `/blog/:id` - Individual blog post
 
 ### Collaboration
-- **Collaboration** `/collaboration` - Collaboration overview
+- **Collaboration** `https://careers.anoneurx.com/collaboration` - Collaboration overview
 - **Collaboration Form** `/collaboration/form` - General form
 - **Collaboration Form (typed)** `/collaboration/form/:type` (requires auth)
 
@@ -315,16 +315,16 @@ Visit documentation
 - **Contact** `https://opensource.anoneurx.com/contact` - Open source contact
 
 ### Contributions Hub
-- **Contributions Rewards** `/contributions/rewards` - Contribution rewards
-- **How to Contribute** `/contributions/how-to-contribute` - Contribution guide
-- **Review Progress** `/contributions/review-progress` - Review pipeline
-- **Architecture** `/contributions/architecture` - Architecture docs
-- **Security Policy** `/contributions/security` - Security policy
-- **Code of Conduct** `/contributions/code-of-conduct` - Community CoC
+- **Contributions Rewards** `https://opensource.anoneurx.com/contributions/rewards` - Contribution rewards
+- **How to Contribute** `https://opensource.anoneurx.com/contributions/how-to-contribute` - Contribution guide
+- **Review Progress** `https://opensource.anoneurx.com/contributions/review-progress` - Review pipeline
+- **Architecture** `https://opensource.anoneurx.com/contributions/architecture` - Architecture docs
+- **Security Policy** `https://opensource.anoneurx.com/contributions/security` - Security policy
+- **Code of Conduct** `https://opensource.anoneurx.com/contributions/code-of-conduct` - Community CoC
 - **Contributors List** `https://opensource.anoneurx.com/contributors` - All contributors
 
 ### Community
-- **Community** `/community` - Community hub
+- **Community** `https://opensource.anoneurx.com/community` - Community hub
 - **Community (OS module)** `https://opensource.anoneurx.com/community` - Open source community
 - **Events** `https://opensource.anoneurx.com/events` - Community events
 - **Upcoming Events** `https://opensource.anoneurx.com/events/upcoming`
@@ -596,11 +596,11 @@ Visit documentation
 | `/share/paper/:id` | `/read/:id` | Paper |
 | `/share/read/:id` | `/read/:id` | Paper |
 | `/share/:id` | `/read/:id` | Paper |
-| `/professors` | `https://university.anoneurx.com/faculty` | Directory |
+| `https://university.anoneurx.com/faculty` | `https://university.anoneurx.com/faculty` | Directory |
 | `/org/sponcers` | `https://opensource.anoneurx.com/sponsors` | Redirect |
 | `/org/contributers` | `https://opensource.anoneurx.com/contributors` | Redirect |
 | `/banking` | `/pay` | Product |
-| `/payment` | `/checkout` | Payment |
+| `https://magic.anoneurx.com/` | `https://magic.anoneurx.com/` | Payment |
 | `/careers/internship/apply` | `/careers/internships/apply` | Form |
 | `/careers/internships/apply` | `/internships/apply` | Form |
 
@@ -617,8 +617,8 @@ Visit documentation
 | **People** | `/people` | Name, department, role | Public |
 | **Everything** | `https://dashboards.anoneurx.com/portal/search` | All content, courses, tasks | Portal (Auth) |
 | **Courses** | `https://university.anoneurx.com/courses` | Name, description | Public |
-| **Blogs** | `/blogs/all` | Title, content | Public |
-| **Research** | `/research` | Paper title, author | Public |
+| **Blogs** | `https://blogs.anoneurx.com/all` | Title, content | Public |
+| **Research** | `https://research.anoneurx.com/` | Paper title, author | Public |
 | **Apps** | `/apps/browse` | App name, category | Public |
 | **Community** | `/community/forums` | Discussion topics | Public |
 
@@ -669,8 +669,8 @@ Search everything | `https://dashboards.anoneurx.com/portal/search` (if logged i
 Apply for internship | `/internships/apply` (requires login)
 Use Black Wall Cloud | `/cloud/connect` (requires login)
 Access payment/banking | `/pay/dashboard` (requires login)
-View research papers | `/research` (browse or search)
-Join the community | `/community` (forums, events, leaderboard)
+View research papers | `https://research.anoneurx.com/` (browse or search)
+Join the community | `https://opensource.anoneurx.com/community` (forums, events, leaderboard)
 Contribute to open source | `https://opensource.anoneurx.com/contribute`
 Report a bug | `https://feedback.anoneurx.com/:product`
 Access my dashboard | `https://dashboards.anoneurx.com` (requires login)

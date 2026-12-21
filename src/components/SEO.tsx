@@ -7,7 +7,6 @@ const BRAND = "ANONEURX";
 
 /** 1200x630 social card used whenever a page does not supply its own. */
 const DEFAULT_OG_IMAGE = "/og-images/og-home.png";
-const LAB_OG_IMAGE = "/og-images/og-lab.png";
 
 interface SEOProps {
   /** Page label, e.g. "LYNX". The section prefix is added automatically. */
@@ -105,8 +104,7 @@ const SEO = ({
   const url = canonicalUrl(path);
   const absolute = (value?: string) =>
     !value || value.startsWith("http") ? value : `${SITE}${value.startsWith("/") ? value : `/${value}`}`;
-  const defaultImage = path === "/lab" || path.startsWith("/lab/") ? LAB_OG_IMAGE : DEFAULT_OG_IMAGE;
-  const ogImage = absolute(image || defaultImage) as string;
+  const ogImage = absolute(image || DEFAULT_OG_IMAGE) as string;
 
   const ldArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 

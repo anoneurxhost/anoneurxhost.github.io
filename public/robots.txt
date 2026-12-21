@@ -12,13 +12,6 @@ Allow: /en-us/careers/hackathon/verify
 Allow: /en-us/careers/join-dev-team/verify
 Allow: /en-us/careers/other-opportunities/verify
 Allow: /en-us/people
-Allow: /en-us/careers
-Allow: /en-us/research
-Allow: /en-us/read/
-Allow: /en-us/blogs
-Allow: /en-us/lab
-Allow: /en-us/astra
-Allow: /en-us/astra/
 Allow: /en-us/blacklink
 Allow: /en-us/blacklink/
 
@@ -29,11 +22,6 @@ Disallow: /en-us/dashboard
 Disallow: /en-us/dashboard/
 Disallow: /en-us/portal
 Disallow: /en-us/portal/
-Disallow: /en-us/careers/internships/apply
-Disallow: /en-us/careers/hackathon/apply
-Disallow: /en-us/careers/join-dev-team/apply
-Disallow: /en-us/opportunities/apply
-Disallow: /en-us/share/
 Disallow: /en-us/admin
 Disallow: /en-us/private
 
@@ -46,6 +34,4 @@ Allow: /
 
 # Sitemap
 Sitemap: https://anoneurx.com/sitemap.xml
-Sitemap: https://anoneurx.com/lab/sitemap.xml
 Sitemap: https://anoneurx.com/blacklink/sitemap.xml
-Sitemap: https://anoneurx.com/astra/sitemap.xml

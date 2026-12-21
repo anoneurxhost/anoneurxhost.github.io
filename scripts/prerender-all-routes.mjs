@@ -26,22 +26,14 @@ const PREVIEW_URL = `http://localhost:${PREVIEW_PORT}`;
 
 // Section registry, mirroring src/lib/seoSections.ts. Section landing pages keep
 // the brand prefix; pages inside a section are prefixed by the section instead:
-//   /lab          -> "ANONEURX | Lab"
-//   /lab/problems -> "LAB | Problems"
+//   /blacklink         -> "ANONEURX | Black Link"
+//   /blacklink/agent   -> "BLACK LINK | Agent"
 const SEO_SECTIONS = [
   ["/blacklink", "Black Link", ["Black Link", "Blacklink"]],
-  ["/internships", "Internships", ["Internships"]],
   ["/community", "Community", ["Anoneurx Community", "Community"]],
-  ["/hackathon", "Hackathon", ["Anoneurx Hackathon", "Hackathon"]],
-  ["/careers", "Careers", ["Careers"]],
-  ["/research", "Research", ["Anoneurx Research", "Research"]],
-  ["/astra", "ASTRA", ["ASTRA", "Astra"]],
   ["/people", "People", ["Anoneurx Team", "People"]],
   ["/arcadeum", "Arcadeum", ["Anoneurx Arcadeum", "Arcadeum"]],
   ["/connect", "Connect", ["Anoneurx Connect", "Connect"]],
-  ["/benchmark", "Benchmarks", ["Benchmarks", "Benchmark"]],
-  ["/blogs", "Blog", ["Anoneurx Blog", "Blog"]],
-  ["/lab", "Lab", ["Anoneurx Lab", "Lab"]],
   ["/notes", "Notes", ["Notes"]],
 ];
 
@@ -82,57 +74,6 @@ const formatTitle = (t, pathname = "/") => {
 };
 
 // Public indexable routes and their customized head SEO tags
-const BLOG_POST_ROUTES = [
-  {
-    path: "/lab/blog/robot-perception-self-trust",
-    title: "Grounding robot perception in doubt — Anoneurx Lab",
-    description:
-      "A robot that cannot tell when its own perception is unreliable is a hazard. We argue for a self-trust layer that reasons about contradictions across sensors.",
-  },
-  {
-    path: "/lab/blog/self-learning-security-baseline",
-    title: "Teaching a system its own definition of normal — Anoneurx Lab",
-    description:
-      "Hand-written security rules go stale the moment a deployment changes. Early lessons from building a security baseline that learns itself.",
-  },
-  {
-    path: "/lab/blog/quantizing-bert-256kb",
-    title: "Fitting a language model into 256 kilobytes — Anoneurx Lab",
-    description:
-      "Our 4.2-bit BERT reaches 94.1% accuracy inside 256 KB of RAM on a Cortex-M4. What the accuracy-vs-bits curve actually looks like.",
-  },
-  {
-    path: "/lab/blog/federated-learning-privacy-accounting",
-    title: "Privacy accounting in practice — Anoneurx Lab",
-    description:
-      "What differential privacy budgets mean when twelve simulated hospitals train one chest X-ray model through federated learning.",
-  },
-  {
-    path: "/lab/blog/adversarial-code-assistants",
-    title: "Attacking the assistant — Anoneurx Lab",
-    description:
-      "The prompt shapes that steer LLM code assistants toward insecure output — and the defense that actually moved the needle.",
-  },
-  {
-    path: "/lab/blog/cyber-physical-threat-horizon",
-    title: "Measuring the threat horizon — Anoneurx Lab",
-    description:
-      "Between the first anomalous signal and the physical damage there is a window. We want to measure it and make it a first-class security metric.",
-  },
-  {
-    path: "/lab/blog/why-we-publish-open-problems",
-    title: "Why we publish our open problems — Anoneurx Lab",
-    description:
-      "Every problem on our board is published with its research gap, its weaknesses and its unanswered questions. Here is what that buys.",
-  },
-  {
-    path: "/lab/blog/astra-learning-loop",
-    title: "The ASTRA learning loop — Anoneurx Lab",
-    description:
-      "ASTRA is our research project on self-learning AI — a model built to remember its experience and improve behaviour across episodes.",
-  },
-];
-
 const routes = [
   {
     path: "/",
@@ -164,36 +105,6 @@ const routes = [
     path: "/about",
     title: "About Anoneurx",
     description: "Anoneurx is a global software company shipping operating systems, AI, cloud and open source infrastructure for developers.",
-  },
-  {
-    path: "/aegis",
-    title: "Aegis — AI Security",
-    description: "Aegis is an AI security engineer: it finds bugs and vulnerabilities before you ship, blocks attacks as they happen, hardens your servers and proposes fixes your team can merge.",
-  },
-  {
-    path: "/aegis/about",
-    title: "About Aegis",
-    description: "Why Anoneurx is building Aegis, an AI security engineer for apps and servers, and the principles it is built on.",
-  },
-  {
-    path: "/aegis/how-it-works",
-    title: "How Aegis works",
-    description: "How Aegis connects to your code and servers, finds vulnerabilities, blocks attacks in production and proposes fixes.",
-  },
-  {
-    path: "/aegis/trust",
-    title: "Aegis Trust & Privacy",
-    description: "How Aegis protects your code, data and servers: least-privilege access, encryption, human approval, audit logs and responsible disclosure.",
-  },
-  {
-    path: "/aegis/faq",
-    title: "Aegis FAQ",
-    description: "Answers to common questions about Aegis: what it does, what it can access, and how fixes and blocking work.",
-  },
-  {
-    path: "/aegis/early-access",
-    title: "Aegis Early Access",
-    description: "Request early access to Aegis, the AI security engineer for your apps and servers.",
   },
   {
     path: "/contact",
@@ -249,148 +160,6 @@ const routes = [
     description: "Meet Muhammad Qasim, founder and CEO of Anoneurx — vision, leadership message, milestones and focus areas.",
   },
   {
-    path: "/careers",
-    title: "Careers at Anoneurx",
-    description: "Join Anoneurx — engineering, research, design and operations roles across our global teams.",
-  },
-  {
-    path: "/careers/join",
-    title: "Join Anoneurx",
-    description: "Apply to open Anoneurx roles and become part of our global engineering team.",
-  },
-  {
-    path: "/careers/join-dev-team",
-    title: "Join the Anoneurx Dev Team",
-    description: "Apply to join the core Anoneurx development team.",
-  },
-  {
-    path: "/careers/other-opportunities",
-    title: "Other Opportunities at Anoneurx",
-    description: "Fellowships, grants and partnerships beyond full-time roles.",
-  },
-  {
-    path: "/other-opportunities",
-    title: "Other Opportunities — Anoneurx",
-    description: "Fellowships, grants, incubation and global exchange opportunities at Anoneurx.",
-  },
-  {
-    path: "/internships",
-    title: "Anoneurx Internships",
-    description: "Paid, remote-friendly internships across engineering, research, design and product.",
-  },
-  {
-    path: "/hackathon",
-    title: "Anoneurx Hackathon",
-    description: "Register for the Anoneurx global hackathon and build something remarkable.",
-  },
-  {
-    path: "/research",
-    title: "Anoneurx Research",
-    description: "Applied research from Anoneurx across AI, systems, distributed compute and security.",
-    ogImage: "/og-images/research-og-image.png",
-  },
-  {
-    path: "/view-in-journal",
-    title: "Research Journal — Anoneurx",
-    description: "Browse published Anoneurx research papers in journal format.",
-  },
-  {
-    path: "/read/vwxyz",
-    title: "Advanced Neural Networks for Autonomous Navigation Systems — Anoneurx Research",
-    description: "Research paper by Dr. Sarah Chen, Prof. Michael Rodriguez, Dr. Aisha Patel. Published in Journal of Artificial Intelligence Research.",
-  },
-  {
-    path: "/read/abcde",
-    title: "Transformer Models for Real-Time Language Translation in Space Communications — Anoneurx Research",
-    description: "Research paper by Dr. Elena Kowalski, Prof. Zhang Wei, Dr. Marcus Johnson. Published in Nature Machine Intelligence.",
-  },
-  {
-    path: "/read/qmzkl",
-    title: "Robotic Swarm Intelligence for Space Exploration Missions — Anoneurx Research",
-    description: "Research paper by Dr. James Liu, Prof. Elena Volkov, Dr. Ahmed Hassan. Published in IEEE Transactions on Robotics.",
-  },
-  {
-    path: "/read/qcsat",
-    title: "Quantum Computing Applications in Satellite Communication — Anoneurx Research",
-    description: "Research paper by Dr. Maria Gonzalez, Prof. David Kim, Dr. Lisa Thompson. Published in Nature Quantum Information.",
-  },
-  {
-    path: "/read/q6gwn",
-    title: "6G Wireless Networks: Quantum-Enhanced Communication Protocols — Anoneurx Research",
-    description: "Research paper by Dr. Alex Thompson, Prof. Yuki Tanaka, Dr. Sophie Martin. Published in IEEE Communications Magazine.",
-  },
-  {
-    path: "/read/ugxyb",
-    title: "Decentralized Edge Compute Architecture for Planetary Rovers — Anoneurx Research",
-    description: "Research paper on fault-tolerant distributed compute nodes for rover autonomy in deep space environments.",
-  },
-  {
-    path: "/read/xnnpa",
-    title: "Zero-Knowledge Identity Verification in Privacy-First OS Kernels — Anoneurx Research",
-    description: "Research paper exploring z-SNARK identity proofs embedded into microkernel system calls.",
-  },
-  {
-    path: "/read/wsgwb",
-    title: "Sub-Millisecond Neural Network Quantization for Embedded Spaceflight Hardware — Anoneurx Research",
-    description: "Research paper detailing ultra-low power FP8 neural network inference for radiation-hardened satellite processors.",
-  },
-  {
-    path: "/blogs",
-    title: "Anoneurx Blog",
-    description: "Product updates, engineering deep-dives and community stories from Anoneurx.",
-  },
-  {
-    path: "/benchmark",
-    title: "Benchmarks — Anoneurx",
-    description: "Reproducible benchmarks for Anoneurx systems, including LYNX search quality, latency, indexing and crawler performance.",
-    ogImage: "/og-images/og-image.png",
-  },
-  {
-    path: "/benchmark/lynx",
-    title: "LYNX Benchmarks — Anoneurx",
-    description: "Standardized benchmarks for LYNX search quality, API latency, index building, crawler throughput and hardware baselines.",
-    ogImage: "/og-images/og-image.png",
-  },
-  {
-    path: "/blogs/all",
-    title: "All Articles — Anoneurx Blog",
-    description: "The full archive of Anoneurx blog posts across engineering, research and product.",
-  },
-  {
-    path: "/astra",
-    title: "ASTRA — Self-Learning AI Research (Anoneurx Lab)",
-    description: "ASTRA is an Anoneurx Lab research project in self-learning AI — a model that records, reflects and improves from its own experience. 20B parameters today, architected for a 1T target. In development.",
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "ResearchProject",
-        name: "ASTRA",
-        alternateName: "Anoneurx Self-Teaching Research AI",
-        url: `${SITE}/astra`,
-        description: "An Anoneurx Lab research project exploring models that learn continuously from experience. Current research scale: 20B parameters. Long-term architectural target: 1T parameters.",
-        isPartOf: { "@type": "Organization", name: "Anoneurx Lab", url: `${SITE}/lab` },
-      },
-    ],
-  },
-  { path: "/astra/what-is", title: "What is ASTRA? — Self-Learning AI Explained (Anoneurx Lab)", description: "What ASTRA is, what it is not, and the honest current state of this self-learning AI research project from Anoneurx Lab." },
-  { path: "/astra/learning-loop", title: "ASTRA Learning Loop — The Continual Learning Cycle (Anoneurx Lab)", description: "Perceive, reason, act, record, reflect, improve — the continual learning loop that lets ASTRA improve from real experience." },
-  { path: "/astra/scale", title: "ASTRA Model Scale — From 20B to 1T Parameters (Anoneurx Lab)", description: "ASTRA is built at 20B parameters and architected for a 1T long-term target — scale is stated honestly, no inflated claims." },
-  { path: "/astra/architecture", title: "ASTRA System Architecture — Reasoning, Memory and Tools (Anoneurx Lab)", description: "The reference architecture of ASTRA: interface, looping core, memory and tools built around a continual reasoning loop." },
-  { path: "/astra/self-learning", title: "ASTRA Self-Learning — Learning from Usage, Not Just Datasets (Anoneurx Lab)", description: "How ASTRA learns from usage — record, judge, update and consolidate — with guardrails, consent and no human retraining loop." },
-  { path: "/astra/memory", title: "ASTRA Memory Pipeline — Episodic, Semantic and Procedural (Anoneurx Lab)", description: "ASTRA's episodic, semantic and procedural memory pipeline — how experience becomes lasting, recallable capability." },
-  { path: "/astra/research", title: "ASTRA Open Research Modules — Eight AI Problems (Anoneurx Lab)", description: "The eight open research problems behind ASTRA: continual learning, task generation, memory, self-evaluation, skill compounding, alignment, efficiency and honest evaluation." },
-  { path: "/astra/status", title: "ASTRA Project Status — Current Research Phase (Anoneurx Lab)", description: "The current, transparent status of ASTRA — phase, scale, learning method and evaluation state, reported as-is with no smoothing." },
-  { path: "/astra/log", title: "ASTRA Development Log — Weekly AI Research Updates (Anoneurx Lab)", description: "ASTRA's development log — a running, honest record of what exists, what is active, and what does not." },
-  { path: "/astra/roadmap", title: "ASTRA Roadmap — From Foundations to a 1T Target (Anoneurx Lab)", description: "Phases, not promises — ASTRA's roadmap from foundations and memory to task generation, 100B and the 1T architectural target." },
-  { path: "/astra/philosophy", title: "ASTRA Principles — Honest, Consent-Based AI Development (Anoneurx Lab)", description: "Five principles ASTRA won't break: honesty, structural consent, capability before scale, transparency and safe self-improvement." },
-  { path: "/astra/lab", title: "Anoneurx Lab — Home of ASTRA AI Research (Anoneurx Lab)", description: "ASTRA is built inside the Anoneurx Lab — the research lab behind open problems in AI, cyber-physical security, robotics and systems." },
-  { path: "/astra/contribute", title: "Contribute to ASTRA — Open AI Research Roles (Anoneurx Lab)", description: "Contribute to ASTRA — open research problems, join the Anoneurx Lab, or review and critique the code and evaluation." },
-  {
-    path: "/checkout",
-    title: "Checkout — Anoneurx",
-    description: "Securely complete your payment on Anoneurx.",
-  },
-  {
     path: "/community/leaderboard",
     title: "Community Leaderboard — Anoneurx",
     description: "Top Anoneurx community contributors ranked by activity and impact.",
@@ -436,21 +205,6 @@ const routes = [
     description: "Every operating system from Anoneurx — Black Wall, Black Wall Server and more.",
   },
   {
-    path: "/investment-opportunities",
-    title: "Investment Opportunities — Anoneurx",
-    description: "Explore investment opportunities across the Anoneurx portfolio.",
-  },
-  {
-    path: "/partnership-inquiry",
-    title: "Partnership Inquiry — Anoneurx",
-    description: "Submit a partnership inquiry to Anoneurx.",
-  },
-  {
-    path: "/collaboration",
-    title: "Collaborate with Anoneurx",
-    description: "Research, product and enterprise collaboration with Anoneurx.",
-  },
-  {
     path: "/arcadeum",
     title: "Anoneurx Arcadeum",
     description: "Anoneurx Arcadeum — indie games, engines and creator tools.",
@@ -490,316 +244,6 @@ const routes = [
     path: "/notes",
     title: "Notes — Anoneurx",
     description: "Study notes, cheatsheets and reference material curated by Anoneurx.",
-  },
-  {
-    path: "/opportunities/fellowships",
-    title: "Fellowships — Anoneurx Opportunities",
-    description: "Anoneurx research and engineering fellowships for outstanding scholars.",
-  },
-  {
-    path: "/opportunities/research-grants",
-    title: "Research Grants — Anoneurx Opportunities",
-    description: "Grants and compute sponsorship for academic and independent research.",
-  },
-  {
-    path: "/opportunities/tech-partnerships",
-    title: "Tech Partnerships — Anoneurx Opportunities",
-    description: "Partner with Anoneurx on technology, co-development and integrations.",
-  },
-  {
-    path: "/opportunities/startup-incubation",
-    title: "Startup Incubation — Anoneurx Opportunities",
-    description: "Incubation, cloud credits and mentorship for early-stage startups.",
-  },
-  {
-    path: "/opportunities/global-exchange",
-    title: "Global Exchange — Anoneurx Opportunities",
-    description: "Cross-border engineering exchange programs and global internships.",
-  },
-  {
-    path: "/strategic-kpis",
-    title: "Strategic KPIs — Anoneurx",
-    description: "Anoneurx research strategy, milestones and public KPIs.",
-  },
-  {
-    path: "/lab",
-    title: "Anoneurx Research Lab",
-    description: "Open research problems, projects and opportunities at Anoneurx Lab — AI, cybersecurity, robotics and systems research.",
-    ogImage: "/og-images/lab-og-image.png",
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "ResearchOrganization",
-        name: "Anoneurx Lab",
-        url: `${SITE}/en-us/lab`,
-        description:
-          "Anoneurx Lab publishes open research problems in AI, cybersecurity, robotics and systems, and supervises student teams working on them.",
-        parentOrganization: {
-          "@type": "Organization",
-          name: "Anoneurx",
-          url: SITE,
-        },
-        knowsAbout: ["Artificial intelligence", "Cybersecurity", "Robotics", "Systems"],
-      },
-    ],
-  },
-  {
-    path: "/lab/problems",
-    title: "Anoneurx Lab | Open Research",
-    titleOverride: "Anoneurx Lab | Open Research",
-    description: "Explore open research problems in cybersecurity, operating systems, robotics, and autonomous systems at Anoneurx Lab.",
-    ogImage: "/og-images/og-image.png",
-  },
-  {
-    path: "/lab/problems/secure-boot-integrity",
-    title: "Establishing a Verifiable Boot Chain for Black Wall — Anoneurx Lab",
-    description: "Establish a verifiable chain of trust from UEFI firmware through the bootloader to the running kernel, including signature verification, boot measurements and recovery from verification failures.",
-  },
-  {
-    path: "/lab/problems/reliable-boot-architecture",
-    title: "A Reliable Boot Architecture for Virtualized and Physical Systems — Anoneurx Lab",
-    description: "Investigate why Black Wall does not yet boot consistently across QEMU, UEFI-based physical machines and future hardware, and build stage-level diagnostics that separate firmware, bootloader, kernel and display failures.",
-  },
-  {
-    path: "/lab/problems/kernel-memory-isolation",
-    title: "Enforcing Memory Isolation in a Security-Oriented Operating System — Anoneurx Lab",
-    description: "Restrict unauthorised memory access and contain kernel defects through stronger kernel/user boundaries, permission enforcement and component isolation.",
-  },
-  {
-    path: "/lab/problems/self-defending-operating-system",
-    title: "Designing a Self-Defending Operating System Architecture — Anoneurx Lab",
-    description: "Design an operating-system architecture that continuously evaluates security conditions, detects suspicious system changes and applies controlled defensive responses.",
-  },
-  {
-    path: "/lab/problems/hardware-trust-boundaries",
-    title: "Establishing Trust Boundaries Between Black Wall and Hardware — Anoneurx Lab",
-    description: "Evaluate hardware trust, isolate peripherals and reduce the risks introduced by compromised firmware or unauthorised device access.",
-  },
-  {
-    path: "/lab/problems/robotics-security-architecture",
-    title: "A Security Architecture for Black Wall in Autonomous Robotic Systems — Anoneurx Lab",
-    description: "Isolate robotic workloads, constrain actuator access, authenticate component communication and keep behaviour predictable when software or the network fails.",
-  },
-  {
-    path: "/lab/problems/distributed-system-communication",
-    title: "Authenticated and Resilient Communication for Distributed Black Wall Systems — Anoneurx Lab",
-    description: "Secure communication between distributed Black Wall machines and robotic nodes while limiting the impact of compromised nodes, interrupted connectivity and unauthorised commands.",
-  },
-  {
-    path: "/lab/problems/secure-os-updates",
-    title: "Verifiable Updates and Rollback Protection for Black Wall — Anoneurx Lab",
-    description: "Design an update architecture that verifies authenticity, resists unauthorised modification, recovers safely from interrupted installs and restricts unauthorised downgrades.",
-  },
-  {
-    path: "/lab/problems/privacy-preserving-telemetry",
-    title: "Security Monitoring Without Unnecessary Data Collection — Anoneurx Lab",
-    description: "Provide useful security monitoring while minimising the collection, exposure and retention of sensitive system information.",
-  },
-  {
-    path: "/lab/problems/workload-isolation",
-    title: "Containing Untrusted Workloads Through OS-Level Isolation — Anoneurx Lab",
-    description: "Isolate applications and services with different trust levels, restrict access to sensitive resources and limit the consequences of a compromised workload.",
-  },
-  {
-    path: "/lab/problems/system-integrity-monitoring",
-    title: "Tamper-Evident Integrity Monitoring for Critical OS Components — Anoneurx Lab",
-    description: "Detect unauthorised changes to protected files, executables, configuration and security policy, and distinguish them from legitimate updates.",
-  },
-  {
-    path: "/lab/problems/fail-safe-os-recovery",
-    title: "Fail-Safe Operating-System Behavior Under Security and Hardware Failures — Anoneurx Lab",
-    description: "Define how Black Wall should respond when security services, authentication, storage, networking or hardware fail, including controlled degradation and recovery.",
-  },
-  {
-    path: "/lab/blog",
-    title: "Blog — Anoneurx Lab",
-    description: "Write-ups of the research happening inside Anoneurx Lab — robotics, cybersecurity, AI, systems and the way the lab works.",
-  },
-  ...BLOG_POST_ROUTES,
-  {
-    path: "/lab/careers",
-    title: "Careers — Anoneurx Lab",
-    description: "Student researcher placements, research fellowships and engineering roles on open problems at Anoneurx Lab.",
-  },
-  {
-    path: "/lab/programs",
-    title: "Programs — Anoneurx Lab",
-    description: "Anoneurx Lab programs for students and faculty — placements, mentored sprints, co-supervision and research grants.",
-  },
-  {
-    path: "/lab/resources",
-    title: "Resources — Anoneurx Lab",
-    description: "Datasets, tools and open source published by Anoneurx Lab — the shared infrastructure every research problem runs on.",
-  },
-  {
-    path: "/lab/teams",
-    title: "Teams — Anoneurx Lab",
-    description: "The collaborative research teams behind Anoneurx Lab's open problems, projects and publications.",
-  },
-  {
-    path: "/lab/projects",
-    title: "Projects — Anoneurx Lab",
-    description: "Active and prototype projects at Anoneurx Lab.",
-  },
-  {
-    path: "/lab/areas",
-    title: "Research Areas — Anoneurx Lab",
-    description: "Explore research areas at Anoneurx Lab — AI, cybersecurity, robotics, systems and more.",
-  },
-  {
-    path: "/lab/about",
-    title: "About — Anoneurx Lab",
-    description: "About Anoneurx Lab — mission, values and research philosophy.",
-  },
-  {
-    path: "/lab/apply",
-    title: "Apply — Anoneurx Lab",
-    description: "Apply to join Anoneurx Lab as a student researcher.",
-  },
-  {
-    path: "/lab/people",
-    title: "People — Anoneurx Lab",
-    description: "Researchers, contributors and leads at Anoneurx Lab.",
-  },
-  {
-    path: "/lab/policies",
-    title: "Policies & Legal — Anoneurx Lab",
-    description: "Anoneurx Lab governance: privacy, cookies, terms of use, accessibility, research ethics and security disclosure.",
-  },
-  {
-    path: "/lab/privacy",
-    title: "Privacy Policy — Anoneurx Lab",
-    description: "How Anoneurx Lab collects, uses, shares and protects personal information.",
-  },
-  {
-    path: "/lab/cookies",
-    title: "Cookie Policy — Anoneurx Lab",
-    description: "The cookies and browser storage used by the Anoneurx Lab website and how to control them.",
-  },
-  {
-    path: "/lab/terms",
-    title: "Terms of Use — Anoneurx Lab",
-    description: "Terms that apply when you use the Anoneurx Lab website and its research.",
-  },
-  {
-    path: "/lab/guide",
-    title: "Research Guide — Anoneurx Lab",
-    description: "How to select problems, write papers and contribute to research at Anoneurx Lab.",
-  },
-  {
-    path: "/lab/faq",
-    title: "FAQ — Anoneurx Lab",
-    description: "Frequently asked questions about Anoneurx Lab.",
-  },
-  {
-    path: "/lab/accessibility",
-    title: "Accessibility Statement — Anoneurx Lab",
-    description: "Anoneurx Lab accessibility commitments, WCAG 2.2 AA target, known limitations and feedback route.",
-  },
-  {
-    path: "/lab/ethics",
-    title: "Research Ethics & Integrity — Anoneurx Lab",
-    description: "The ethical and integrity standards applied to research at Anoneurx Lab.",
-  },
-  {
-    path: "/lab/security",
-    title: "Security & Responsible Disclosure — Anoneurx Lab",
-    description: "How to report a vulnerability in Anoneurx Lab systems, scope and safe harbour.",
-  },
-  {
-    path: "/lab/problems/anxrp001",
-    title: "Early Security Warning for Autonomous Systems — Anoneurx Lab",
-    description: "Develop an early warning system that detects security anomalies in autonomous vehicle sensor networks before they propagate to decision-making layers.",
-  },
-  {
-    path: "/lab/problems/anxrp002",
-    title: "Federated Learning Privacy in Healthcare Data — Anoneurx Lab",
-    description: "Design a federated learning framework that enables cross-hospital model training while provably preserving patient privacy through differential privacy guarantees.",
-  },
-  {
-    path: "/lab/problems/anxrp003",
-    title: "Real-time SLAM for Indoor Drone Navigation — Anoneurx Lab",
-    description: "Build a lightweight SLAM system that runs on resource-constrained drone hardware for GPS-denied indoor navigation.",
-  },
-  {
-    path: "/lab/problems/anxrp004",
-    title: "Neural Network Quantization for Edge AI — Anoneurx Lab",
-    description: "Investigate mixed-precision quantization techniques that maintain model accuracy while enabling inference on microcontroller-class hardware.",
-  },
-  {
-    path: "/lab/problems/anxrp005",
-    title: "Adversarial Robustness of Code Generation Models — Anoneurx Lab",
-    description: "Study how LLM-based code assistants can be manipulated to generate vulnerable or malicious code, and develop defenses.",
-  },
-  {
-    path: "/lab/problems/anxrp006",
-    title: "Zero-Knowledge Proofs for IoT Device Authentication — Anoneurx Lab",
-    description: "Implement lightweight zero-knowledge proof protocols for authenticating IoT devices without revealing device identity or credentials.",
-  },
-  {
-    path: "/lab/problems/anxrp007",
-    title: "Semantic Code Search in Large Monorepos — Anoneurx Lab",
-    description: "Build a semantic code search engine that understands intent rather than keywords, enabling developers to find relevant code across millions of lines.",
-  },
-  {
-    path: "/lab/problems/anxrp008",
-    title: "Formal Verification of Smart Contract Compositions — Anoneurx Lab",
-    description: "Develop automated formal verification tools that can prove safety properties of composed smart contracts across DeFi protocols.",
-  },
-  {
-    path: "/lab/problems/anxosq7mkr",
-    title: "Before the Breach — Anoneurx Lab",
-    description: "Predictive cybersecurity at the operating-system level. Investigate whether subtle behavioral changes can identify a measurable pre-attack state before an actual compromise occurs.",
-  },
-  {
-    path: "/lab/problems/anxbwt4xpl",
-    title: "Self-Defending OS — Anoneurx Lab",
-    description: "Investigate an operating-system architecture capable of continuously learning system behavior, constructing a runtime security model, and adaptively changing defensive policies.",
-  },
-  {
-    path: "/lab/problems/anxron8cvd",
-    title: "Robot Self-Trust — Anoneurx Lab",
-    description: "Investigate whether an autonomous robot can determine when its own perception of reality has become unreliable or potentially compromised.",
-  },
-  {
-    path: "/lab/problems/anxbwr6zqm",
-    title: "Black Wall for Robots — Anoneurx Lab",
-    description: "Investigate a cyber-physical security architecture where a secure runtime prevents compromised software from producing physically dangerous robot behavior.",
-  },
-  {
-    path: "/lab/problems/anxrok3fwt",
-    title: "Cyber-Physical Threat Horizon — Anoneurx Lab",
-    description: "Investigate whether cyber-physical systems can predict a dangerous physical consequence several seconds before it occurs.",
-  },
-  {
-    path: "/lab/problems/anxcsv9lxp",
-    title: "Self-Learning Security Baseline — Anoneurx Lab",
-    description: "Investigate whether an autonomous system can learn its own operational security baseline instead of relying entirely on manually written security rules.",
-  },
-  {
-    path: "/lab/problems/anxcsbwnn2",
-    title: "Black Wall: Neural Network Self-Defending OS — Anoneurx Lab",
-    description: "Investigate whether the operating system itself can host neural network models that watch, model and defend the machine continuously, as a first-class part of the kernel and security policy.",
-  },
-  {
-    path: "/lab/problems/anxrne4k9z",
-    title: "Adaptive Noise-Resilient Anomaly Detection for Drifting Sensor Streams — Anoneurx Lab",
-    description: "Develop anomaly detection that keeps working when sensor streams drift, recalibrate and change noise characteristics, instead of assuming a fixed, stationary baseline.",
-  },
-  {
-    path: "/lab/projects/anx-sentinel",
-    title: "ANX Sentinel — Anoneurx Lab",
-    description: "Real-time anomaly detection library for autonomous vehicle CAN bus networks, written in Rust for deterministic performance.",
-  },
-  {
-    path: "/lab/projects/dp-flmed",
-    title: "DP-FLMed — Anoneurx Lab",
-    description: "Federated learning framework with differential privacy guarantees for medical imaging, built on Flower with formal privacy accounting.",
-  },
-  {
-    path: "/lab/projects/edgelang",
-    title: "EdgeLang — Anoneurx Lab",
-    description: "A domain-specific language for programming quantized neural networks on microcontrollers, compiling to TFLite and ONNX.",
   },
   {
     path: "/blacklink",
@@ -858,7 +302,6 @@ const aliases = [
   { path: "/careers/hackathon/verify", canonical: "/verify" },
   { path: "/careers/join-dev-team/verify", canonical: "/verify" },
   { path: "/careers/other-opportunities/verify", canonical: "/verify" },
-  { path: "/blog", canonical: "/blogs" },
 ];
 
 for (const alias of aliases) {
@@ -876,39 +319,6 @@ for (const alias of aliases) {
     jsonLd: canonicalRoute.jsonLd,
   });
 }
-
-// Legacy problem IDs (mixed-case and hyphenated) redirect client-side to the
-// lowercase, dashless canonical IDs. Emitted as real 200 documents carrying the
-// canonical page's metadata so old links and crawlers resolve instead of 404ing.
-const legacyProblemAliases = {
-  "anx-rp-001": "anxrp001",
-  "anx-rp-002": "anxrp002",
-  "anx-rp-003": "anxrp003",
-  "anx-rp-004": "anxrp004",
-  "anx-rp-005": "anxrp005",
-  "anx-rp-006": "anxrp006",
-  "anx-rp-007": "anxrp007",
-  "anx-rp-008": "anxrp008",
-  anxosQ7MKR: "anxosq7mkr",
-  anxbwT4XPL: "anxbwt4xpl",
-  anxroN8CVD: "anxron8cvd",
-  anxbwR6ZQM: "anxbwr6zqm",
-  anxroK3FWT: "anxrok3fwt",
-  anxcsV9LXP: "anxcsv9lxp",
-};
-for (const [legacyId, canonicalId] of Object.entries(legacyProblemAliases)) {
-  const canonicalPath = `/lab/problems/${canonicalId}`;
-  const canonicalRoute = routes.find((r) => r.path === canonicalPath);
-  if (!canonicalRoute) continue;
-  routes.push({
-    path: `/lab/problems/${legacyId}`,
-    canonicalPath,
-    title: canonicalRoute.title,
-    description: canonicalRoute.description,
-    jsonLd: canonicalRoute.jsonLd,
-  });
-}
-
 
 /**
  * Builds the head section with custom SEO tags. Adds light/dark theme-color
@@ -947,31 +357,6 @@ const buildHead = (title, description, canonicalUrl, ogImageUrl, jsonLd) => {
   <meta name="theme-color" content="${themeColorLight}" media="(prefers-color-scheme: light)" />
   <meta name="theme-color" content="${themeColorDark}" media="(prefers-color-scheme: dark)" />
   <meta name="color-scheme" content="light dark" />
-
-  <!-- Runs before first paint: flags that JavaScript is available (used by the
-       lab reveal animations) and applies a remembered lab theme without a flash. -->
-  <script>
-    (function () {
-      try {
-        var root = document.documentElement;
-        root.classList.add("js");
-
-        var stored = null;
-        try { stored = window.localStorage.getItem("anoneurx-lab-theme"); } catch (e) {}
-        if (stored !== "light" && stored !== "dark") { stored = null; }
-
-        var systemDark = !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
-        var path = window.location.pathname;
-
-        if (path === "/en-us/lab" || path.indexOf("/en-us/lab/") === 0) {
-          if (stored) { root.setAttribute("data-theme", stored); }
-          var theme = stored || (systemDark ? "dark" : "light");
-          var meta = document.getElementById("theme-color");
-          if (meta) { meta.setAttribute("content", theme === "light" ? "${themeColorLight}" : "${themeColorDark}"); }
-        }
-      } catch (e) {}
-    })();
-  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1036,9 +421,7 @@ let count = 0;
       logicalCanonical === "/" ? `${SITE}${LOCALE}/` : `${SITE}${LOCALE}${logicalCanonical}`;
     const title = route.titleOverride || formatTitle(route.title, route.path);
     const description = route.description;
-    const defaultOgImage = route.path === "/lab" || route.path.startsWith("/lab/")
-      ? "/og-images/og-lab.png"
-      : "/og-images/og-home.png";
+    const defaultOgImage = "/og-images/og-home.png";
     const ogImageUrl = /^(https?:)?\/\//.test(route.ogImage || "")
       ? route.ogImage
       : `${SITE}${route.ogImage || defaultOgImage}`;

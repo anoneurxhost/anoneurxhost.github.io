@@ -21,17 +21,10 @@ export type SeoSection = {
 
 export const SEO_SECTIONS: SeoSection[] = [
   { prefix: "/blacklink", label: "Black Link", words: ["Black Link", "Blacklink"] },
-  { prefix: "/internships", label: "Internships", words: ["Internships"] },
   { prefix: "/community", label: "Community", words: ["Anoneurx Community", "Community"] },
-  { prefix: "/hackathon", label: "Hackathon", words: ["Anoneurx Hackathon", "Hackathon"] },
-  { prefix: "/careers", label: "Careers", words: ["Careers"] },
-  { prefix: "/research", label: "Research", words: ["Anoneurx Research", "Research"] },
-  { prefix: "/astra", label: "ASTRA", words: ["ASTRA", "Astra"] },
   { prefix: "/people", label: "People", words: ["Anoneurx Team", "People"] },
   { prefix: "/arcadeum", label: "Arcadeum", words: ["Anoneurx Arcadeum", "Arcadeum"] },
   { prefix: "/connect", label: "Connect", words: ["Anoneurx Connect", "Connect"] },
-  { prefix: "/blogs", label: "Blog", words: ["Anoneurx Blog", "Blog"] },
-  { prefix: "/lab", label: "Lab", words: ["Anoneurx Lab", "Lab"] },
   { prefix: "/notes", label: "Notes", words: ["Notes"] },
 ];
 
