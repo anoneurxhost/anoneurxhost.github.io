@@ -39,7 +39,6 @@ const SEO_SECTIONS = [
   ["/people", "People", ["Anoneurx Team", "People"]],
   ["/arcadeum", "Arcadeum", ["Anoneurx Arcadeum", "Arcadeum"]],
   ["/connect", "Connect", ["Anoneurx Connect", "Connect"]],
-  ["/docs", "Documentation", ["Documentation", "Docs"]],
   ["/benchmark", "Benchmarks", ["Benchmarks", "Benchmark"]],
   ["/blogs", "Blog", ["Anoneurx Blog", "Blog"]],
   ["/lab", "Lab", ["Anoneurx Lab", "Lab"]],
@@ -341,56 +340,6 @@ const routes = [
     description: "Product updates, engineering deep-dives and community stories from Anoneurx.",
   },
   {
-    path: "/docs",
-    title: "Documentation Hub — Guides, API Reference & Deployment",
-    description:
-      "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS and ATLAS.",
-    jsonLd: [
-      {
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        name: "Anoneurx Documentation",
-        url: `${SITE}/docs`,
-        description:
-          "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs.",
-      },
-      {
-        "@context": "https://schema.org",
-        "@type": "BreadcrumbList",
-        itemListElement: [{ "@type": "ListItem", position: 1, name: "Docs", item: `${SITE}/docs` }],
-      },
-    ],
-  },
-  {
-    path: "/docs/getting-started",
-    title: "Getting Started — Anoneurx Documentation",
-    description:
-      "Install the Anoneurx toolchain, clone your first project and run it locally in under ten minutes.",
-  },
-  {
-    path: "/docs/api-reference",
-    title: "API Reference — Anoneurx Documentation",
-    description:
-      "Endpoints, request and response shapes, authentication and rate limits for the public Anoneurx APIs.",
-  },
-  {
-    path: "/docs/deployment",
-    title: "Deployment Guide — Anoneurx Documentation",
-    description:
-      "Build, configure and ship Anoneurx services to production, including environment and rollout guidance.",
-  },
-  {
-    path: "/docs/contributions",
-    title: "Contribution Guide — Anoneurx Documentation",
-    description:
-      "How to report issues, propose changes and land a first contribution across Anoneurx repositories.",
-  },
-  {
-    path: "/docs/atlas",
-    title: "ATLAS Documentation",
-    description: "ATLAS compiler and GPU renderer documentation — toolchain setup, language reference and backend notes.",
-  },
-  {
     path: "/benchmark",
     title: "Benchmarks — Anoneurx",
     description: "Reproducible benchmarks for Anoneurx systems, including LYNX search quality, latency, indexing and crawler performance.",
@@ -436,11 +385,6 @@ const routes = [
   { path: "/astra/philosophy", title: "ASTRA Principles — Honest, Consent-Based AI Development (Anoneurx Lab)", description: "Five principles ASTRA won't break: honesty, structural consent, capability before scale, transparency and safe self-improvement." },
   { path: "/astra/lab", title: "Anoneurx Lab — Home of ASTRA AI Research (Anoneurx Lab)", description: "ASTRA is built inside the Anoneurx Lab — the research lab behind open problems in AI, cyber-physical security, robotics and systems." },
   { path: "/astra/contribute", title: "Contribute to ASTRA — Open AI Research Roles (Anoneurx Lab)", description: "Contribute to ASTRA — open research problems, join the Anoneurx Lab, or review and critique the code and evaluation." },
-  {
-    path: "/docs/atlas",
-    title: "ATLAS Documentation — Anoneurx",
-    description: "Language specification, tutorials and compiler documentation for ATLAS.",
-  },
   {
     path: "/checkout",
     title: "Checkout — Anoneurx",
@@ -543,19 +487,9 @@ const routes = [
     description: "The cookies and browser storage used on the Aegis pages of anoneurx.com, and how to control them.",
   },
   {
-    path: "/support",
-    title: "Support — Anoneurx",
-    description: "Help, support, documentation and contact channels for Anoneurx.",
-  },
-  {
     path: "/notes",
     title: "Notes — Anoneurx",
     description: "Study notes, cheatsheets and reference material curated by Anoneurx.",
-  },
-  {
-    path: "/reportbug",
-    title: "Report a Bug — Anoneurx",
-    description: "Report a bug in any Anoneurx product.",
   },
   {
     path: "/opportunities/fellowships",
@@ -1181,7 +1115,7 @@ let count = 0;
   await browser.close();
   preview.kill();
 
-  // Pages that moved to opensource., university. and blackwall.anoneurx.com keep their old addresses
+  // Pages that moved to their own anoneurx.com subdomains keep their old addresses
   // as small redirect pages. Search engines treat an instant refresh as a permanent redirect.
   const moved = JSON.parse(readFileSync(resolve(__dirname, "moved-pages.json"), "utf-8"));
   for (const [oldPath, target] of Object.entries(moved)) {

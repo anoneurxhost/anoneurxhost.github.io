@@ -47,7 +47,7 @@ const ToDashboards = ({ keep = '' }: { keep?: string }) => {
 };
 
 /**
- * Open source, university and Black Wall pages have their own sites. Sends an old address to the
+ * Open source, university, Black Wall, docs, support and feedback pages have their own sites. Sends an old address to the
  * same page there: /blackwall/features -> blackwall.anoneurx.com/features. `under` and `from`
  * rewrite the start of the path first: /events/past -> /opensource/events/past.
  */
@@ -126,7 +126,6 @@ const PrivacyPolicy = React.lazy(() => import('./pages/legal/PrivacyPolicy'));
 const TermsOfService = React.lazy(() => import('./pages/legal/TermsOfService'));
 const Cookies = React.lazy(() => import('./pages/legal/Cookies'));
 const ProductPolicy = React.lazy(() => import('./pages/legal/ProductPolicy'));
-const Support = React.lazy(() => import('./pages/legal/Support'));
 const SubmittedProjects = React.lazy(() => import('./pages/projects/SubmittedProjects'));
 
 const CEOProfile = React.lazy(() => import('./pages/marketing/CEO'));
@@ -153,13 +152,6 @@ const AstraRoadmapPage = React.lazy(() => import('./pages/astra/AstraPages').the
 const AstraPhilosophyPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.PhilosophyPage })));
 const AstraLabPage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.LabPage })));
 const AstraContributePage = React.lazy(() => import('./pages/astra/AstraPages').then((m) => ({ default: m.ContributePage })));
-
-// Documentation subpages
-const DocsHub = React.lazy(() => import('./pages/docs/DocsHub'));
-const DocsGettingStarted = React.lazy(() => import('./pages/docs/GettingStarted'));
-const DocsApiReference = React.lazy(() => import('./pages/docs/ApiReference'));
-const DocsDeployment = React.lazy(() => import('./pages/docs/Deployment'));
-const DocsContributions = React.lazy(() => import('./pages/docs/ContributionsGuide'));
 const LynxBenchmarks = React.lazy(() => import('./pages/benchmark/LynxBenchmarks'));
 const BenchmarkHub = React.lazy(() => import('./pages/benchmark/BenchmarkHub'));
 const CommunityLeaderboard = React.lazy(() => import('./pages/community/Leaderboard'));
@@ -167,14 +159,8 @@ const CommunityForums = React.lazy(() => import('./pages/community/Forums'));
 const DiscussionCategory = React.lazy(() => import('./pages/community/DiscussionCategory'));
 const MentorshipApply = React.lazy(() => import('./pages/community/MentorshipApply'));
 
-// Docs subpages
-const ProjectDocs = React.lazy(() => import('./pages/docs/ProjectDocs'));
-
 const Notes = React.lazy(() => import('./pages/notes/Notes'));
 const Pay = React.lazy(() => import('./pages/payment/Pay'));
-const AtlasDocs = React.lazy(() => import('./pages/docs/AtlasDocs'));
-
-const ReportBug = React.lazy(() => import('./pages/bugs/ReportBug'));
 
 // New Pages
 const OtherOpportunities = React.lazy(() => import('./pages/career/OtherOpportunities'));
@@ -248,14 +234,16 @@ function App() {
                 <Route index element={<Index />} />
                 
                 {/* Open Source module */}
-                {/* Moved to their own sites (repos: anoneurx-opensource, anoneurx-university, anoneurx-blackwall) */}
+                {/* Moved to their own sites (repos: anoneurx-opensource, -university, -blackwall, -docs, -support, -feedback) */}
                 <Route path="opensource/*" element={<ToSite />} />
                 <Route path="university/*" element={<ToSite />} />
                 <Route path="courses/*" element={<ToSite />} />
                 <Route path="faculty/*" element={<ToSite />} />
                 <Route path="intern/*" element={<ToSite />} />
                 <Route path="blackwall/*" element={<ToSite />} />
-                <Route path="docs/blackwall" element={<ToSite />} />
+                <Route path="docs/*" element={<ToSite />} />
+                <Route path="support" element={<ToSite />} />
+                <Route path="reportbug/*" element={<ToSite />} />
                 <Route path="about" element={<About />} />
                 <Route path="sponsors" element={<Navigate to="/opensource/sponsors" replace />} />
                 <Route path="sponcers" element={<Navigate to="/opensource/sponsors" replace />} />
@@ -271,7 +259,6 @@ function App() {
                 <Route path="community/mentorship" element={<MentorshipApply />} />
                 <Route path="community/forums" element={<CommunityForums />} />
                 <Route path="community/forums/:categoryId" element={<DiscussionCategory />} />
-                <Route path="docs/project/:projectId" element={<ProjectDocs />} />
                 <Route path="contributions/*" element={<ToSite under="/opensource" />} />
 
                 <Route path="careers/submissions" element={<SubmittedProjects />} />
@@ -339,18 +326,8 @@ function App() {
                 <Route path="payment" element={<Navigate to="/checkout" replace />} />
                 <Route path="checkout" element={<Pay />} />
                 <Route path="notes" element={<Notes />} />
-                <Route path="docs" element={<DocsHub />} />
-                <Route path="docs/getting-started" element={<DocsGettingStarted />} />
-                <Route path="docs/api-reference" element={<DocsApiReference />} />
-                <Route path="docs/deployment" element={<DocsDeployment />} />
-                <Route path="docs/contributions" element={<DocsContributions />} />
-                <Route path="reportbug/:product" element={<ReportBug />} />
-                <Route path="reportbug" element={<ReportBug />} />
                 <Route path="blackwall/login" element={<ToAuth />} />
                 
-
-                {/* ATLAS language */}
-                <Route path="docs/atlas" element={<AtlasDocs />} />
 
                 <Route path="partnership-inquiry" element={<PartnershipInquiry />} />
                 <Route path="investment-opportunities" element={<InvestmentOpportunities />} />
@@ -376,7 +353,6 @@ function App() {
                 <Route path="operating-systems" element={<OperatingSystems />} />
                 <Route path="privacy" element={<PrivacyPolicy />} />
                 <Route path="terms" element={<TermsOfService />} />
-                <Route path="support" element={<Support />} />
                 <Route path="cookies" element={<Cookies />} />
                 {/* Per-product policies, e.g. /privacy/aegis (see pages/legal/products) */}
                 <Route path="privacy/:product" element={<ProductPolicy kind="privacy" />} />

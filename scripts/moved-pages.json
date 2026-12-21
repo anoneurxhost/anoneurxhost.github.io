@@ -112,5 +112,15 @@
   "/opensource/lynx/changelog": "https://opensource.anoneurx.com/lynx/changelog",
   "/opensource/repos/blackwall": "https://opensource.anoneurx.com/repos/blackwall",
   "/opensource/repos/authenticator": "https://opensource.anoneurx.com/repos/authenticator",
-  "/opensource/repos/lynx": "https://opensource.anoneurx.com/repos/lynx"
+  "/opensource/repos/lynx": "https://opensource.anoneurx.com/repos/lynx",
+  "/docs": "https://docs.anoneurx.com/",
+  "/docs/getting-started": "https://docs.anoneurx.com/getting-started",
+  "/docs/api-reference": "https://docs.anoneurx.com/api-reference",
+  "/docs/deployment": "https://docs.anoneurx.com/deployment",
+  "/docs/contributions": "https://docs.anoneurx.com/contributions",
+  "/docs/atlas": "https://docs.anoneurx.com/atlas",
+  "/docs/project/black-wall": "https://docs.anoneurx.com/project/black-wall",
+  "/support": "https://support.anoneurx.com/",
+  "/reportbug": "https://feedback.anoneurx.com/",
+  "/reportbug/blackwall": "https://feedback.anoneurx.com/blackwall"
 }

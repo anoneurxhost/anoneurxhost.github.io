@@ -13,7 +13,7 @@ A comprehensive searchable overview of all routes, features, and search capabili
 - **Contact** `/contact` - Contact form & support
 - **Privacy Policy** `/privacy` - Privacy terms
 - **Terms of Service** `/terms` - Service terms
-- **Support** `/support` - Support resources
+- **Support** `https://support.anoneurx.com/` - Support resources
 - **Cookies** `/cookies` - Cookie policy
 
 ### Key Products & Services
@@ -284,14 +284,14 @@ Visit documentation
 
 ### Documentation
 - **Documentation Hub** `/documentation` - Main docs
-- **Getting Started** `/docs/getting-started`
-- **API Reference** `/docs/api-reference`
-- **Deployment** `/docs/deployment`
-- **Project Docs** `/docs/project/:projectId`
+- **Getting Started** `https://docs.anoneurx.com/getting-started`
+- **API Reference** `https://docs.anoneurx.com/api-reference`
+- **Deployment** `https://docs.anoneurx.com/deployment`
+- **Project Docs** `https://docs.anoneurx.com/project/:projectId`
 
 ### ATLAS (Language)
 - **ATLAS Home** `/atlas` - ATLAS programming language
-- **ATLAS Docs** `/docs/atlas` - ATLAS documentation
+- **ATLAS Docs** `https://docs.anoneurx.com/atlas` - ATLAS documentation
 
 ---
 
@@ -378,7 +378,7 @@ Visit documentation
 - **AI** `/nexora-ai` - Nexora AI features
 - **Switch to Nexora** `/switch-to-nexora` - Migration guide
 - **Why Nexora** `/why-nexora` - Why choose Nexora
-- **Bug Reports** `/reportbug` & `/reportbug/:product` - Report bugs
+- **Bug Reports** `https://feedback.anoneurx.com/` & `https://feedback.anoneurx.com/:product` - Report bugs
 - **Nexora Login** `/nexora/login` - Nexora auth
 
 ---
@@ -579,7 +579,7 @@ Visit documentation
 
 ### Error & Utility
 - **404 Not Found** `*` (catch-all) - 404 error page
-- **Report Bug** `/reportbug` & `/reportbug/:product` - Bug report form
+- **Report Bug** `https://feedback.anoneurx.com/` & `https://feedback.anoneurx.com/:product` - Bug report form
 
 ---
 
@@ -672,7 +672,7 @@ Access payment/banking | `/pay/dashboard` (requires login)
 View research papers | `/research` (browse or search)
 Join the community | `/community` (forums, events, leaderboard)
 Contribute to open source | `https://opensource.anoneurx.com/contribute`
-Report a bug | `/reportbug/:product`
+Report a bug | `https://feedback.anoneurx.com/:product`
 Access my dashboard | `https://dashboards.anoneurx.com` (requires login)
 View my portal | `https://dashboards.anoneurx.com/portal` (requires login)
 

@@ -30,7 +30,6 @@ export const SEO_SECTIONS: SeoSection[] = [
   { prefix: "/people", label: "People", words: ["Anoneurx Team", "People"] },
   { prefix: "/arcadeum", label: "Arcadeum", words: ["Anoneurx Arcadeum", "Arcadeum"] },
   { prefix: "/connect", label: "Connect", words: ["Anoneurx Connect", "Connect"] },
-  { prefix: "/docs", label: "Documentation", words: ["Documentation", "Docs"] },
   { prefix: "/blogs", label: "Blog", words: ["Anoneurx Blog", "Blog"] },
   { prefix: "/lab", label: "Lab", words: ["Anoneurx Lab", "Lab"] },
   { prefix: "/notes", label: "Notes", words: ["Notes"] },

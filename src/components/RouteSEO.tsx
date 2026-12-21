@@ -213,12 +213,6 @@ const map: Record<string, Entry> = {
   "/community/forums": { title: "Community Forums", description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community." },
   "/blogs": { title: "Anoneurx Blog", description: "Product updates, engineering deep-dives and community stories from Anoneurx." },
   "/blogs/all": { title: "All Articles — Anoneurx Blog", description: "The full archive of Anoneurx blog posts across engineering, research and product." },
-  "/docs": { title: "Documentation Hub — Guides, API Reference & Deployment", description: "Documentation hub for Anoneurx — guides, API reference and deployment instructions, plus per-product docs for Black Wall OS and ATLAS." },
-  "/docs/getting-started": { title: "Getting Started — Anoneurx Documentation", description: "Install the Anoneurx toolchain, clone your first project and run it locally in under ten minutes." },
-  "/docs/api-reference": { title: "API Reference — Anoneurx Documentation", description: "Endpoints, request and response shapes, authentication and rate limits for the public Anoneurx APIs." },
-  "/docs/deployment": { title: "Deployment Guide — Anoneurx Documentation", description: "Build, configure and ship Anoneurx services to production, including environment and rollout guidance." },
-  "/docs/contributions": { title: "Contribution Guide — Anoneurx Documentation", description: "How to report issues, propose changes and land a first contribution across Anoneurx repositories." },
-  "/docs/atlas": { title: "ATLAS Documentation", description: "ATLAS compiler and GPU renderer documentation — toolchain setup, language reference and backend notes." },
   "/benchmark": { title: "Benchmarks — Anoneurx", description: "Reproducible benchmarks for Anoneurx systems, including LYNX search quality, latency, indexing and crawler performance.", image: "/og-images/og-image.png" },
   "/benchmark/lynx": { title: "LYNX Benchmarks — Anoneurx", description: "Standardized benchmarks for LYNX search quality, API latency, index building, crawler throughput and hardware baselines.", image: "/og-images/og-image.png" },
   "/research": {
@@ -273,7 +267,6 @@ const map: Record<string, Entry> = {
   "/auth": { title: "Sign in — Anoneurx", description: "Sign in to Anoneurx." },
   "/login": { title: "Log in — Anoneurx", description: "Log in to Anoneurx." },
   "/signup": { title: "Create your Anoneurx account", description: "Create a free Anoneurx account." },
-  "/reportbug": { title: "Report a Bug — Anoneurx", description: "Report a bug in any Anoneurx product." },
   "/verify": {
     title: "Verify Anoneurx Participation",
     description: "Verify Anoneurx internship credentials, hackathon participation, developer team applications, and program opportunity records in real time. Official Anoneurx verification portal.",
@@ -410,7 +403,6 @@ const patterns: { pattern: string; build: (params: Record<string, string | undef
     }),
   },
   { pattern: "/community/forums/:categoryId", build: (p) => ({ title: `Forum — ${p.categoryId}`, description: `Discussions in the ${p.categoryId} forum category.` }) },
-  { pattern: "/docs/project/:projectId", build: (p) => ({ title: `Docs — ${p.projectId}`, description: `Documentation for the ${p.projectId} project.` }) },
   { pattern: "/challenge/:challengeId", build: (p) => ({ title: `Challenge — ${p.challengeId}`, description: `Details for the ${p.challengeId} community challenge.` }) },
   ...(["privacy", "terms", "cookies"] as const).map((kind) => ({
     pattern: `/${kind}/:product`,
@@ -421,7 +413,6 @@ const patterns: { pattern: string; build: (params: Record<string, string | undef
         : { title: POLICY_TITLES[kind], description: "", canonicalPath: `/${kind}` };
     },
   })),
-  { pattern: "/reportbug/:product", build: (p) => ({ title: `Report a Bug — ${p.product}`, description: `Report a bug in ${p.product}.` }) },
   {
     pattern: "/blacklink",
     build: () => ({

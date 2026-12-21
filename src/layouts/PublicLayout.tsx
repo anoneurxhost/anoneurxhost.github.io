@@ -44,7 +44,7 @@ const PublicLayout = () => {
     || location.pathname === '/strategic-kpis';
 
   // Legal pages draw their own background in code (LegalBackground).
-  const isLegal = /^\/(privacy|terms|cookies|support)(\/|$)/.test(location.pathname);
+  const isLegal = /^\/(privacy|terms|cookies)(\/|$)/.test(location.pathname);
 
   // /contact draws its own full-page background.
   const currentBg = isLegal || location.pathname.replace(/\/+$/, '') === '/contact'
