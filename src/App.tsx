@@ -159,10 +159,11 @@ function App() {
                 <Route path="strategic-kpis" element={<ToSite />} />
                 <Route path="blogs/*" element={<ToSite />} />
                 <Route path="blog/*" element={<ToSite />} />
-                <Route path="checkout/*" element={<ToSite />} />
                 <Route path="aegis/*" element={<ToSite />} />
                 <Route path="astra/*" element={<ToSite />} />
-                <Route path="payment" element={<Navigate to="/checkout" replace />} />
+                {/* Until magic.anoneurx.com has its DNS record. Then: checkout/* -> <ToSite />, payment -> /checkout */}
+                <Route path="checkout/*" element={<Navigate to="/contact" replace />} />
+                <Route path="payment" element={<Navigate to="/contact" replace />} />
                 <Route path="about" element={<About />} />
                 <Route path="sponsors" element={<Navigate to="/opensource/sponsors" replace />} />
                 <Route path="sponcers" element={<Navigate to="/opensource/sponsors" replace />} />
