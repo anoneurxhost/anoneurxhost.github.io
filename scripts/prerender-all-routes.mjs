@@ -47,7 +47,7 @@ const cleanPageLabel = (raw, sectionWords, stripSection) => {
   let label = String(raw || "")
     .replace(/\s*[([][^)\]]*anoneurx[^)\]]*[)\]]\s*$/i, "")
     .replace(/\s[—–·|]+\s*anoneurx\b[^—–·|]*$/i, "")
-    .replace(/\s+anoneurx$/i, "")
+    .replace(/(\S+)\s+anoneurx$/i, (all, before) => (/^(at|of|with|from|by|to|for|about|in|on|join|contact|your|the|and)$/i.test(before) ? all : before))
     .replace(/\s*\|\s*anoneurx\s*$/i, "")
     .trim()
     .replace(/^anoneurx\s+/i, "")
@@ -66,6 +66,7 @@ const cleanPageLabel = (raw, sectionWords, stripSection) => {
 };
 
 const formatTitle = (t, pathname = "/") => {
+  if (pathname === "/") return "Anoneurx | Secure software and servers";
   const section = findSection(pathname);
   const isRoot = !section || pathname === section[0] || pathname === `${section[0]}/`;
   const label = cleanPageLabel(t, section?.[2], !isRoot);
@@ -78,7 +79,7 @@ const routes = [
   {
     path: "/",
     title: "Anoneurx",
-    description: "Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research.",
+    description: "Secure software and servers for small organizations. Makers of Black Wall, Black Link and Aegis.",
     ogImage: "/og-images/og-home.png",
     jsonLd: [
       {
@@ -156,8 +157,8 @@ const routes = [
   },
   {
     path: "/ceo",
-    title: "Muhammad Qasim — Founder & CEO of Anoneurx",
-    description: "Meet Muhammad Qasim, founder and CEO of Anoneurx — vision, leadership message, milestones and focus areas.",
+    title: "Muhammad Qasim — Founder & CEO",
+    description: "Founder and CEO of Anoneurx. What I build, and how to reach me.",
   },
   {
     path: "/community/leaderboard",

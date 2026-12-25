@@ -71,7 +71,7 @@ const map: Record<string, Entry> = {
   "/": {
     title: "Anoneurx",
     description:
-      "Anoneurx builds Black Wall OS and the ASTRA research lab, and maintains open source developer tools and published research.",
+      "Secure software and servers for small organizations. Makers of Black Wall, Black Link and Aegis.",
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -191,8 +191,8 @@ const map: Record<string, Entry> = {
   },
 
   "/ceo": {
-    title: "Muhammad Qasim — Founder & CEO of Anoneurx",
-    description: "Meet Muhammad Qasim, founder and CEO of Anoneurx — vision, leadership message, milestones and focus areas.",
+    title: "Muhammad Qasim — Founder & CEO",
+    description: "Founder and CEO of Anoneurx. What I build, and how to reach me.",
     jsonLd: [
       PERSON("Muhammad Qasim", "/ceo", "Founder & Chief Executive Officer"),
       BREADCRUMB([{ name: "Anoneurx", item: "/" }, { name: "CEO", item: "/ceo" }]),
