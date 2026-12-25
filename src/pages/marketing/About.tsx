@@ -3,10 +3,10 @@ import PageTransition from "@/components/PageTransition";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import {
-  Mail, ArrowRight, Award, Users, Rocket, Target, Globe, TrendingUp, Star,
-  Building2, Heart, Briefcase, ExternalLink
+  Mail, ArrowRight, Award, Users, Rocket, Target, Star,
+  Building2, Heart, Briefcase
 } from "lucide-react";
-import { Card, CardHeader, CardTitle, CardContent, CardDescription } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { motion } from "framer-motion";
 
@@ -19,17 +19,7 @@ const About = () => {
   const milestones = [
     { year: "2018", title: "Company Founded", description: "Started with a vision to revolutionize technology", icon: <Rocket className="w-6 h-6" /> },
     { year: "2019", title: "First AI Breakthrough", description: "Developed cutting-edge machine learning algorithms", icon: <Star className="w-6 h-6" /> },
-    { year: "2020", title: "Global Expansion", description: "Expanded operations to multiple countries", icon: <Globe className="w-6 h-6" /> },
     { year: "2021", title: "Space Technology", description: "Launched space technology division", icon: <Target className="w-6 h-6" /> },
-    { year: "2022", title: "100+ Team Members", description: "Reached significant team milestone", icon: <Users className="w-6 h-6" /> },
-    { year: "2023", title: "Industry Recognition", description: "Won multiple technology innovation awards", icon: <Award className="w-6 h-6" /> },
-  ];
-
-  const achievements = [
-    { icon: <Award className="w-8 h-8 text-yellow-400" />, title: "25+ Industry Awards", description: "Recognition for innovation excellence" },
-    { icon: <Users className="w-8 h-8 text-blue-400" />, title: "250+ Team Members", description: "Growing global talent network" },
-    { icon: <TrendingUp className="w-8 h-8 text-green-400" />, title: "98% Client Satisfaction", description: "Exceptional service delivery" },
-    { icon: <Globe className="w-8 h-8 text-blue-400" />, title: "15+ Countries", description: "Global presence and impact" },
   ];
 
   const values = [
@@ -37,13 +27,6 @@ const About = () => {
     { title: "Open Collaboration", icon: Users, description: "We believe great work happens through transparent communication and cross-functional teamwork." },
     { title: "Quality & Security", icon: Award, description: "Every line of code is reviewed, tested, and secured. We never compromise on quality." },
     { title: "Impact Driven", icon: Target, description: "We measure success by the real-world impact our solutions create for people and organizations." },
-  ];
-
-  const stats = [
-    { label: "Founded", value: "2018" },
-    { label: "Team Members", value: "250+" },
-    { label: "Projects Delivered", value: "120+" },
-    { label: "Countries Served", value: "15+" },
   ];
 
   return (
@@ -62,16 +45,6 @@ const About = () => {
               <p className="text-lg text-white/60 max-w-2xl mx-auto mb-12">
                 Anoneurx is a technology company pioneering the future with intelligent software, AI-driven solutions, and user-first digital products.
               </p>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto">
-                {stats.map(s => (
-                  <Card key={s.label} className="bg-white/[0.03] backdrop-blur-2xl border-white/[0.08]">
-                    <CardContent className="p-5 text-center">
-                      <p className="text-2xl font-bold text-white">{s.value}</p>
-                      <p className="text-xs text-white/40">{s.label}</p>
-                    </CardContent>
-                  </Card>
-                ))}
-              </div>
             </motion.div>
           </div>
         </section>
@@ -153,28 +126,6 @@ const About = () => {
                   </motion.div>
                 ))}
               </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Achievements */}
-        <section className="py-20 px-4">
-          <div className="container mx-auto max-w-6xl">
-            <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp}>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white mb-10 text-center">Our Achievements</h2>
-            </motion.div>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {achievements.map((a, i) => (
-                <motion.div key={i} initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} transition={{ delay: i * 0.08 }}>
-                  <Card className="bg-white/[0.03] backdrop-blur-2xl border-white/[0.08] text-center">
-                    <CardContent className="p-6">
-                      <div className="flex justify-center mb-4">{a.icon}</div>
-                      <h3 className="text-lg font-semibold text-white mb-2">{a.title}</h3>
-                      <p className="text-sm text-white/50">{a.description}</p>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              ))}
             </div>
           </div>
         </section>

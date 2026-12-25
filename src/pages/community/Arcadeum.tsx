@@ -20,8 +20,6 @@ const companies = [
 const stats = [
   { label: "Companies", value: "8" },
   { label: "Combined Revenue", value: "$122M+" },
-  { label: "Employees", value: "1.2K+" },
-  { label: "Countries", value: "40+" },
 ];
 
 const iconMap: Record<string, any> = {
@@ -60,7 +58,7 @@ const Arcadeum = () => {
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-10 max-w-3xl mx-auto">
+            <div className="grid grid-cols-2 gap-3 mt-10 max-w-md mx-auto">
               {stats.map((s, i) => (
                 <motion.div key={s.label} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 + i * 0.05 }}>
                   <Card className="bg-white/[0.03] border-white/[0.08] backdrop-blur-2xl">
