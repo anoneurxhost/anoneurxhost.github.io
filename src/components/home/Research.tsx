@@ -58,8 +58,8 @@ export const Research: React.FC = () => {
                 Pioneering intelligent systems &amp; hardware foundations
               </motion.h3>
               <motion.p variants={reveal} custom={2} className="text-base font-light leading-relaxed text-white/65">
-                We research intelligent systems, security and hardware, and share our work with the open-source
-                software ecosystem.
+                We explore operating systems, security and AI, and share what we learn openly. Published work will
+                appear in the research hub, with authors and links.
               </motion.p>
               <motion.div variants={reveal} custom={3} className="pt-2">
                 <Link

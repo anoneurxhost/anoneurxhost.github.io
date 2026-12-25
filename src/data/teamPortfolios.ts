@@ -128,10 +128,7 @@ export const teamPortfolios: Record<string, TeamPortfolio> = {
       { title: 'Speaker', description: 'Spoke at multiple global developer conferences on OS and AI.' },
       { title: 'Community', description: 'Organizes Anoneurx open-source community meetups.' },
     ],
-    testimonials: [
-      { name: 'Sarah Lee', role: 'CTO, FintechCo', quote: 'Qasim is one of the rare engineers who can move seamlessly from kernel to UI.' },
-      { name: 'Aman Verma', role: 'Engineering Lead', quote: 'Exceptional clarity of thought and shipping speed. A force multiplier.' },
-    ],
+    testimonials: [],
     stats: [
       { label: 'Years of Experience', value: '7+' },
       { label: 'Projects Shipped', value: '40+' },

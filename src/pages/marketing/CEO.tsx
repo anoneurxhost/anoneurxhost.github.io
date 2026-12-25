@@ -1,30 +1,26 @@
-import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
-import { AnimatePresence, motion, useInView, useReducedMotion, useSpring } from "framer-motion";
-import { ArrowUpRight, Check, Copy, Server, ShieldCheck } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { motion, useInView, useReducedMotion } from "framer-motion";
+import { Server, ShieldCheck } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import SEO from "@/components/SEO";
+import { CORAL, EmailButton, Mark, Portrait, ProfileStyles, RowList, type Row } from "@/components/people/ProfileKit";
 import { teamPortfolios } from "@/data/teamPortfolios";
-import logo from "@/assets/logo.jpeg";
 import signature from "@/assets/documents/signature-qasim.png";
 
 const ceo = teamPortfolios.muhammadqasim;
 
-// Colours come from the portrait: the hoodie, the hair, and the white it sits on.
-const CORAL = "#ee8a74";
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const Mark = ({ className }: { className?: string }) => <img src={logo} alt="" width={265} height={308} className={`w-auto ${className}`} />;
-
 /** What I'm working on. `screen` shows on the laptop while the row is pointed at, focused or in the middle of the screen. */
-const WORK: { id: string; name: string; text: string; status: string; href: string; screen: ReactNode }[] = [
+const WORK: Row[] = [
   {
     id: "blackwall",
     name: "Black Wall",
     text: "An operating system written from scratch in Rust, kernel included. It starts, it gives you a shell, and you can read every line of it.",
     status: "Open source, early",
     href: "https://github.com/anoneurx/blackwall",
-    screen: <span className="font-mono text-[13px]">blackwall&gt;<span className="ceo-caret">_</span></span>,
+    screen: <span className="font-mono text-[13px]">blackwall&gt;<span className="profile-caret">_</span></span>,
   },
   {
     id: "blacklink",
@@ -65,80 +61,6 @@ const LINKS = [
   ["X", ceo.twitter],
 ].filter((l): l is [string, string] => !!l[1]);
 
-/** The portrait leans towards the pointer, and its laptop shows `screen`. */
-const Portrait = ({ screen, id }: { screen: ReactNode; id: string }) => {
-  const reduce = useReducedMotion();
-  const rotate = useSpring(0, { stiffness: 90, damping: 14 });
-  const y = useSpring(0, { stiffness: 260, damping: 12 });
-
-  useEffect(() => {
-    if (reduce) return;
-    const lean = (e: globalThis.PointerEvent) => e.pointerType === "mouse" && rotate.set((e.clientX / window.innerWidth - 0.3) * 5);
-    window.addEventListener("pointermove", lean);
-    return () => window.removeEventListener("pointermove", lean);
-  }, [reduce, rotate]);
-
-  // A small bounce whenever something new comes up on the laptop.
-  useEffect(() => {
-    if (reduce) return;
-    y.set(-7);
-    const back = window.setTimeout(() => y.set(0), 110);
-    return () => window.clearTimeout(back);
-  }, [id, reduce, y]);
-
-  return (
-    <motion.div style={{ rotate, y, transformOrigin: "50% 92%" }} className="relative w-[min(370px,78vw)] mix-blend-multiply">
-      <img src={ceo.photo} alt={`Illustration of ${ceo.name} sitting with a laptop`} width={370} height={409} className="block h-auto w-full [mask-image:linear-gradient(to_right,transparent,#000_14%,#000_92%,transparent)]" />
-      <div className="absolute left-[25.5%] top-[58.5%] grid h-[21.5%] w-[43%] place-items-center overflow-hidden text-[#5b2a20]" aria-hidden="true">
-        <AnimatePresence mode="wait" initial={false}>
-          <motion.div
-            key={id}
-            initial={reduce ? false : { opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -14 }}
-            transition={{ duration: 0.16 }}
-          >
-            {screen}
-          </motion.div>
-        </AnimatePresence>
-      </div>
-    </motion.div>
-  );
-};
-
-const EmailButton = () => {
-  const [copied, setCopied] = useState(false);
-  const timer = useRef(0);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(ceo.email);
-    } catch {
-      window.location.href = `mailto:${ceo.email}`;
-      return;
-    }
-    setCopied(true);
-    window.clearTimeout(timer.current);
-    timer.current = window.setTimeout(() => setCopied(false), 2000);
-  };
-  const Icon = copied ? Check : Copy;
-  return (
-    <button
-      type="button"
-      onClick={copy}
-      aria-label={`Copy ${ceo.email}`}
-      className="group inline-flex h-12 items-center gap-3 rounded-full bg-[#2b2c30] pl-5 pr-4 text-[15px] font-medium text-white transition-transform duration-150 hover:bg-[#3a3b40] active:scale-[0.97]"
-    >
-      <span className="grid" aria-live="polite">
-        {/* Both labels take up the same space, so the button doesn't change size. */}
-        <span className={`col-start-1 row-start-1 transition duration-200 ${copied ? "-translate-y-2 opacity-0" : ""}`} aria-hidden={copied}>{ceo.email}</span>
-        <span className={`col-start-1 row-start-1 transition duration-200 ${copied ? "" : "translate-y-2 opacity-0"}`} aria-hidden={!copied}>Copied</span>
-      </span>
-      <Icon className="h-4 w-4 transition-transform duration-200 group-hover:scale-110" />
-    </button>
-  );
-};
-
 const LahoreTime = () => {
   const [now, setNow] = useState<string | null>(null);
   useEffect(() => {
@@ -175,10 +97,8 @@ const Signature = () => {
 
 const CEO = () => {
   const reduce = useReducedMotion();
-  const [inView, setInView] = useState<string | null>(null);
-  const [pointed, setPointed] = useState<string | null>(null);
-  const active = WORK.find((w) => w.id === (pointed ?? inView));
-  const point = (id: string | null) => (e: PointerEvent) => e.pointerType === "mouse" && setPointed(id);
+  const [activeId, setActiveId] = useState<string | null>(null);
+  const active = WORK.find((w) => w.id === activeId);
   const rise = (delay: number) => ({
     initial: reduce ? false : { opacity: 0, y: 18 },
     animate: { opacity: 1, y: 0 },
@@ -204,17 +124,8 @@ const CEO = () => {
           sameAs: LINKS.map(([, href]) => href),
         }}
       />
-      {/* The site's dark theme colours every tag. Undo that here, at a weight that lets the classes below win. */}
-      <style>{`
-        :where(.ceo-page) :is(h1, h2, p, span, div, li, dt, dd, a) { color: inherit; }
-        .ceo-page ::selection { background: ${CORAL}; color: #2b2c30; }
-        .ceo-page :focus-visible { outline-color: #2b2c30; outline-offset: 4px; }
-        .ceo-caret { animation: ceo-caret 1.1s steps(1) infinite; }
-        @keyframes ceo-caret { 50% { opacity: 0; } }
-        @media (prefers-reduced-motion: reduce) { .ceo-caret { animation: none; } }
-      `}</style>
-
-      <div className="ceo-page bg-white text-[#2b2c30]">
+      <ProfileStyles />
+      <div className="profile-page bg-white text-[#2b2c30]">
         <div className="lg:grid lg:grid-cols-[42%_1fr]">
           <div className="flex flex-col bg-[#f1f2f3] lg:sticky lg:top-0 lg:h-screen">
             <Link to="/" className="group inline-flex items-center gap-2.5 self-start p-6 text-[15px] font-semibold sm:p-8">
@@ -238,7 +149,7 @@ const CEO = () => {
                 Founder &amp; CEO. I work from <LahoreTime />.
               </motion.p>
               <motion.div {...rise(0.3)} className="mt-10 flex flex-wrap items-center gap-x-7 gap-y-5">
-                <EmailButton />
+                <EmailButton email={ceo.email} />
                 {LINKS.map(([name, href]) => (
                   <a key={name} href={href} target="_blank" rel="noreferrer" className="group relative py-2 text-[15px] font-medium">
                     {name}
@@ -250,32 +161,7 @@ const CEO = () => {
 
             <section aria-labelledby="work" className="pb-24 lg:pb-36">
               <h2 id="work" className="text-3xl font-semibold tracking-[-0.03em] sm:text-4xl">What I'm working on</h2>
-              <ul className="group/list mt-8 border-t border-[#d9dbde]">
-                {WORK.map((w) => (
-                  <motion.li key={w.id} onViewportEnter={() => setInView(w.id)} onViewportLeave={() => setInView((v) => (v === w.id ? null : v))} viewport={{ margin: "-48% 0px -48% 0px" }} className="border-b border-[#d9dbde]">
-                    <a
-                      href={w.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      onPointerEnter={point(w.id)}
-                      onPointerLeave={point(null)}
-                      onFocus={() => setPointed(w.id)}
-                      onBlur={() => setPointed(null)}
-                      className="group relative block overflow-hidden py-8 transition-[padding] duration-300 ease-out hover:px-6 focus-visible:px-6"
-                    >
-                      <span className="absolute inset-0 origin-bottom scale-y-0 transition-transform duration-300 ease-out group-hover:scale-y-100 group-focus-visible:scale-y-100" style={{ background: CORAL }} />
-                      <span className="relative block">
-                        <span className="flex items-start justify-between gap-6">
-                          <span className="text-2xl font-semibold tracking-[-0.025em] sm:text-[1.75rem]">{w.name}</span>
-                          <ArrowUpRight className="mt-1 h-6 w-6 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" strokeWidth={1.75} />
-                        </span>
-                        <span className="mt-3 block max-w-[52ch] text-[17px] leading-relaxed text-[#4b4d53] transition-colors group-hover:text-[#2b2c30] group-focus-visible:text-[#2b2c30]">{w.text}</span>
-                        <span className="mt-4 block text-sm font-medium">{w.status}</span>
-                      </span>
-                    </a>
-                  </motion.li>
-                ))}
-              </ul>
+              <RowList rows={WORK} onActive={setActiveId} />
             </section>
 
             <section aria-labelledby="rules" className="pb-24 lg:pb-36">
@@ -298,7 +184,7 @@ const CEO = () => {
               <p className="max-w-[22ch] text-balance text-[clamp(2rem,4.4vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.04em]">
                 If something here is useful to you, or wrong, write to me.
               </p>
-              <div className="mt-10"><EmailButton /></div>
+              <div className="mt-10"><EmailButton email={ceo.email} /></div>
             </div>
             <Signature />
           </div>

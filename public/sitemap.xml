@@ -10,7 +10,6 @@
   <url><loc>https://anoneurx.com/en-us/blockchain-systems</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/operating-systems</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/space-projects</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://anoneurx.com/en-us/arcadeum</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
 
   <!-- UNIFIED VERIFICATION PORTAL -->
   <url><loc>https://anoneurx.com/en-us/verify</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.9</priority></url>
@@ -22,6 +21,17 @@
   <url><loc>https://anoneurx.com/en-us/blacklink/security</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://anoneurx.com/en-us/blacklink/agent</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/blacklink/docs</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/introduction</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/installation</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/first-connection</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/dashboard</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/two-factor</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/account</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/configuration</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/updating</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/uninstalling</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/troubleshooting</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://anoneurx.com/en-us/blacklink/docs/cli</loc><changefreq>monthly</changefreq><lastmod>2026-12-17</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/blacklink/pricing</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/blacklink/status</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
   <url><loc>https://anoneurx.com/en-us/blacklink/changelog</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
@@ -29,9 +39,7 @@
   <!-- COMMUNITY & PEOPLE -->
   <url><loc>https://anoneurx.com/en-us/people</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.8</priority></url>
   <url><loc>https://anoneurx.com/en-us/ceo</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.7</priority></url>
-  <url><loc>https://anoneurx.com/en-us/community/leaderboard</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
   <url><loc>https://anoneurx.com/en-us/community/mentorship</loc><changefreq>monthly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
-  <url><loc>https://anoneurx.com/en-us/community/forums</loc><changefreq>weekly</changefreq><lastmod>2026-09-16</lastmod><priority>0.6</priority></url>
 
   <!-- LEGAL & POLICIES -->
   <url><loc>https://anoneurx.com/en-us/privacy</loc><changefreq>yearly</changefreq><lastmod>2026-09-16</lastmod><priority>0.5</priority></url>

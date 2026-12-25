@@ -42,7 +42,6 @@ const Footer = () => {
         { name: "Careers", path: "/careers" },
         { name: "Interns", path: "/intern" },
         { name: "Collaboration", path: "/collaboration" },
-        { name: "Blog", path: "/blogs" },
       ]
     },
     {

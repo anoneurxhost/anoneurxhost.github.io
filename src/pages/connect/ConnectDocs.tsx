@@ -1,89 +1,79 @@
+import { Link } from "react-router-dom";
+import { ArrowRight, BookOpen, LayoutDashboard, Wrench } from "lucide-react";
 import SectionHeading from "./components/SectionHeading";
-import { FolderOpen, BookOpen, Code, Shield, Wrench } from "lucide-react";
+import { Cmd } from "./docs/DocsKit";
+import { DOCS, DOC_GROUPS, docPath } from "./docs/registry";
+import { INSTALL_CMD } from "./docs/guides/GettingStarted";
 
-const categories = [
-  {
-    title: "Getting Started",
-    icon: BookOpen,
-    items: [
-      { name: "Introduction", path: "/blacklink/docs" },
-      { name: "Installation", path: "/blacklink/agent" },
-      { name: "First Connection", path: "/blacklink/agent" },
-      { name: "Dashboard", path: "https://blacklink.anoneurx.com/" },
-    ],
-  },
-  {
-    title: "Agent",
-    icon: Wrench,
-    items: [
-      { name: "Installation", path: "/blacklink/agent" },
-      { name: "Configuration", path: "/blacklink/docs" },
-      { name: "Authentication", path: "/blacklink/security" },
-      { name: "Updates", path: "/blacklink/agent" },
-      { name: "Troubleshooting", path: "/blacklink/agent" },
-    ],
-  },
-  {
-    title: "Server Management",
-    icon: FolderOpen,
-    items: [
-      { name: "Terminal", path: "https://blacklink.anoneurx.com/terminal" },
-      { name: "Files", path: "https://blacklink.anoneurx.com/" },
-      { name: "Processes", path: "https://blacklink.anoneurx.com/" },
-      { name: "Services", path: "https://blacklink.anoneurx.com/" },
-      { name: "Logs", path: "https://blacklink.anoneurx.com/" },
-      { name: "Network", path: "https://blacklink.anoneurx.com/" },
-    ],
-  },
-  {
-    title: "Security",
-    icon: Shield,
-    items: [
-      { name: "Security Model", path: "/blacklink/security" },
-      { name: "Permissions", path: "/blacklink/security" },
-      { name: "Sessions", path: "/blacklink/security" },
-      { name: "Audit Logs", path: "/blacklink/security" },
-    ],
-  },
-  {
-    title: "Developers",
-    icon: Code,
-    items: [
-      { name: "Agent Protocol", path: "/blacklink/docs" },
-      { name: "Integration", path: "/blacklink/docs" },
-      { name: "Extensions", path: "/blacklink/docs" },
-    ],
-  },
-];
+const groupIcons = {
+  "Getting started": BookOpen,
+  "Using Black Link": LayoutDashboard,
+  Operating: Wrench,
+} as const;
 
 const ConnectDocs = () => (
   <div className="flex flex-col">
-    <section className="relative pt-20 pb-16 px-4 sm:pt-28 sm:pb-24">
+    <section className="relative px-4 pb-16 pt-20 sm:pb-24 sm:pt-28">
       <div className="container-responsive">
         <SectionHeading
           eyebrow="Docs"
           title="Documentation."
-          description="Everything you need to install, configure and integrate Anoneurx Connect. New categories will be added as features ship."
+          description="Install Black Link on your server, sign in, and manage it from your browser — over a direct, encrypted connection."
         />
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {categories.map((cat) => (
-            <div key={cat.title} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:shadow-violet-500/5 hover:border-violet-300 dark:border-white/[0.06] dark:bg-white/[0.02] dark:shadow-none dark:hover:border-blue-500/30 dark:hover:bg-white/[0.04]">
-              <div className="flex items-center gap-2">
-                <cat.icon className="h-5 w-5 text-violet-700 dark:text-blue-400" />
-                <h3 className="text-lg font-semibold text-slate-900 dark:text-white">{cat.title}</h3>
-              </div>
-              <ul className="mt-4 space-y-2">
-                {cat.items.map((item) => (
-                  <li key={item.name}>
-                    <a href={item.path} className="text-sm text-slate-500 transition-colors hover:text-slate-900 dark:text-slate-400 dark:hover:text-white">
-                      {item.name}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+
+        <div className="mx-auto mt-12 max-w-3xl rounded-2xl border border-violet-200 bg-white p-6 shadow-sm sm:p-8">
+          <p className="text-xs font-semibold uppercase tracking-widest text-violet-700">Quick start</p>
+          <h2 className="mt-2 text-xl font-semibold text-slate-900">Up and running in two commands</h2>
+          <p className="mt-2 text-sm text-slate-500">On your Linux server: install, then create your account.</p>
+          <Cmd label="On your server">{`${INSTALL_CMD}\nsudo blacklink`}</Cmd>
+          <p className="mt-4 text-sm text-slate-500">
+            Then sign in with the address, username and password it prints.{" "}
+            <Link to={docPath("installation")} className="font-medium text-violet-700 hover:underline">
+              Full installation guide
+            </Link>
+          </p>
         </div>
+
+        <div className="mt-12 grid gap-6 lg:grid-cols-3">
+          {DOC_GROUPS.map((group) => {
+            const Icon = groupIcons[group];
+            return (
+              <div key={group} className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <div className="flex items-center gap-2">
+                  <Icon className="h-5 w-5 text-violet-700" />
+                  <h3 className="text-lg font-semibold text-slate-900">{group}</h3>
+                </div>
+                <ul className="mt-4 space-y-1">
+                  {DOCS.filter((d) => d.group === group).map((d) => (
+                    <li key={d.slug}>
+                      <Link
+                        to={docPath(d.slug)}
+                        className="group -mx-2 block rounded-lg px-2 py-2 transition-colors hover:bg-violet-50"
+                      >
+                        <span className="flex items-center justify-between text-sm font-medium text-slate-800 group-hover:text-violet-800">
+                          {d.title}
+                          <ArrowRight className="h-3.5 w-3.5 opacity-0 transition-opacity group-hover:opacity-100" />
+                        </span>
+                        <span className="mt-0.5 block text-xs leading-5 text-slate-500">{d.description}</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+
+        <p className="mt-10 text-center text-sm text-slate-500">
+          How it's built and why it's safe:{" "}
+          <Link to="/blacklink/how-it-works" className="font-medium text-violet-700 hover:underline">
+            How it works
+          </Link>{" "}
+          ·{" "}
+          <Link to="/blacklink/security" className="font-medium text-violet-700 hover:underline">
+            Security
+          </Link>
+        </p>
       </div>
     </section>
   </div>

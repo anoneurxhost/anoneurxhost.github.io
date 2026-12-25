@@ -152,8 +152,8 @@ const routes = [
   },
   {
     path: "/people",
-    title: "Anoneurx Team — Engineers, Researchers & Designers",
-    description: "Meet the engineers, researchers and designers of Anoneurx across every department.",
+    title: "People — Anoneurx",
+    description: "Meet the people behind Anoneurx, and see how to join in.",
   },
   {
     path: "/ceo",
@@ -161,19 +161,9 @@ const routes = [
     description: "Founder and CEO of Anoneurx. What I build, and how to reach me.",
   },
   {
-    path: "/community/leaderboard",
-    title: "Community Leaderboard — Anoneurx",
-    description: "Top Anoneurx community contributors ranked by activity and impact.",
-  },
-  {
     path: "/community/mentorship",
     title: "Mentorship Program — Anoneurx",
     description: "Apply for the Anoneurx mentorship program and grow alongside experienced engineers.",
-  },
-  {
-    path: "/community/forums",
-    title: "Community Forums — Anoneurx",
-    description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community.",
   },
   {
     path: "/artificial-intelligence",
@@ -204,11 +194,6 @@ const routes = [
     path: "/operating-systems",
     title: "Operating Systems — Anoneurx",
     description: "Every operating system from Anoneurx — Black Wall, Black Wall Server and more.",
-  },
-  {
-    path: "/arcadeum",
-    title: "Anoneurx Arcadeum",
-    description: "Anoneurx Arcadeum — indie games, engines and creator tools.",
   },
   {
     path: "/privacy",
@@ -275,6 +260,61 @@ const routes = [
     path: "/blacklink/docs",
     title: "Documentation — Anoneurx Black Link",
     description: "Guides and references for installing, configuring and integrating Anoneurx Black Link.",
+  },
+  {
+    path: "/blacklink/docs/introduction",
+    title: "Introduction \u2014 Black Link Docs",
+    description: "What Black Link is, how your browser connects directly to your server, and what you need.",
+  },
+  {
+    path: "/blacklink/docs/installation",
+    title: "Installation \u2014 Black Link Docs",
+    description: "Install the signed Black Link agent and console on a Linux server with one command.",
+  },
+  {
+    path: "/blacklink/docs/first-connection",
+    title: "First connection \u2014 Black Link Docs",
+    description: "Create your account on the server and sign in to the dashboard for the first time.",
+  },
+  {
+    path: "/blacklink/docs/dashboard",
+    title: "Using the dashboard \u2014 Black Link Docs",
+    description: "A tour of every dashboard page: monitoring, terminal, firewall, users, security center and automation.",
+  },
+  {
+    path: "/blacklink/docs/two-factor",
+    title: "Two-factor authentication \u2014 Black Link Docs",
+    description: "Require an authenticator-app code to sign in, and keep recovery codes for emergencies.",
+  },
+  {
+    path: "/blacklink/docs/account",
+    title: "Your account \u2014 Black Link Docs",
+    description: "Change or reset your Black Link password and sign out every session.",
+  },
+  {
+    path: "/blacklink/docs/configuration",
+    title: "Configuration \u2014 Black Link Docs",
+    description: "Change the console's IP, port or certificate, and find every Black Link file on the server.",
+  },
+  {
+    path: "/blacklink/docs/updating",
+    title: "Updating \u2014 Black Link Docs",
+    description: "Update the Black Link agent and console to the latest signed release.",
+  },
+  {
+    path: "/blacklink/docs/uninstalling",
+    title: "Uninstalling \u2014 Black Link Docs",
+    description: "Remove Black Link and its data from a server completely.",
+  },
+  {
+    path: "/blacklink/docs/troubleshooting",
+    title: "Troubleshooting \u2014 Black Link Docs",
+    description: "Fixes for connection, certificate, sign-in and agent problems.",
+  },
+  {
+    path: "/blacklink/docs/cli",
+    title: "Command reference \u2014 Black Link Docs",
+    description: "Every blacklink command you can run on the server.",
   },
   {
     path: "/blacklink/pricing",

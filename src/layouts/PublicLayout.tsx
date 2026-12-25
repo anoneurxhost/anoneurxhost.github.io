@@ -36,8 +36,11 @@ const PublicLayout = () => {
   // Legal pages draw their own background in code (LegalBackground).
   const isLegal = /^\/(privacy|terms|cookies)(\/|$)/.test(location.pathname);
 
+  // The CEO and People pages are plain white, with no background image.
+  const isPlainPage = /^\/(ceo|people)\/?$/.test(location.pathname);
+
   // /contact draws its own full-page background.
-  const currentBg = isLegal || location.pathname.replace(/\/+$/, '') === '/contact'
+  const currentBg = isLegal || isPlainPage || location.pathname.replace(/\/+$/, '') === '/contact'
     ? null
     : isAbout
     ? { desktop: images.fluidWaves, mobile: images.fluidWaves }
@@ -46,16 +49,14 @@ const PublicLayout = () => {
 
   const isAuthPage = ['/auth', '/login', '/signup'].includes(location.pathname);
   const isVerifyPage = location.pathname === '/intern/verify' || location.pathname === '/verify';
-  const isProfilePage = location.pathname === '/ceo'
-    || (location.pathname.startsWith('/people/') && location.pathname !== '/people')
-;
+  const isProfilePage = isPlainPage || location.pathname.startsWith('/people/');
   const path = location.pathname.replace(/\/+$/, '') || '/';
   // The contact page is a full-bleed experience with its own home link.
   const isContactPage = path === '/contact';
   const hideNavAndFooter = isAuthPage || isProfilePage || isVerifyPage || isContactPage;
 
   return (
-    <div className="min-h-screen relative">
+    <div className={`min-h-screen relative ${isPlainPage ? "bg-white" : ""}`}>
       {/* Fixed Background */}
       {currentBg && (
         <div 

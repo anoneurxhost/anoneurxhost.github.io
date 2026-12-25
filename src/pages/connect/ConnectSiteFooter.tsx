@@ -24,9 +24,10 @@ const ConnectSiteFooter = ({ dark }: ConnectSiteFooterProps) => {
       title: "Resources",
       links: [
         { name: "Documentation", path: "/blacklink/docs" },
-        { name: "Installation", path: "/blacklink/agent" },
+        { name: "Installation", path: "/blacklink/docs/installation" },
+        { name: "Usage guide", path: "/blacklink/docs/dashboard" },
         { name: "Security", path: "/blacklink/security" },
-        { name: "Troubleshooting", path: "/blacklink/agent" },
+        { name: "Troubleshooting", path: "/blacklink/docs/troubleshooting" },
       ],
     },
     {

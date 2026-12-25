@@ -7,6 +7,11 @@ import SEO from "@/components/SEO";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
+const CONTACT_EMAIL = "connect@anoneurx.com";
+/** Web3Forms emails each message to the inbox this key was made for. The key is meant to be public. */
+const WEB3FORMS_URL = "https://api.web3forms.com/submit";
+const WEB3FORMS_KEY = "47cbcd66-78fc-460d-a6a6-665afde9ac19";
+
 const rise: Variants = {
   hidden: { opacity: 0, y: 18, filter: "blur(8px)" },
   show: (i = 0) => ({ opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 1, delay: i * 0.12, ease: EASE } }),
@@ -173,29 +178,27 @@ const Contact = () => {
     setFormData({ ...formData, [e.target.id]: e.target.value });
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus("sending");
+    const body = new FormData();
+    body.append("access_key", WEB3FORMS_KEY);
+    body.append("subject", `Website message from ${formData.name}`);
+    body.append("from_name", "Anoneurx website");
+    Object.entries(formData).forEach(([key, value]) => body.append(key, value));
+    if (new FormData(e.currentTarget).get("botcheck")) body.append("botcheck", "true");
     setErrorMessage("");
+    setStatus("sending");
 
     try {
-      const response = await fetch("http://localhost:4000/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setStatus("success");
-        setFormData({ name: "", email: "", message: "" });
-      } else {
-        const data = await response.json();
-        setStatus("error");
-        setErrorMessage(data.error || "Something went wrong.");
-      }
-    } catch (error) {
+      const response = await fetch(WEB3FORMS_URL, { method: "POST", body });
+      const data = await response.json();
+      if (!response.ok || !data.success) throw new Error(data.message);
+      setStatus("success");
+      setFormData({ name: "", email: "", message: "" });
+    } catch {
+      // What the visitor typed stays in the form.
       setStatus("error");
-      setErrorMessage("Network error. Please try again later.");
+      setErrorMessage(`Your message wasn't sent. Try again, or write to ${CONTACT_EMAIL}.`);
     }
   };
 
@@ -230,7 +233,7 @@ const Contact = () => {
               <ArrowLeft className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-0.5" />
               <span className="font-brand text-sm tracking-[0.3em]">ANONEURX</span>
             </Link>
-            <a href="#message" className="text-xs uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-white">
+            <a href="#write" className="text-xs uppercase tracking-[0.3em] text-white/50 transition-colors hover:text-white">
               Write to us
             </a>
           </motion.div>
@@ -252,7 +255,7 @@ const Contact = () => {
           </div>
 
           <motion.a
-            href="#message"
+            href="#write"
             aria-label="Scroll to the contact form"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -271,7 +274,7 @@ const Contact = () => {
         </section>
 
         {/* ===================== MESSAGE ===================== */}
-        <section ref={messageRef} id="message" className="relative flex min-h-[100svh] items-center overflow-hidden px-6 py-28">
+        <section ref={messageRef} id="write" className="relative flex min-h-[100svh] items-center overflow-hidden px-6 py-28">
           <Glow className="left-[-6%] top-[18%] h-[420px] w-[420px] bg-indigo-700/30" drift={{ x: [0, 40], y: [0, -20] }} />
           <Glow className="left-[38%] top-[50%] h-[300px] w-[300px] bg-rose-800/25" drift={{ x: [0, -30], y: [0, 30] }} />
           <Glow className="bottom-[-12%] right-[-4%] h-[460px] w-[460px] bg-amber-500/15" drift={{ x: [0, -30], y: [0, -20] }} />
@@ -325,6 +328,8 @@ const Contact = () => {
               onSubmit={handleSubmit}
               className="relative self-center"
             >
+              {/* Hidden from people. Bots tick it, and Web3Forms drops their message. */}
+              <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} aria-hidden="true" />
               <div className="space-y-8">
                 <Field id="name" label="Your name" value={formData.name} onChange={handleChange} />
                 <Field id="email" label="Email address" type="email" value={formData.email} onChange={handleChange} />

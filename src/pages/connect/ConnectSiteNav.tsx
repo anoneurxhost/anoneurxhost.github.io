@@ -45,6 +45,13 @@ const groups: NavGroup[] = [
   {
     label: "Docs",
     to: "/blacklink/docs",
+    children: [
+      { label: "All docs", to: "/blacklink/docs" },
+      { label: "Installation", to: "/blacklink/docs/installation" },
+      { label: "First connection", to: "/blacklink/docs/first-connection" },
+      { label: "Using the dashboard", to: "/blacklink/docs/dashboard" },
+      { label: "Troubleshooting", to: "/blacklink/docs/troubleshooting" },
+    ],
   },
   {
     label: "Pricing",
@@ -150,7 +157,7 @@ const ConnectSiteNav = ({ dark, tone = "blue" }: ConnectSiteNavProps) => {
                         <NavLink
                           key={c.label}
                           to={c.to}
-                          end={c.to === "/blacklink"}
+                          end={c.to === "/blacklink" || c.to === "/blacklink/docs"}
                           className={({ isActive }) =>
                             `block rounded-lg px-3 py-2.5 text-sm text-slate-600 transition-colors hover:bg-violet-50 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-white/[0.06] dark:hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500/60 ${isActive ? "text-slate-900 dark:text-white" : ""}`
                           }

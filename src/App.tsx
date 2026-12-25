@@ -79,7 +79,6 @@ const About = React.lazy(() => import('./pages/marketing/About'));
 const Contact = React.lazy(() => import('./pages/marketing/Contact'));
 const Team = React.lazy(() => import('./pages/community/Team'));
 const TeamPortfolio = React.lazy(() => import('./pages/community/TeamPortfolio'));
-const Arcadeum = React.lazy(() => import('./pages/community/Arcadeum'));
 const ArtificialIntelligence = React.lazy(() => import('./pages/marketing/ArtificialIntelligence'));
 const RoboticsSystems = React.lazy(() => import('./pages/marketing/RoboticsSystems'));
 const SpaceProjects = React.lazy(() => import('./pages/projects/SpaceProjects'));
@@ -93,9 +92,6 @@ const Cookies = React.lazy(() => import('./pages/legal/Cookies'));
 const ProductPolicy = React.lazy(() => import('./pages/legal/ProductPolicy'));
 
 const CEOProfile = React.lazy(() => import('./pages/marketing/CEO'));
-const CommunityLeaderboard = React.lazy(() => import('./pages/community/Leaderboard'));
-const CommunityForums = React.lazy(() => import('./pages/community/Forums'));
-const DiscussionCategory = React.lazy(() => import('./pages/community/DiscussionCategory'));
 const MentorshipApply = React.lazy(() => import('./pages/community/MentorshipApply'));
 
 const Notes = React.lazy(() => import('./pages/notes/Notes'));
@@ -111,7 +107,7 @@ const ConnectDocs = React.lazy(() => import('./pages/connect/ConnectDocs'));
 const ConnectPricing = React.lazy(() => import('./pages/connect/ConnectPricing'));
 const ConnectStatus = React.lazy(() => import('./pages/connect/ConnectStatus'));
 const ConnectChangelog = React.lazy(() => import('./pages/connect/ConnectChangelog'));
-const ChallengeDetail = React.lazy(() => import('./pages/community/ChallengeDetail'));
+const ConnectDocPage = React.lazy(() => import('./pages/connect/docs/ConnectDocPage'));
 
 // Dashboard Pages
 // Unified Participant Portal
@@ -174,10 +170,10 @@ function App() {
                 <Route path="community" element={<Navigate to="/opensource/community" replace />} />
                 <Route path="community/events" element={<Navigate to="/opensource/events" replace />} />
                 <Route path="community/events/*" element={<ToSite under="/opensource" from="/community" />} />
-                <Route path="community/leaderboard" element={<CommunityLeaderboard />} />
+                <Route path="community/leaderboard" element={<Navigate to="/opensource/community" replace />} />
                 <Route path="community/mentorship" element={<MentorshipApply />} />
-                <Route path="community/forums" element={<CommunityForums />} />
-                <Route path="community/forums/:categoryId" element={<DiscussionCategory />} />
+                <Route path="community/forums" element={<Navigate to="/opensource/community" replace />} />
+                <Route path="community/forums/:categoryId" element={<Navigate to="/opensource/community" replace />} />
                 <Route path="contributions/*" element={<ToSite under="/opensource" />} />
 
                 <Route path="dev-team" element={<Navigate to="/people" replace />} />
@@ -209,7 +205,7 @@ function App() {
                 <Route path="blackwall/login" element={<ToAuth />} />
                 
 
-                <Route path="arcadeum" element={<Arcadeum />} />
+                <Route path="arcadeum" element={<Navigate to="/about" replace />} />
                 <Route path="artificial-intelligence" element={<ArtificialIntelligence />} />
                 <Route path="robotics-systems" element={<RoboticsSystems />} />
                 <Route path="space-projects" element={<SpaceProjects />} />
@@ -226,7 +222,7 @@ function App() {
                 <Route path="privacy/:product" element={<ProductPolicy kind="privacy" />} />
                 <Route path="terms/:product" element={<ProductPolicy kind="terms" />} />
                 <Route path="cookies/:product" element={<ProductPolicy kind="cookies" />} />
-                <Route path="challenge/:challengeId" element={<ChallengeDetail />} />
+                <Route path="challenge/:challengeId" element={<Navigate to="/opensource/community" replace />} />
               </Route>
 
               {/* Dashboards and the participant portal live at dashboards.anoneurx.com (repo: anoneurx-dashboard) */}
@@ -242,6 +238,7 @@ function App() {
                 <Route path="security" element={<ConnectSecurity />} />
                 <Route path="agent" element={<ConnectAgent />} />
                 <Route path="docs" element={<ConnectDocs />} />
+                <Route path="docs/:slug" element={<ConnectDocPage />} />
                 <Route path="pricing" element={<ConnectPricing />} />
                 <Route path="status" element={<ConnectStatus />} />
                 <Route path="changelog" element={<ConnectChangelog />} />
