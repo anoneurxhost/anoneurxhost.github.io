@@ -4,6 +4,7 @@ import { Code2, GraduationCap, Handshake } from "lucide-react";
 import { Link } from "react-router-dom";
 import PageTransition from "@/components/PageTransition";
 import { CORAL, EmailButton, Mark, Portrait, ProfileStyles, RowList, type Row } from "@/components/people/ProfileKit";
+import astra from "@/assets/people/astra.png";
 import { teamPortfolios, type TeamPortfolio } from "@/data/teamPortfolios";
 import { fetchAllPortfolios, subscribe } from "@/lib/teamStore";
 
@@ -27,7 +28,11 @@ const personRow = (m: TeamPortfolio): Row =>
         text: m.tagline,
         status: [m.title, m.location].filter(Boolean).join(", "),
         href: `/people/${slugify(m.department) || "team"}/${m.slug}`,
-        screen: <img src={m.photo} alt="" className="h-16 w-16 rounded-full object-cover" />,
+        screen: m.photo
+          ? <img src={m.photo} alt="" className="h-16 w-16 rounded-full object-cover" />
+          : m.projects.some((p) => p.title === "ASTRA")
+          ? <img src={astra} alt="" className="h-14 w-auto" />
+          : <span className="text-5xl font-semibold">{m.name.charAt(0)}</span>,
       };
 
 const JOIN: Row[] = [

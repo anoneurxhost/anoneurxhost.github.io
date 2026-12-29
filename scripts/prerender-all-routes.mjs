@@ -156,6 +156,11 @@ const routes = [
     description: "Meet the people behind Anoneurx, and see how to join in.",
   },
   {
+    path: "/people/insha",
+    title: "Insha — Backend Web Developer",
+    description: "Insha is a backend web developer at Anoneurx, working on ASTRA.",
+  },
+  {
     path: "/ceo",
     title: "Muhammad Qasim — Founder & CEO",
     description: "Founder and CEO of Anoneurx. What I build, and how to reach me.",
@@ -337,6 +342,7 @@ const routes = [
 // They are emitted as real 200 documents (so crawlers never hit the 404 fallback)
 // and canonicalised onto the destination page instead of competing with it.
 const aliases = [
+  { path: "/people/software-engineering/insha", canonical: "/people/insha" },
   { path: "/intern/verify", canonical: "/verify" },
   { path: "/internship-verify", canonical: "/verify" },
   { path: "/hackathon/verify", canonical: "/verify" },

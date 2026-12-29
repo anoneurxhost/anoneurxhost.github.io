@@ -36,8 +36,8 @@ const PublicLayout = () => {
   // Legal pages draw their own background in code (LegalBackground).
   const isLegal = /^\/(privacy|terms|cookies)(\/|$)/.test(location.pathname);
 
-  // The CEO and People pages are plain white, with no background image.
-  const isPlainPage = /^\/(ceo|people)\/?$/.test(location.pathname);
+  // The CEO, People and team member pages draw their own plain background.
+  const isPlainPage = /^\/(ceo|people)(\/|$)/.test(location.pathname);
 
   // /contact draws its own full-page background.
   const currentBg = isLegal || isPlainPage || location.pathname.replace(/\/+$/, '') === '/contact'
@@ -49,7 +49,7 @@ const PublicLayout = () => {
 
   const isAuthPage = ['/auth', '/login', '/signup'].includes(location.pathname);
   const isVerifyPage = location.pathname === '/intern/verify' || location.pathname === '/verify';
-  const isProfilePage = isPlainPage || location.pathname.startsWith('/people/');
+  const isProfilePage = isPlainPage;
   const path = location.pathname.replace(/\/+$/, '') || '/';
   // The contact page is a full-bleed experience with its own home link.
   const isContactPage = path === '/contact';
