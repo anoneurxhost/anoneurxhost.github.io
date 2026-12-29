@@ -62,7 +62,7 @@ const ToSite = ({ under = '', from = '' }: { under?: string; from?: string }) =>
   );
 };
 
-/** Legacy /team/... profile URLs → canonical /people/... */
+/** Legacy /team/... profile URLs → team.anoneurx.com */
 const LegacyTeamMemberRedirect = () => {
   const { dept, name } = useParams();
   if (dept && name) return <Navigate to={`/people/${dept}/${name}`} replace />;
@@ -77,8 +77,6 @@ import PublicLayout from './layouts/PublicLayout';
 import Index from './pages/marketing/Index';
 const About = React.lazy(() => import('./pages/marketing/About'));
 const Contact = React.lazy(() => import('./pages/marketing/Contact'));
-const Team = React.lazy(() => import('./pages/community/Team'));
-const TeamPortfolio = React.lazy(() => import('./pages/community/TeamPortfolio'));
 const ArtificialIntelligence = React.lazy(() => import('./pages/marketing/ArtificialIntelligence'));
 const RoboticsSystems = React.lazy(() => import('./pages/marketing/RoboticsSystems'));
 const SpaceProjects = React.lazy(() => import('./pages/projects/SpaceProjects'));
@@ -181,12 +179,10 @@ function App() {
                 <Route path="careers/join-dev-team/verify" element={<Navigate to="/verify?mode=dev-team" replace />} />
                 <Route path="careers/other-opportunities/verify" element={<Navigate to="/verify?mode=other" replace />} />
                 <Route path="contact" element={<Contact />} />
-                {/* Team → People rename (keep team routes as backwards-compatible aliases) */}
-                <Route path="people" element={<Team />} />
+                {/* Everyone else is on team.anoneurx.com */}
+                <Route path="people/*" element={<ToSite />} />
                 <Route path="people/muhammadqasim" element={<Navigate to="/ceo" replace />} />
                 <Route path="people/:dept/muhammadqasim" element={<Navigate to="/ceo" replace />} />
-                <Route path="people/:name" element={<TeamPortfolio />} />
-                <Route path="people/:dept/:name" element={<TeamPortfolio />} />
                 <Route path="team" element={<Navigate to="/people" replace />} />
                 <Route path="team/:dept/:name" element={<LegacyTeamMemberRedirect />} />
                 <Route path="team/:name" element={<LegacyTeamMemberRedirect />} />

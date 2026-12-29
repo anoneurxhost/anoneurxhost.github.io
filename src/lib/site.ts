@@ -12,13 +12,14 @@
  *   /reportbug/blackwall  -> https://feedback.anoneurx.com/blackwall
  *   /internships          -> https://careers.anoneurx.com/internships
  *   /checkout             -> https://magic.anoneurx.com/
+ *   /people/insha         -> https://team.anoneurx.com/insha
  *   /privacy              -> https://anoneurx.com/en-us/privacy
  *
  * The same file is used in the website and in every anoneurx-<site> repo. Only CURRENT_SITE differs.
  */
 export type SiteId =
   | "main" | "opensource" | "university" | "blackwall" | "docs" | "support" | "feedback"
-  | "benchmark" | "careers" | "lab" | "research" | "blogs" | "magic" | "aegis" | "astra";
+  | "benchmark" | "careers" | "lab" | "research" | "blogs" | "magic" | "aegis" | "astra" | "team";
 
 export const CURRENT_SITE = "main" as SiteId;
 
@@ -38,6 +39,7 @@ export const ORIGINS: Record<SiteId, string> = {
   magic: "https://magic.anoneurx.com",
   aegis: "https://aegis.anoneurx.com",
   astra: "https://astra.anoneurx.com",
+  team: "https://team.anoneurx.com",
 };
 
 /** App path of each site's front page. */
@@ -56,6 +58,7 @@ const BASE: Record<Exclude<SiteId, "main">, string> = {
   magic: "/checkout",
   aegis: "/aegis",
   astra: "/astra",
+  team: "/people",
 };
 
 /** This site's own address, used for its images and canonical URLs. */

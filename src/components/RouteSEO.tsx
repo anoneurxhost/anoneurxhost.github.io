@@ -112,7 +112,6 @@ const map: Record<string, Entry> = {
   "/blacklink/auth": { title: "Black Link Authentication — Anoneurx", description: "Sign in to Anoneurx Black Link." },
   "/about": { title: "About Anoneurx", description: "Anoneurx is a global software company shipping operating systems, AI, cloud and open source infrastructure for developers." },
   "/contact": { title: "Contact Anoneurx", description: "Get in touch with Anoneurx for partnerships, support, press or general enquiries." },
-  "/people": { title: "People — Anoneurx", description: "Meet the people behind Anoneurx, and see how to join in." },
   "/community/leaderboard": { title: "Community Leaderboard", description: "Top Anoneurx community contributors ranked by activity and impact." },
   "/community/mentorship": { title: "Mentorship Program", description: "Apply for the Anoneurx mentorship program and grow alongside experienced engineers." },
   "/community/forums": { title: "Community Forums", description: "Discuss code, releases, roadmaps and ideas with the Anoneurx community." },
@@ -214,50 +213,6 @@ const map: Record<string, Entry> = {
 // Pattern-based fallbacks for dynamic routes
 const patterns: { pattern: string; build: (params: Record<string, string | undefined>) => Entry }[] = [
 
-  { pattern: "/team/:name", build: (p) => ({ title: `${p.name} — Anoneurx Team`, description: `Team member profile: ${p.name}.` }) },
-  { pattern: "/team/:dept/:name", build: (p) => ({ title: `${p.name} — Anoneurx ${p.dept}`, description: `${p.name} in the ${p.dept} team at Anoneurx.` }) },
-  {
-    pattern: "/people/:name",
-    build: (p) => ({
-      title: `${humanize(p.name)} — Anoneurx Team`,
-      description: `${humanize(p.name)} at Anoneurx — role, department and focus areas.`,
-      jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: humanize(p.name),
-          url: canonicalUrl(`/people/${p.name}`),
-          jobTitle: "Team Member",
-          worksFor: { "@type": "Organization", name: "Anoneurx", url: SITE },
-          alternateName: `${humanize(p.name)} — Anoneurx`,
-        },
-        BREADCRUMB([{ name: "Team", item: "/people" }, { name: humanize(p.name), item: `/people/${p.name}` }]),
-      ],
-    }),
-  },
-  {
-    pattern: "/people/:dept/:name",
-    build: (p) => ({
-      title: `${humanize(p.name)} — Anoneurx Team (${humanize(p.dept)})`,
-      description: `${humanize(p.name)} works in the ${humanize(p.dept)} department at Anoneurx.`,
-      jsonLd: [
-        {
-          "@context": "https://schema.org",
-          "@type": "Person",
-          name: humanize(p.name),
-          url: canonicalUrl(`/people/${p.dept}/${p.name}`),
-          jobTitle: `Team Member, ${humanize(p.dept)}`,
-          worksFor: { "@type": "Organization", name: "Anoneurx", url: SITE },
-          alternateName: `${humanize(p.name)} — Anoneurx`,
-        },
-        BREADCRUMB([
-          { name: "Team", item: "/people" },
-          { name: humanize(p.dept), item: `/people/${p.dept}` },
-          { name: humanize(p.name), item: `/people/${p.dept}/${p.name}` },
-        ]),
-      ],
-    }),
-  },
   { pattern: "/community/forums/:categoryId", build: (p) => ({ title: `Forum — ${p.categoryId}`, description: `Discussions in the ${p.categoryId} forum category.` }) },
   { pattern: "/challenge/:challengeId", build: (p) => ({ title: `Challenge — ${p.challengeId}`, description: `Details for the ${p.challengeId} community challenge.` }) },
   ...(["privacy", "terms", "cookies"] as const).map((kind) => ({

@@ -31,7 +31,6 @@ const PREVIEW_URL = `http://localhost:${PREVIEW_PORT}`;
 const SEO_SECTIONS = [
   ["/blacklink", "Black Link", ["Black Link", "Blacklink"]],
   ["/community", "Community", ["Anoneurx Community", "Community"]],
-  ["/people", "People", ["Anoneurx Team", "People"]],
   ["/arcadeum", "Arcadeum", ["Anoneurx Arcadeum", "Arcadeum"]],
   ["/connect", "Connect", ["Anoneurx Connect", "Connect"]],
   ["/notes", "Notes", ["Notes"]],
@@ -149,16 +148,6 @@ const routes = [
         ],
       },
     ],
-  },
-  {
-    path: "/people",
-    title: "People — Anoneurx",
-    description: "Meet the people behind Anoneurx, and see how to join in.",
-  },
-  {
-    path: "/people/insha",
-    title: "Insha — Backend Web Developer",
-    description: "Insha is a backend web developer at Anoneurx, working on ASTRA.",
   },
   {
     path: "/ceo",
@@ -342,7 +331,6 @@ const routes = [
 // They are emitted as real 200 documents (so crawlers never hit the 404 fallback)
 // and canonicalised onto the destination page instead of competing with it.
 const aliases = [
-  { path: "/people/software-engineering/insha", canonical: "/people/insha" },
   { path: "/intern/verify", canonical: "/verify" },
   { path: "/internship-verify", canonical: "/verify" },
   { path: "/hackathon/verify", canonical: "/verify" },
